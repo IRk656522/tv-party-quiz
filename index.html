@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>客廳派對：搶答・找碴</title>
+<title>客廳派對：搶答・找碴・你畫我猜・聽聲音猜動物</title>
 <script id="hatch-space-target">
   (() => {
     const params = new URLSearchParams(location.hash.slice(1));
@@ -365,6 +365,48 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   html[data-hatch-target="tv"] .champion .crown{font-size:38px}
   html[data-hatch-target="tv"] .champion h2{font-size:34px}
   html[data-hatch-target="tv"] .soundbar{margin-bottom:2px}
+
+  /* ---------- draw & guess / animal sounds ---------- */
+  .cards.home-cards{grid-template-columns:1fr 1fr;max-width:980px}
+  .card.c-purple{border-color:var(--purple)} .card.c-purple .go{color:var(--purple)}
+  .draw-canvas-wrap{background:#fff;border:3px solid var(--line);border-radius:16px;overflow:hidden;line-height:0}
+  .draw-canvas-wrap canvas{width:100%;height:auto;display:block;touch-action:none}
+  .draw-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .swatch{width:40px;height:40px;min-height:40px;border-radius:50%;border:3px solid var(--line);padding:0}
+  .swatch.sel{border-color:var(--ink);box-shadow:0 0 0 3px var(--yellow)}
+  .toolbtn{border:2px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;
+    padding:8px 14px;font-weight:900;font-size:15px;min-height:42px}
+  .toolbtn.sel{background:var(--yellow);color:#141a33;border-color:#141a33}
+  .guess-feed{display:flex;flex-direction:column;gap:6px;margin-top:10px;min-height:40px}
+  .guess-feed .gf{background:var(--panel2);border:2px solid var(--line);border-radius:12px;
+    padding:7px 12px;font-weight:700;font-size:15px;line-height:1.45}
+  .guess-feed .gf.good{background:#d9f6ea;border-color:var(--green);color:#065f46}
+  @media (prefers-color-scheme: dark){.guess-feed .gf.good{background:#0b3d33;color:#a7f3d0}}
+  html[data-hatch-target="tv"] .guess-feed .gf.good{background:#0b3d33;color:#a7f3d0}
+  .word-hint{font-size:clamp(22px,3.6vw,34px);font-weight:900;letter-spacing:.18em;text-align:center;margin:6px 0}
+  .drawer-word{font-size:clamp(30px,7vw,44px);font-weight:900;text-align:center;margin:4px 0 2px;color:var(--purple)}
+  .guess-row{display:flex;gap:10px;margin-top:12px}
+  .guess-row input{flex:1}
+  .animal-stage{text-align:center;padding:10px 0 4px}
+  .animal-face{font-size:clamp(72px,14vw,128px);line-height:1.15;min-height:1.15em}
+  .sound-waves{display:flex;gap:6px;justify-content:center;align-items:flex-end;height:44px;margin:6px 0}
+  .sound-waves i{width:10px;border-radius:6px;background:var(--purple);height:12px}
+  .sound-waves.playing i{animation:wave .7s ease-in-out infinite alternate}
+  .sound-waves i:nth-child(2){animation-delay:.1s}.sound-waves i:nth-child(3){animation-delay:.2s}
+  .sound-waves i:nth-child(4){animation-delay:.3s}.sound-waves i:nth-child(5){animation-delay:.4s}
+  .sound-waves i:nth-child(6){animation-delay:.5s}.sound-waves i:nth-child(7){animation-delay:.6s}
+  @keyframes wave{from{height:10px}to{height:42px}}
+  .opt .animal-emoji{font-size:34px;line-height:1}
+  @media (prefers-reduced-motion: reduce){.sound-waves.playing i{animation:none;height:26px}}
+  html[data-hatch-target="tv"] .cards.home-cards{grid-template-columns:repeat(4,1fr);max-width:none;gap:12px}
+  html[data-hatch-target="tv"] .home-qr{padding:8px 16px}
+  html[data-hatch-target="tv"] .home-qr .qrbox{width:118px;height:118px}
+  html[data-hatch-target="tv"] .draw-canvas-wrap{width:min(100%,calc((100vh - 300px)*1.333));margin:0 auto}
+  html[data-hatch-target="tv"] .guess-feed{display:none}
+  html[data-hatch-target="tv"] .word-hint{font-size:22px;margin:2px 0}
+  html[data-hatch-target="tv"] .animal-face{font-size:64px}
+  html[data-hatch-target="tv"] .sound-waves{height:30px;margin:2px 0}
+  html[data-hatch-target="tv"] .animal-stage{padding:2px 0}
 </style>
 </head>
 <body>
@@ -380,7 +422,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   <section id="screen-home">
     <div class="hero">
       <span class="kicker">客廳派對</span>
-      <h1><span class="hl5">搶答王</span>・<span class="hl">大家來找碴</span></h1>
+      <h1><span class="hl5">搶答王</span>・<span class="hl">找碴</span>・<span style="color:var(--purple)">你畫我猜</span>・<span style="color:var(--green)">聽聲音猜動物</span></h1>
       <p>電視遙控器開房間，手機掃 QR 加入，遙控器玩家和手機玩家同場比賽！</p>
     </div>
     <div class="cards home-cards">
@@ -395,6 +437,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         <h2>大家來找碴</h2>
         <p>電視出兩張幾乎一樣的圖，每關藏 5 處不同。遙控器游標與手機玩家同場比賽，比誰先找到！也能單人玩。</p>
         <span class="go">開始找碴 →</span>
+      </button>
+      <button class="card c-purple" id="btn-game-draw">
+        <span class="art" style="background:#241445"><svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid meet"><rect width="320" height="86" fill="#241445"/><rect x="70" y="10" width="180" height="58" rx="8" fill="#fff"/><path d="M105 54 q25-32 50-9 q22 20 48-15" stroke="#ef476f" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="214" cy="28" r="9" fill="#ffc61a"/><path d="M238 66 l34-34 11 11-34 34-14 3z" fill="#ffc61a" stroke="#141a33" stroke-width="3"/></svg></span>
+        <h2>你畫我猜</h2>
+        <p>一位玩家手機畫圖，電視即時顯示，其他人搶答猜。輪流當畫者，答對畫者和答者都得分，笑聲最大的一款！</p>
+        <span class="go">開始畫畫 →</span>
+      </button>
+      <button class="card c-green" id="btn-game-animal">
+        <span class="art" style="background:#0b3d33"><svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid meet"><rect width="320" height="86" fill="#0b3d33"/><path d="M96 56V30l30 13-30 13z" fill="#ffc61a"/><path d="M148 26q24 17 0 34M176 17q36 26 0 52" stroke="#0aa37e" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="252" cy="43" r="26" fill="#f4841f"/><circle cx="243" cy="38" r="4" fill="#141a33"/><circle cx="261" cy="38" r="4" fill="#141a33"/><path d="M240 54q12 9 24 0" stroke="#141a33" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span>
+        <h2>聽聲音猜動物</h2>
+        <p>電視播放動物叫聲，狗狗、貓咪、青蛙、獅子、大象共 12 種，手機四選一搶答，越快答對分數越高。</p>
+        <span class="go">開始聽聲音 →</span>
       </button>
     </div>
     <div class="remote-bar">
@@ -933,6 +987,10 @@ var BGM={
         bass:[45,0,0,52,0,0,45,0,41,0,0,48,0,0,41,0,43,0,0,50,0,0,43,0,45,0,0,52,0,0,45,0]},
   quiz:{bpm:124,lead:[76,0,76,0,79,0,76,0,81,0,81,0,79,0,76,0,74,0,74,0,76,0,79,0,76,0,74,0,72,0,0,0],
         bass:[48,0,55,0,48,0,55,0,53,0,60,0,53,0,60,0,50,0,57,0,50,0,57,0,48,0,55,0,48,0,55,0]},
+  draw:{bpm:108,lead:[74,0,79,0,81,0,79,0,76,0,74,0,72,0,74,0,76,0,81,0,79,0,76,0,74,0,72,0,0,0],
+        bass:[50,0,57,0,50,0,57,0,53,0,60,0,53,0,60,0,50,0,57,0,50,0,57,0,55,0,62,0,50,0,57,0]},
+  animal:{bpm:132,lead:[79,0,76,0,72,0,76,0,79,0,84,0,79,0,76,0,74,0,76,0,79,0,76,0,72,0,0,0,0,0],
+        bass:[48,0,55,0,48,0,55,0,53,0,60,0,53,0,60,0,55,0,62,0,55,0,62,0,48,0,55,0,48,0,55,0]}
 };
 var bgmName="menu", bgmStep=0, bgmNextTime=0, bgmTimer=null;
 function midiFreq(m){return 440*Math.pow(2,(m-69)/12);}
@@ -973,13 +1031,15 @@ document.addEventListener("keydown",function(){ensureAudio();},{capture:true});
 
 /* ================= screens & navigation ================= */
 var currentScreen="home";
-var SCREENS=["home","spotmenu","join","stage","phone","quizmenu","qzjoin","qzstage","qzphone"];
+var SCREENS=["home","spotmenu","join","stage","phone","quizmenu","qzjoin","qzstage","qzphone","drawmenu","drjoin","drstage","drphone","animalmenu","anjoin","anstage","anphone"];
 function showScreen(name){
   currentScreen=name;
   SCREENS.forEach(function(s){$("screen-"+s).classList.toggle("hidden",s!==name);});
   window.scrollTo(0,0);
   if(name==="stage") setBgm("spot");
   else if(name==="qzstage") setBgm("quiz");
+  else if(name==="drstage") setBgm("draw");
+  else if(name==="anstage") setBgm("animal");
   else setBgm("menu");
 }
 function focusEl(id){var el=$(id);if(el)setTimeout(function(){el.focus();},60);}
@@ -1677,9 +1737,12 @@ function leaveToHome(){
   var from=currentScreen;
   destroyPeer(); resetSpotState(); mode=null; roomCode=""; myId=null; myScore=0;
   qzDestroyPeer(); qzReset();
+  pgCleanupAll();
   showScreen("home");
-  focusEl((from==="quizmenu"||from==="qzjoin"||from==="qzstage"||from==="qzphone")
-          ?"btn-game-quiz":"btn-game-spot");
+  focusEl((from==="quizmenu"||from==="qzjoin"||from==="qzstage"||from==="qzphone")?"btn-game-quiz"
+        :(from==="drawmenu"||from==="drjoin"||from==="drstage"||from==="drphone")?"btn-game-draw"
+        :(from==="animalmenu"||from==="anjoin"||from==="anstage"||from==="anphone")?"btn-game-animal"
+        :"btn-game-spot");
 }
 $("btn-leave").addEventListener("click",leaveToHome);
 
@@ -2868,6 +2931,1830 @@ function qzHandleHost(data){
   }
 }
 
+
+/* ================= 你畫我猜 + 聽聲音猜動物 =================
+   Shared party engine mirroring 搶答王: TV host (remote player included),
+   phones join by QR (PeerJS/WebRTC), auto-countdown between rounds,
+   same leaderboard + awards. Game rules live in each cfg below. */
+var PARTY_GAMES={};
+function pgEl(G,suffix){return $(G.p+"-"+suffix);}
+function pgSorted(G){
+  return Array.from(G.players.values())
+    .sort(function(a,b){return b.score-a.score||a.name.localeCompare(b.name);});
+}
+function pgPublic(G){
+  return pgSorted(G).map(function(p){
+    return {id:p.id,name:p.name,color:p.color,score:p.score,online:p.online,
+            bot:!!p.bot,tv:!!p.tv,
+            gained:(G.lastGain[p.id]==null?null:G.lastGain[p.id])};
+  });
+}
+function pgScoreRows(G,list,highlightId){
+  if(!list.length)return '<p class="hint">尚無玩家</p>';
+  return list.map(function(p,i){
+    var gain=(p.gained!=null&&G.phase==="reveal")
+      ?' <span class="gain">'+(p.gained>=0?"+":"")+p.gained+"</span>":"";
+    return '<div class="srow'+(p.id===highlightId?" me":"")+'"><span class="rank">'+(i+1)+"</span>"
+      +avatarHTML(p)+"<span>"+esc(p.name)
+      +(p.bot?' <span style="color:var(--muted);font-size:12px">電腦</span>':"")
+      +(p.tv?' <span style="color:var(--muted);font-size:12px">遙控器</span>':"")
+      +(p.online===false?' <span style="color:var(--muted);font-size:12px">離線</span>':"")
+      +'</span><span class="pts num">'+p.score+gain+"</span></div>";
+  }).join("");
+}
+function pgRenderScoreboard(G){
+  pgEl(G,"scoreboard").innerHTML=pgScoreRows(G,pgPublic(G),
+    G.mode==="sim"?"me":(G.mode==="host"?"tv":null));
+}
+function pgSend(conn,obj){try{if(conn&&conn.open)conn.send(obj);}catch(e){}}
+function pgBroadcast(G,obj){G.players.forEach(function(p){if(p.conn)pgSend(p.conn,obj);});}
+function pgSetBadge(G,text,dotClass){
+  pgEl(G,"stage-badge").textContent=text;
+  pgEl(G,"stage-dot").className="dot"+(dotClass?(" "+dotClass):"");
+}
+function pgLibError(G){
+  return "連線元件載入失敗（可能是網路擋住了外部元件）。請確認網路後重新整理頁面再試，"
+    +"或先用同機模擬試玩。"
+    +'<div class="acts"><button class="btn small blue" data-act="reload">重新整理</button>'
+    +'<button class="btn small green" data-pg-act="'+G.key+':sim">同機模擬試玩</button></div>';
+}
+function pgErrorActs(G,kind){
+  return '<div class="acts"><button class="btn small blue" data-pg-act="'+G.key+":"+kind+'">'
+    +(kind==="retry-host"?"換個房間碼重試":"再試一次")+"</button>"
+    +'<button class="btn small green" data-pg-act="'+G.key+':sim">同機模擬試玩</button></div>';
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-pg-act]"):null;
+  if(!b)return;
+  var parts=b.getAttribute("data-pg-act").split(":");
+  var G=PARTY_GAMES[parts[0]];
+  if(!G)return;
+  if(parts[1]==="sim"){pgDestroyPeer(G);pgOpenSim(G);}
+  else if(parts[1]==="retry-host")pgStartHost(G);
+  else if(parts[1]==="retry-join")pgJoinRoom(G);
+  else if(parts[1]==="reconnect")pgReconnect(G);
+});
+function pgCancelAutoNext(G){
+  if(G.autoNext){clearInterval(G.autoNext);G.autoNext=null;}
+  G.autoNextEndsAt=0;
+  var el=pgEl(G,"next-countdown");if(el)el.classList.add("hidden");
+}
+function pgStopPhoneCountdown(G){
+  if(G.phoneAutoNext){clearInterval(G.phoneAutoNext);G.phoneAutoNext=null;}
+  var el=pgEl(G,"pr-countdown");if(el)el.classList.add("hidden");
+}
+function pgStopTimer(G){if(G.timerInt){clearInterval(G.timerInt);G.timerInt=null;}}
+function pgClearBots(G){G.botTimers.forEach(clearTimeout);G.botTimers=[];}
+function pgReset(G){
+  G.players.clear();G.lastGain={};G.phase="idle";G.round=0;G.current=null;
+  pgStopTimer(G);pgClearBots(G);pgCancelAutoNext(G);pgStopPhoneCountdown(G);
+  if(G.cfg.cleanup)G.cfg.cleanup(G);
+}
+function pgDestroyPeer(G){
+  try{if(G.hostConn)G.hostConn.close();}catch(e){}
+  try{if(G.peer)G.peer.destroy();}catch(e){}
+  G.peer=null;G.hostConn=null;G.welcomed=false;
+  if(G.joinTimer){clearTimeout(G.joinTimer);G.joinTimer=null;}
+  if(G.hostTimer){clearTimeout(G.hostTimer);G.hostTimer=null;}
+}
+function pgCleanupAll(){
+  Object.keys(PARTY_GAMES).forEach(function(k){
+    var G=PARTY_GAMES[k];pgDestroyPeer(G);pgReset(G);G.mode=null;
+  });
+}
+function pgPeerId(G,code){return G.cfg.peerPrefix+code.toLowerCase();}
+function pgRenderQR(G){
+  renderQrInto(G.p+"-qrbox",G.p+"-qr-caption",G.p+"-join-url",
+    joinUrlFor(G.key,G.roomCode),
+    "手機相機掃 QR 直接開啟加入畫面，房間碼已自動填好，輸入暱稱就好。掃不到也可以手動輸入下方網址和房間碼。",
+    G.roomCode);
+}
+function pgEnsureTv(G){
+  if(!G.players.has("tv")){
+    G.players.set("tv",{id:"tv",name:"遙控器玩家",color:"#7b5cff",score:0,
+                        online:true,bot:false,tv:true,conn:null});
+  }
+}
+function pgStartHost(G){
+  G.mode="host";pgReset(G);pgDestroyPeer(G);
+  showScreen(G.cfg.stageScreen);
+  pgEl(G,"lobby-view").classList.remove("hidden");
+  pgEl(G,"sim-setup").classList.add("hidden");
+  pgEl(G,"game-view").classList.add("hidden");
+  pgEl(G,"final-view").classList.add("hidden");
+  hideError(G.p+"-host-error");
+  G.roomCode=genCode();
+  pgEl(G,"room-code").textContent=G.roomCode;
+  pgEnsureTv(G);
+  pgRenderQR(G);pgRenderLobby(G);
+  focusEl(G.p+"-btn-add-bot");
+  if(peerLibMissing()){
+    pgSetBadge(G,"連線元件載入失敗","off");
+    showError(G.p+"-host-error",pgLibError(G));
+    return;
+  }
+  pgSetBadge(G,"建立房間中…","wait");
+  try{G.peer=new Peer(pgPeerId(G,G.roomCode),{debug:0});}
+  catch(e){
+    pgSetBadge(G,"建立房間失敗","off");
+    showError(G.p+"-host-error","建立房間失敗："+esc(e.message||e)+pgErrorActs(G,"retry-host"));
+    return;
+  }
+  G.hostTimer=setTimeout(function(){
+    if(G.mode==="host"&&G.phase==="idle"){
+      pgSetBadge(G,"連線逾時","off");
+      showError(G.p+"-host-error","等了 15 秒還連不上連線服務。請確認電視網路正常後重試，或先用同機模擬試玩。"
+        +pgErrorActs(G,"retry-host"));
+    }
+  },15000);
+  G.peer.on("open",function(){
+    if(G.hostTimer){clearTimeout(G.hostTimer);G.hostTimer=null;}
+    G.phase="lobby";
+    pgSetBadge(G,"房間已建立 · 房間碼 "+G.roomCode,"");
+    hideError(G.p+"-host-error");
+    focusEl(G.p+"-btn-add-bot");
+  });
+  G.peer.on("connection",function(conn){pgSetupGuest(G,conn);});
+  G.peer.on("error",function(err){pgHostError(G,err);});
+  G.peer.on("disconnected",function(){
+    if(G.mode!=="host")return;
+    pgSetBadge(G,"與連線服務斷線，嘗試重連…","wait");
+    try{G.peer.reconnect();}catch(e){}
+  });
+}
+function pgHostError(G,err){
+  var type=err&&err.type?err.type:"unknown";
+  if(type==="unavailable-id"){pgStartHost(G);return;}
+  if(G.mode!=="host")return;
+  pgSetBadge(G,"連線出問題","off");
+  showError(G.p+"-host-error","連線服務回報錯誤（"+esc(type)+"）。已加入的玩家可能受影響，請確認網路後重新建立房間，或先用同機模擬試玩。"
+    +pgErrorActs(G,"retry-host"));
+}
+function pgSetupGuest(G,conn){
+  conn.on("data",function(data){pgHandleGuest(G,conn,data);});
+  conn.on("close",function(){pgGuestGone(G,conn);});
+  conn.on("error",function(){pgGuestGone(G,conn);});
+}
+function pgGuestGone(G,conn){
+  var p=G.players.get(conn.peer);
+  if(!p||!p.online)return;
+  p.online=false;p.conn=null;
+  pgRenderLobby(G);pgRenderScoreboard(G);
+  pgBroadcast(G,{t:"players",players:pgPublic(G)});
+  if(G.cfg.onGuestGone)G.cfg.onGuestGone(G,p);
+}
+function pgUniqueName(G,name){
+  var base=name,n=2;
+  var taken=function(x){
+    return Array.from(G.players.values()).some(function(p){return p.online&&p.name===x;});
+  };
+  while(taken(name)){name=base+n;n++;}
+  return name;
+}
+function pgHandleGuest(G,conn,data){
+  if(!data||typeof data!=="object")return;
+  if(data.t==="join"){
+    var name=String(data.name||"").trim().slice(0,8)||"玩家";
+    var existing=null;
+    G.players.forEach(function(p){if(!p.online&&!p.bot&&p.name===name)existing=p;});
+    var p;
+    if(existing){
+      G.players.delete(existing.id);
+      existing.id=conn.peer;existing.online=true;existing.conn=conn;
+      p=existing;G.players.set(p.id,p);
+    }else{
+      if(Array.from(G.players.values()).filter(function(x){return x.online;}).length>=MAX_PLAYERS){
+        pgSend(conn,{t:"join-error",message:"房間已滿（最多 "+MAX_PLAYERS+" 人），請等下一場。"});
+        setTimeout(function(){try{conn.close();}catch(e){}},300);
+        return;
+      }
+      p={id:conn.peer,name:pgUniqueName(G,name),
+         color:COLORS[G.players.size%COLORS.length],
+         score:0,online:true,bot:false,conn:conn};
+      G.players.set(p.id,p);
+    }
+    pgSend(conn,{t:"welcome",playerId:p.id,name:p.name,color:p.color,
+                 score:p.score,phase:G.phase,players:pgPublic(G)});
+    sfx("join");
+    pgRenderLobby(G);pgRenderScoreboard(G);
+    pgBroadcast(G,{t:"players",players:pgPublic(G)});
+    if(G.phase==="playing"&&G.cfg.payloadFor)pgSend(conn,G.cfg.payloadFor(G,p));
+    else if(G.phase==="reveal"&&G.cfg.revealPayloadFor)pgSend(conn,G.cfg.revealPayloadFor(G,p));
+    else if(G.phase==="final")pgSend(conn,{t:"final",players:pgPublic(G)});
+    return;
+  }
+  if(G.cfg.guestData)G.cfg.guestData(G,conn,data);
+}
+function pgRenderLobby(G){
+  var list=Array.from(G.players.values());
+  var online=list.filter(function(p){return p.online;}).length;
+  pgEl(G,"player-count").textContent=online;
+  pgEl(G,"lobby-empty").classList.toggle("hidden",list.length>0);
+  pgEl(G,"lobby-players").innerHTML=list.map(function(p){
+    return '<div class="pcard'+(p.online?"":" off")+'">'+avatarHTML(p)+"<span>"+esc(p.name)+"</span>"
+      +'<span class="tag">'+(p.tv?"遙控器參賽":p.bot?"電腦玩家":(p.online?"手機已加入":"離線"))+"</span></div>";
+  }).join("");
+  var canStart=online>=(G.cfg.minPlayers||1);
+  pgEl(G,"btn-start").disabled=!canStart;
+  pgEl(G,"btn-start").textContent=canStart
+    ?"開始比賽（"+G.cfg.totalRounds+" "+G.cfg.roundUnit+"）"
+    :(G.cfg.startHint||"等待玩家加入…");
+}
+function pgAddBot(G){
+  if(G.players.size>=MAX_PLAYERS)return;
+  var names=["小葵","阿布","阿哲","米米","老王","小芬","阿國","婷婷"];
+  var used=Array.from(G.players.values()).map(function(p){return p.name;});
+  var name=names.filter(function(n){return used.indexOf(n)<0;})[0]||("電腦"+(G.players.size+1));
+  var id="bot-"+Date.now()+"-"+Math.floor(Math.random()*9999);
+  G.players.set(id,{id:id,name:name,color:COLORS[G.players.size%COLORS.length],
+                    score:0,online:true,bot:true,conn:null});
+  pgRenderLobby(G);pgBroadcast(G,{t:"players",players:pgPublic(G)});
+  sfx("join");
+}
+function pgOpenSim(G){
+  G.mode="sim";pgReset(G);pgDestroyPeer(G);
+  showScreen(G.cfg.stageScreen);
+  pgEl(G,"lobby-view").classList.add("hidden");
+  pgEl(G,"game-view").classList.add("hidden");
+  pgEl(G,"final-view").classList.add("hidden");
+  pgEl(G,"sim-setup").classList.remove("hidden");
+  pgSetBadge(G,"同機模擬 · 不需連線","");
+  setTimeout(function(){pgEl(G,"sim-name").focus();},60);
+}
+function pgStartSim(G){
+  var name=pgEl(G,"sim-name").value.trim().slice(0,8)||"挑戰者";
+  G.players.clear();
+  G.myId="me";
+  G.players.set("me",{id:"me",name:name,color:COLORS[0],score:0,online:true,bot:false,conn:null});
+  G.players.set("bot-a",{id:"bot-a",name:"小葵",color:COLORS[1],score:0,online:true,bot:true,conn:null});
+  G.players.set("bot-b",{id:"bot-b",name:"阿布",color:COLORS[2],score:0,online:true,bot:true,conn:null});
+  pgStartGame(G);
+}
+function pgStartGame(G){
+  pgCancelAutoNext(G);
+  G.players.forEach(function(p){p.score=0;});
+  G.round=0;
+  if(G.cfg.setup)G.cfg.setup(G);
+  pgEl(G,"lobby-view").classList.add("hidden");
+  pgEl(G,"sim-setup").classList.add("hidden");
+  pgEl(G,"final-view").classList.add("hidden");
+  pgEl(G,"game-view").classList.remove("hidden");
+  pgSetBadge(G,G.mode==="host"?"遊戲進行中 · 房間碼 "+G.roomCode:"同機模擬 · 遊戲進行中","");
+  pgBeginRound(G);
+}
+function pgBeginRound(G){
+  if(G.round>=G.cfg.totalRounds){pgFinish(G);return;}
+  G.phase="playing";
+  G.lastGain={};
+  G.roundStart=Date.now();
+  G.duration=G.cfg.duration;
+  G.cfg.begin(G);
+  pgRenderScoreboard(G);
+  pgStartTimer(G);
+  if(G.cfg.focusId)focusEl(G.cfg.focusId(G));
+}
+function pgTimerUI(G,remain){
+  var t=pgEl(G,"timer"),f=pgEl(G,"timer-fill");
+  if(t)t.textContent=Math.ceil(Math.max(0,remain));
+  if(f)f.style.width=Math.max(0,remain/G.duration*100)+"%";
+}
+function pgStartTimer(G){
+  pgStopTimer(G);
+  var lastWhole=G.duration;
+  pgTimerUI(G,G.duration);
+  G.timerInt=setInterval(function(){
+    var remain=G.duration-(Date.now()-G.roundStart)/1000;
+    if(remain<=0){pgTimerUI(G,0);pgRevealFlow(G);return;}
+    pgTimerUI(G,remain);
+    var whole=Math.ceil(remain);
+    if(whole!==lastWhole){lastWhole=whole;if(whole<=3)sfx("tick");}
+    if(G.cfg.onTick)G.cfg.onTick(G,remain);
+  },100);
+}
+function pgRevealFlow(G){
+  if(G.phase!=="playing")return;
+  G.phase="reveal";
+  pgStopTimer(G);pgClearBots(G);
+  pgTimerUI(G,0);
+  G.cfg.reveal(G);
+  pgRenderScoreboard(G);
+  var isFinal=G.round+1>=G.cfg.totalRounds;
+  var banner=pgEl(G,"next-countdown");
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  pgCancelAutoNext(G);
+  if(banner)banner.classList.remove("hidden");
+  G.autoNextEndsAt=Date.now()+AUTO_NEXT_SECONDS*1000;
+  if(G.mode==="host"&&G.cfg.revealPayloadFor)
+    G.players.forEach(function(p){if(p.conn)pgSend(p.conn,G.cfg.revealPayloadFor(G,p));});
+  G.autoNext=startAutoCountdown(AUTO_NEXT_SECONDS,function(whole){
+    if(banner)banner.innerHTML=countdownText(isFinal?"最終排名":G.cfg.nextLabel,whole,
+                                             isFinal?"自動公布":"自動開始");
+  },function(){
+    pgCancelAutoNext(G);
+    if(G.phase!=="reveal")return;
+    G.round++;
+    pgBeginRound(G);
+  });
+}
+function pgFinish(G){
+  G.phase="final";pgStopTimer(G);pgClearBots(G);pgCancelAutoNext(G);
+  pgEl(G,"game-view").classList.add("hidden");
+  pgEl(G,"final-view").classList.remove("hidden");
+  var list=pgPublic(G),champ=list[0];
+  pgEl(G,"champion-name").textContent=champ?"頒獎："+champ.name+" 奪冠！":"比賽結束";
+  pgEl(G,"champion-sub").textContent=champ
+    ?"總分 "+champ.score+" 分 · 共 "+G.cfg.totalRounds+" "+G.cfg.roundUnit+" · "+list.length+" 位玩家":"";
+  pgEl(G,"final-list").innerHTML=pgScoreRows(G,list,G.mode==="sim"?"me":"tv");
+  if(G.mode==="host")pgBroadcast(G,{t:"final",players:list});
+  sfx("win");confettiBurst();
+  focusEl(G.p+"-btn-again");
+}
+/* ---- phone side (generic) ---- */
+function pgJoinRoom(G){
+  var code=pgEl(G,"join-code").value.trim().toUpperCase();
+  var name=pgEl(G,"join-name").value.trim().slice(0,8);
+  hideError(G.p+"-join-error");
+  if(code.length!==6){
+    showError(G.p+"-join-error","房間碼是 6 碼，請看電視畫面再輸入一次。");
+    pgEl(G,"join-code").focus();return;
+  }
+  if(!name){
+    showError(G.p+"-join-error","先取個暱稱吧，大家才知道是誰。也可以按「隨機」。");
+    pgEl(G,"join-name").focus();return;
+  }
+  if(peerLibMissing()){showError(G.p+"-join-error",pgLibError(G));return;}
+  G.mode="phone";G.roomCode=code;G.myName=name;G.welcomed=false;
+  pgDestroyPeer(G);
+  var btn=pgEl(G,"btn-join");
+  btn.disabled=true;btn.textContent="連線中…";
+  try{G.peer=new Peer({debug:0});}
+  catch(e){
+    btn.disabled=false;btn.textContent="加入房間";
+    showError(G.p+"-join-error","連線元件啟動失敗："+esc(e.message||e)+pgErrorActs(G,"retry-join"));
+    return;
+  }
+  G.joinTimer=setTimeout(function(){
+    if(!G.welcomed)pgJoinFailed(G,"等了 12 秒還連不上房間 "+code+"。請確認：電視端房間保持開啟、房間碼沒打錯、手機網路正常。");
+  },12000);
+  G.peer.on("open",function(){
+    G.hostConn=G.peer.connect(pgPeerId(G,code),{reliable:true});
+    pgSetupHostConn(G);
+  });
+  G.peer.on("error",function(err){
+    var type=err&&err.type?err.type:"unknown";
+    if(G.welcomed){pgPhoneError(G,"連線發生問題（"+type+"）。如果畫面沒更新，請按重新連線。");return;}
+    if(type==="peer-unavailable")
+      pgJoinFailed(G,"找不到房間 "+code+"。請確認房間碼和電視上一模一樣，而且電視端房間還開著（不要關掉頁面）。");
+    else if(type==="network"||type==="server-error"||type==="socket-error"||type==="socket-closed")
+      pgJoinFailed(G,"連不上連線服務（"+type+"）。請確認手機網路正常，稍後再試。");
+    else if(type==="browser-incompatible")
+      pgJoinFailed(G,"這個瀏覽器不支援即時連線（WebRTC），請換 Chrome 或 Safari 再試。");
+    else
+      pgJoinFailed(G,"加入失敗（"+type+"）。請確認房間碼與網路後重試。");
+  });
+  G.peer.on("disconnected",function(){
+    if(G.welcomed)pgPhoneError(G,"與連線服務斷線了，嘗試自動重連中…");
+    try{G.peer.reconnect();}catch(e){}
+  });
+}
+function pgJoinFailed(G,message){
+  if(G.joinTimer){clearTimeout(G.joinTimer);G.joinTimer=null;}
+  var btn=pgEl(G,"btn-join");
+  btn.disabled=false;btn.textContent="加入房間";
+  pgDestroyPeer(G);
+  showError(G.p+"-join-error",esc(message)+pgErrorActs(G,"retry-join"));
+}
+function pgSetupHostConn(G){
+  G.hostConn.on("open",function(){pgSend(G.hostConn,{t:"join",name:G.myName});});
+  G.hostConn.on("data",function(data){pgHandleHost(G,data);});
+  G.hostConn.on("close",function(){
+    if(G.welcomed)pgPhoneError(G,"和電視的連線中斷了（電視可能關閉了房間）。");
+  });
+  G.hostConn.on("error",function(){
+    if(G.welcomed)pgPhoneError(G,"和電視的連線發生錯誤。");
+  });
+}
+function pgPhoneError(G,message){
+  showError(G.p+"-phone-error",esc(message)
+    +'<div class="acts"><button class="btn small blue" data-pg-act="'+G.key+':reconnect">重新連線</button>'
+    +'<button class="btn small green" data-pg-act="'+G.key+':sim">同機模擬試玩</button></div>');
+}
+function pgReconnect(G){
+  hideError(G.p+"-phone-error");
+  showScreen(G.cfg.joinScreen);
+  pgEl(G,"join-code").value=G.roomCode;pgEl(G,"join-name").value=G.myName;
+  pgJoinRoom(G);
+}
+function pgRenderWaitPlayers(G,list){
+  var box=pgEl(G,"phone-wait-players");
+  if(!list.length){box.innerHTML="";return;}
+  box.innerHTML='<p class="hint" style="margin:0 0 8px;font-weight:900">房間裡的玩家（'+list.length+" 人）</p>"
+    +list.map(function(p){
+      return '<span class="achip" style="margin:0 6px 6px 0">'+avatarHTML(p)+esc(p.name)+"</span>";
+    }).join("");
+}
+function pgShowPhoneView(G,which){
+  pgEl(G,"phone-wait").classList.toggle("hidden",which!=="wait");
+  pgEl(G,"phone-custom").classList.toggle("hidden",which!=="custom");
+  pgEl(G,"phone-final").classList.toggle("hidden",which!=="final");
+}
+function pgPhoneSyncScore(G,list){
+  var me=(list||[]).filter(function(p){return p.id===G.myId;})[0];
+  if(me){G.myScore=me.score;pgEl(G,"my-score").textContent=G.myScore;}
+  return me;
+}
+function pgPhoneCountdown(G,seconds,isFinal){
+  pgStopPhoneCountdown(G);
+  var banner=pgEl(G,"pr-countdown");
+  if(!banner)return;
+  banner.classList.remove("hidden");
+  G.phoneAutoNext=startAutoCountdown(Math.max(0,seconds),function(whole){
+    banner.innerHTML=countdownText(isFinal?"最終排名":G.cfg.nextLabel,whole,
+                                   isFinal?"自動公布":"自動開始");
+  },function(){banner.textContent="馬上開始…";});
+}
+function pgHandleHost(G,data){
+  if(!data||typeof data!=="object")return;
+  if(data.t==="join-error"){
+    G.welcomed=false;showScreen(G.cfg.joinScreen);
+    pgJoinFailed(G,data.message||"無法加入這個房間。");
+    return;
+  }
+  if(data.t==="welcome"){
+    G.welcomed=true;
+    if(G.joinTimer){clearTimeout(G.joinTimer);G.joinTimer=null;}
+    var btn=pgEl(G,"btn-join");btn.disabled=false;btn.textContent="加入房間";
+    G.myId=data.playerId;G.myName=data.name;G.myColor=data.color;G.myScore=data.score||0;
+    pgEl(G,"my-avatar").textContent=initial(G.myName);
+    pgEl(G,"my-avatar").style.background=G.myColor;
+    pgEl(G,"my-name").textContent=G.myName;
+    pgEl(G,"my-score").textContent=G.myScore;
+    hideError(G.p+"-phone-error");
+    showScreen(G.cfg.phoneScreen);
+    pgShowPhoneView(G,"wait");
+    pgRenderWaitPlayers(G,data.players||[]);
+    sfx("found");
+    return;
+  }
+  if(data.t==="players"){
+    pgRenderWaitPlayers(G,data.players||[]);
+    pgPhoneSyncScore(G,data.players||[]);
+    return;
+  }
+  if(data.t==="final"){
+    pgStopPhoneCountdown(G);
+    if(G.cfg.phoneCleanup)G.cfg.phoneCleanup(G);
+    pgShowPhoneView(G,"final");
+    var list=data.players||[];
+    var rank=list.findIndex(function(p){return p.id===G.myId;})+1;
+    pgPhoneSyncScore(G,list);
+    pgEl(G,"pf-title").textContent=rank===1?"你是冠軍！":"比賽結束";
+    pgEl(G,"pf-sub").textContent=(rank?("你排第 "+rank+" 名 · "):"")+"總分 "+G.myScore+" 分";
+    pgEl(G,"pf-list").innerHTML=pgScoreRows(G,list,G.myId);
+    if(rank===1){sfx("win");confettiBurst();}
+    return;
+  }
+  if(G.cfg.phoneData)G.cfg.phoneData(G,data);
+}
+/* ---- screen builder ---- */
+function pgBuildScreens(G){
+  var cfg=G.cfg,p=G.p;
+  var wrap=document.querySelector("main.wrap");
+  var menu=document.createElement("section");
+  menu.id="screen-"+cfg.menuScreen;menu.className="hidden";
+  menu.innerHTML=
+    '<div class="topbar"><span class="badge">'+cfg.title+'</span><span class="spacer"></span>'
+    +'<button class="btn small" id="'+p+'-btn-menu-back">← 回主選單</button></div>'
+    +'<div class="hero" style="padding-top:6px"><h1 style="font-size:clamp(30px,5vw,48px)">'+cfg.menuHead+'</h1>'
+    +"<p>"+cfg.menuSub+"</p></div>"
+    +'<div class="cards">'
+    +'<button class="card '+cfg.cardClass+'" id="'+p+'-btn-role-tv"><span class="art">'+cfg.artTv+"</span>"
+    +"<h2>我是電視（主持）</h2><p>"+cfg.tvDesc+'</p><span class="go">建立房間 →</span></button>'
+    +'<button class="card c-blue" id="'+p+'-btn-role-phone"><span class="art">'+cfg.artPhone+"</span>"
+    +"<h2>我是手機（加入）</h2><p>"+cfg.phoneDesc+'</p><span class="go">加入房間 →</span></button>'
+    +'<button class="card c-green" id="'+p+'-btn-role-sim"><span class="art">'+cfg.artSim+"</span>"
+    +"<h2>同機模擬試玩</h2><p>"+cfg.simDesc+'</p><span class="go">直接試玩 →</span></button>'
+    +"</div>"
+    +'<p class="note">連線方式：電視與手機透過網路點對點連線（WebRTC），兩邊都要連上網路，不需安裝 App。提醒：雙裝置實際連線尚未在小米電視上實測；連不上時畫面會顯示原因與重試，也可先用同機模擬試玩法。</p>';
+  wrap.appendChild(menu);
+
+  var join=document.createElement("section");
+  join.id="screen-"+cfg.joinScreen;join.className="hidden";
+  join.innerHTML=
+    '<div class="phonewrap"><div class="topbar"><span class="badge">手機加入'+cfg.title+'</span>'
+    +'<span class="spacer"></span><button class="btn small" id="'+p+'-btn-join-back">← 返回</button></div>'
+    +'<div class="panel"><h2 style="margin:0 0 4px;font-size:26px;font-weight:900">加入'+cfg.title+'房間</h2>'
+    +'<p class="hint" style="margin:0">掃電視大廳的 QR 房間碼會自動填好；也可以手動輸入電視上的房間碼。取個暱稱就能進場。</p>'
+    +'<div class="scan-banner hidden" id="'+p+'-join-scan-banner">已掃碼加入：房間碼自動填好了，輸入暱稱按「加入房間」就好，不用打網址。</div>'
+    +'<label class="f" for="'+p+'-join-code">房間碼（6 碼）</label>'
+    +'<input class="code" id="'+p+'-join-code" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC123">'
+    +'<label class="f" for="'+p+'-join-name">你的暱稱</label>'
+    +'<div style="display:flex;gap:10px"><input id="'+p+'-join-name" type="text" maxlength="8" autocomplete="off" placeholder="例如：阿哲" style="flex:1">'
+    +'<button class="btn" id="'+p+'-btn-random-name" type="button">隨機</button></div>'
+    +'<button class="btn primary" id="'+p+'-btn-join" style="width:100%;margin-top:22px">加入房間</button>'
+    +'<div class="error" id="'+p+'-join-error" role="alert"></div>'
+    +'<p class="hint center" style="margin:16px 0 0">一直連不上？先用 '
+    +'<button class="btn small green" id="'+p+'-btn-join-sim" type="button">同機模擬試玩</button> 熟悉玩法。</p>'
+    +"</div></div>";
+  wrap.appendChild(join);
+
+  var stage=document.createElement("section");
+  stage.id="screen-"+cfg.stageScreen;stage.className="hidden";
+  stage.innerHTML=
+    '<div class="topbar"><span class="badge"><span class="dot wait" id="'+p+'-stage-dot"></span>'
+    +'<span id="'+p+'-stage-badge">建立房間中…</span></span><span class="spacer"></span>'
+    +'<button class="btn small" id="'+p+'-btn-leave">離開</button></div>'
+    +'<div id="'+p+'-lobby-view" class="lobby-grid hidden">'
+    +'<div class="panel center"><div class="hint" style="font-weight:900">房間碼</div>'
+    +'<div class="roomcode" id="'+p+'-room-code">------</div>'
+    +'<div class="qrbox" id="'+p+'-qrbox"><div class="ph">QR 產生中…</div></div>'
+    +'<p class="hint" id="'+p+'-qr-caption" style="margin:0;font-weight:900">手機相機掃 QR 直接加入，房間碼自動填好，輸入暱稱就好。</p>'
+    +'<p class="join-url" id="'+p+'-join-url"></p>'
+    +'<ol class="steps" style="text-align:left"><li>手機相機掃上方 QR（不用打網址）</li>'
+    +'<li>輸入暱稱，按「加入房間」</li><li>人到齊後，電視按「開始比賽」</li></ol>'
+    +'<p class="hint manual-hint" style="margin:8px 0 0;text-align:left">掃不到 QR 時：手機手動開啟上方網址，點「'+cfg.title+'」→「我是手機」，輸入房間碼加入。</p>'
+    +'<div class="error" id="'+p+'-host-error" role="alert" style="text-align:left"></div></div>'
+    +'<div class="panel"><h3 style="margin:0;font-size:22px;font-weight:900">比賽參賽者 <span class="num" id="'+p+'-player-count">0</span> 人</h3>'
+    +'<div class="players" id="'+p+'-lobby-players"></div>'
+    +'<div class="empty" id="'+p+'-lobby-empty">還沒有人加入。<br>請大家用手機相機掃左邊的 QR，輸入暱稱後就會出現在這裡。</div>'
+    +'<div style="display:flex;gap:10px;flex-wrap:wrap">'
+    +'<button class="btn" id="'+p+'-btn-add-bot">＋ 加入電腦玩家</button>'
+    +'<button class="btn primary" id="'+p+'-btn-start" disabled style="flex:1">開始遊戲</button></div>'
+    +'<p class="hint" style="margin:12px 0 0">'+cfg.lobbyHint+"</p></div></div>"
+    +'<div id="'+p+'-sim-setup" class="hidden"><div class="panel" style="max-width:620px;margin:0 auto">'
+    +'<h2 style="margin:0 0 4px;font-size:26px;font-weight:900">同機模擬試玩</h2>'
+    +'<p class="hint" style="margin:0">'+cfg.simSetupText+"</p>"
+    +'<label class="f" for="'+p+'-sim-name">你的暱稱</label>'
+    +'<input id="'+p+'-sim-name" type="text" maxlength="8" autocomplete="off" placeholder="例如：挑戰者">'
+    +'<button class="btn primary green" id="'+p+'-btn-sim-start" style="width:100%;margin-top:22px">'+cfg.simStartLabel+"</button>"
+    +"</div></div>"
+    +'<div id="'+p+'-game-view" class="game-grid hidden">'+cfg.stageHTML
+    +'<div><div class="panel scoreboard"><h3>排行榜</h3><div id="'+p+'-scoreboard"></div></div>'
+    +(cfg.sideHTML||"")+"</div></div>"
+    +'<div id="'+p+'-final-view" class="hidden"><div class="panel">'
+    +'<div class="champion"><div class="crown">♛</div><h2 id="'+p+'-champion-name">冠軍出爐！</h2>'
+    +'<p id="'+p+'-champion-sub"></p></div>'
+    +'<div class="final-list" id="'+p+'-final-list"></div>'
+    +'<div class="controls" style="max-width:560px;margin:20px auto 0">'
+    +'<button class="btn primary" id="'+p+'-btn-again">再來一場</button>'
+    +'<button class="btn" id="'+p+'-btn-final-home">回主選單</button></div>'
+    +"</div></div>";
+  wrap.appendChild(stage);
+
+  var phone=document.createElement("section");
+  phone.id="screen-"+cfg.phoneScreen;phone.className="hidden";
+  phone.innerHTML=
+    '<div class="phonewrap"><div class="phone-head">'
+    +'<span class="avatar" id="'+p+'-my-avatar">?</span>'
+    +'<span class="who" id="'+p+'-my-name">玩家</span>'
+    +'<span class="score"><span class="v num" id="'+p+'-my-score">0</span><br><span class="l">分數</span></span></div>'
+    +'<div class="error" id="'+p+'-phone-error" role="alert"></div>'
+    +'<div class="panel bigstatus" id="'+p+'-phone-wait"><div class="face">◎</div>'
+    +"<h2>已加入房間！</h2><p>"+cfg.phoneWaitText+"</p>"
+    +'<div id="'+p+'-phone-wait-players" style="margin-top:16px;text-align:left"></div></div>'
+    +'<div id="'+p+'-phone-custom" class="hidden">'+cfg.phoneHTML+"</div>"
+    +'<div class="panel hidden" id="'+p+'-phone-final"><div class="champion">'
+    +'<div class="crown">♛</div><h2 id="'+p+'-pf-title">比賽結束</h2><p id="'+p+'-pf-sub"></p></div>'
+    +'<div id="'+p+'-pf-list"></div>'
+    +'<button class="btn" id="'+p+'-btn-phone-home" style="width:100%;margin-top:18px">離開房間</button></div>'
+    +"</div>";
+  wrap.appendChild(phone);
+}
+function makePartyGame(cfg){
+  var G={key:cfg.key,p:cfg.prefix,cfg:cfg,mode:null,peer:null,hostConn:null,
+         roomCode:"",myId:null,myName:"",myColor:COLORS[0],myScore:0,
+         players:new Map(),phase:"idle",round:0,current:null,lastGain:{},
+         roundStart:0,duration:cfg.duration,timerInt:null,botTimers:[],
+         joinTimer:null,hostTimer:null,welcomed:false,
+         autoNext:null,autoNextEndsAt:0,phoneAutoNext:null};
+  PARTY_GAMES[cfg.key]=G;
+  pgBuildScreens(G);
+  var p=cfg.prefix;
+  $(p+"-btn-menu-back").addEventListener("click",function(){
+    showScreen("home");focusEl(cfg.homeBtn);
+  });
+  $(p+"-btn-role-tv").addEventListener("click",function(){sfx("select");pgStartHost(G);});
+  $(p+"-btn-role-phone").addEventListener("click",function(){
+    sfx("select");showScreen(cfg.joinScreen);hideError(p+"-join-error");
+    setTimeout(function(){($(p+"-join-code").value?$(p+"-join-name"):$(p+"-join-code")).focus();},60);
+  });
+  $(p+"-btn-role-sim").addEventListener("click",function(){sfx("select");pgOpenSim(G);});
+  $(p+"-btn-join-back").addEventListener("click",function(){
+    showScreen(cfg.menuScreen);focusEl(p+"-btn-role-phone");
+  });
+  $(p+"-btn-join-sim").addEventListener("click",function(){pgOpenSim(G);});
+  $(p+"-btn-join").addEventListener("click",function(){pgJoinRoom(G);});
+  $(p+"-join-code").addEventListener("input",function(){
+    this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
+  });
+  $(p+"-join-code").addEventListener("keydown",function(e){
+    if(e.key==="Enter"&&!e.isComposing)$(p+"-join-name").focus();
+  });
+  $(p+"-join-name").addEventListener("keydown",function(e){
+    if(e.key==="Enter"&&!e.isComposing)pgJoinRoom(G);
+  });
+  $(p+"-btn-random-name").addEventListener("click",function(){
+    $(p+"-join-name").value=RANDOM_NAMES[Math.floor(Math.random()*RANDOM_NAMES.length)];
+    $(p+"-join-name").focus();
+  });
+  $(p+"-btn-add-bot").addEventListener("click",function(){pgAddBot(G);});
+  $(p+"-btn-start").addEventListener("click",function(){
+    if(G.mode==="host")pgStartGame(G);
+  });
+  $(p+"-btn-sim-start").addEventListener("click",function(){pgStartSim(G);});
+  $(p+"-sim-name").addEventListener("keydown",function(e){
+    if(e.key==="Enter"&&!e.isComposing)$(p+"-btn-sim-start").click();
+  });
+  $(p+"-btn-again").addEventListener("click",function(){pgStartGame(G);});
+  $(p+"-btn-leave").addEventListener("click",leaveToHome);
+  $(p+"-btn-final-home").addEventListener("click",leaveToHome);
+  $(p+"-btn-phone-home").addEventListener("click",leaveToHome);
+  $(cfg.homeBtn).addEventListener("click",function(){
+    sfx("select");showScreen(cfg.menuScreen);focusEl(p+"-btn-role-tv");
+  });
+  if(cfg.wire)cfg.wire(G);
+  return G;
+}
+
+/* ================= 你畫我猜 ================= */
+var DR_WORDS=[
+  {w:"太陽",cat:"自然",icon:"sun"},{w:"月亮",cat:"自然",icon:"moon"},
+  {w:"星星",cat:"自然",icon:"star"},{w:"下雨",cat:"自然",icon:"rain",alias:["雨"]},
+  {w:"雪人",cat:"自然",icon:"snowman"},{w:"彩虹",cat:"自然",icon:"rainbow"},
+  {w:"房子",cat:"生活",icon:"house"},{w:"雨傘",cat:"生活",icon:"umbrella",alias:["傘"]},
+  {w:"眼鏡",cat:"生活",icon:"glasses"},{w:"帽子",cat:"生活",icon:"hat"},
+  {w:"鞋子",cat:"生活",icon:"shoe"},{w:"時鐘",cat:"生活",icon:"clock",alias:["鐘"]},
+  {w:"鑰匙",cat:"生活",icon:"key"},{w:"剪刀",cat:"生活",icon:"scissors"},
+  {w:"氣球",cat:"生活",icon:"balloon"},{w:"愛心",cat:"生活",icon:"heart",alias:["心"]},
+  {w:"蘋果",cat:"食物",icon:"apple"},{w:"香蕉",cat:"食物",icon:"banana"},
+  {w:"蛋糕",cat:"食物",icon:"cake"},{w:"冰淇淋",cat:"食物",icon:"icecream"},
+  {w:"珍珠奶茶",cat:"食物",icon:"boba",alias:["珍奶","奶茶"]},
+  {w:"披薩",cat:"食物",icon:"pizza"},{w:"西瓜",cat:"食物",icon:"watermelon"},
+  {w:"雞蛋",cat:"食物",icon:"egg",alias:["蛋"]},
+  {w:"貓咪",cat:"動物",icon:"cat",alias:["貓"]},{w:"小狗",cat:"動物",icon:"dog",alias:["狗"]},
+  {w:"小鳥",cat:"動物",icon:"bird",alias:["鳥"]},{w:"魚",cat:"動物",icon:"fish"},
+  {w:"蝴蝶",cat:"動物",icon:"butterfly"},{w:"烏龜",cat:"動物",icon:"turtle"},
+  {w:"兔子",cat:"動物",icon:"rabbit"},{w:"大象",cat:"動物",icon:"elephant"},
+  {w:"汽車",cat:"交通",icon:"car",alias:["車子","車"]},{w:"船",cat:"交通",icon:"boat"},
+  {w:"飛機",cat:"交通",icon:"plane"},{w:"火車",cat:"交通",icon:"train"},
+  {w:"腳踏車",cat:"交通",icon:"bike",alias:["自行車","單車"]},
+  {w:"樹",cat:"自然",icon:"tree"},{w:"花",cat:"自然",icon:"flower"},
+  {w:"吉他",cat:"生活",icon:"guitar"},{w:"足球",cat:"運動",icon:"soccer"},
+  {w:"籃球",cat:"運動",icon:"basketball"},{w:"游泳",cat:"運動",icon:"swim"},
+  {w:"聖誕樹",cat:"節日",icon:"xmas"},{w:"燈籠",cat:"節日",icon:"lantern"},
+  {w:"機器人",cat:"生活",icon:"robot"},{w:"火箭",cat:"交通",icon:"rocket"}
+];
+var DR_COLORS=["#141a33","#ef476f","#f4841f","#ffc61a","#0aa37e","#2f7de1","#7b5cff","#8a5a2b"];
+var DR_SIZES=[5,11,20];
+function drNorm(s){return String(s||"").trim().replace(/\s+/g,"").toLowerCase();}
+function drHint(word,revealFirst){
+  return word.split("").map(function(ch,i){
+    return (revealFirst&&i===0)?ch:"＿";
+  }).join("");
+}
+function drCtx(id){var c=$(id);return c?c.getContext("2d"):null;}
+function drClearCanvas(id){
+  var c=$(id);if(!c)return;
+  var ctx=c.getContext("2d");
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,c.width,c.height);
+}
+function drDrawSeg(ctx,seg){
+  if(!ctx||!seg||!seg.pts||!seg.pts.length)return;
+  ctx.strokeStyle=seg.c;ctx.lineWidth=seg.s;
+  ctx.lineCap="round";ctx.lineJoin="round";
+  ctx.beginPath();
+  ctx.moveTo(seg.pts[0][0],seg.pts[0][1]);
+  if(seg.pts.length===1)ctx.lineTo(seg.pts[0][0]+0.1,seg.pts[0][1]+0.1);
+  for(var i=1;i<seg.pts.length;i++)ctx.lineTo(seg.pts[i][0],seg.pts[i][1]);
+  ctx.stroke();
+}
+function drReplay(id,strokes){
+  drClearCanvas(id);
+  var ctx=drCtx(id);
+  (strokes||[]).forEach(function(seg){drDrawSeg(ctx,seg);});
+}
+/* drawing tools: colour / size / eraser / clear, pointer -> segments */
+function drWireTools(toolsId,canvasId,onSeg,onClear){
+  var tools=$(toolsId),canvas=$(canvasId);
+  if(!tools||!canvas)return;
+  var state={color:DR_COLORS[0],size:DR_SIZES[1],erase:false};
+  tools.innerHTML=
+    DR_COLORS.map(function(c,i){
+      return '<button type="button" class="swatch'+(i===0?" sel":"")+'" data-color="'+c
+        +'" style="background:'+c+'" aria-label="筆色"></button>';
+    }).join("")
+    +DR_SIZES.map(function(s,i){
+      return '<button type="button" class="toolbtn'+(i===1?" sel":"")+'" data-size="'+s+'">'
+        +["細","中","粗"][i]+"</button>";
+    }).join("")
+    +'<button type="button" class="toolbtn" data-erase="1">橡皮擦</button>'
+    +'<button type="button" class="toolbtn" data-clear="1">清除</button>';
+  tools.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("button"):null;
+    if(!b)return;
+    if(b.hasAttribute("data-color")){
+      state.color=b.getAttribute("data-color");state.erase=false;
+      tools.querySelectorAll(".swatch").forEach(function(x){x.classList.toggle("sel",x===b);});
+      tools.querySelector("[data-erase]").classList.remove("sel");
+    }else if(b.hasAttribute("data-size")){
+      state.size=parseInt(b.getAttribute("data-size"),10);
+      tools.querySelectorAll("[data-size]").forEach(function(x){x.classList.toggle("sel",x===b);});
+    }else if(b.hasAttribute("data-erase")){
+      state.erase=!state.erase;
+      b.classList.toggle("sel",state.erase);
+    }else if(b.hasAttribute("data-clear")){
+      drClearCanvas(canvasId);
+      if(onClear)onClear();
+    }
+  });
+  var drawing=false,pts=[],lastSend=0;
+  function pos(e){
+    var r=canvas.getBoundingClientRect();
+    return [Math.round(clamp((e.clientX-r.left)/r.width*800,0,800)),
+            Math.round(clamp((e.clientY-r.top)/r.height*600,0,600))];
+  }
+  function segNow(){
+    return {c:state.erase?"#ffffff":state.color,
+            s:state.erase?34:state.size,pts:pts.slice()};
+  }
+  function flush(){
+    if(pts.length>1||(pts.length===1&&!drawing)){
+      if(onSeg)onSeg(segNow());
+    }
+    pts=pts.length?[pts[pts.length-1]]:[];
+    lastSend=Date.now();
+  }
+  canvas.addEventListener("pointerdown",function(e){
+    if(canvas.dataset.enabled!=="1")return;
+    e.preventDefault();
+    try{canvas.setPointerCapture(e.pointerId);}catch(err){}
+    drawing=true;pts=[pos(e)];
+    drDrawSeg(canvas.getContext("2d"),segNow());
+  });
+  canvas.addEventListener("pointermove",function(e){
+    if(!drawing)return;
+    e.preventDefault();
+    var p=pos(e),last=pts[pts.length-1];
+    if(last&&Math.abs(p[0]-last[0])+Math.abs(p[1]-last[1])<4)return;
+    pts.push(p);
+    drDrawSeg(canvas.getContext("2d"),
+      {c:state.erase?"#ffffff":state.color,s:state.erase?34:state.size,
+       pts:[last,p]});
+    if(pts.length>=10||Date.now()-lastSend>70)flush();
+  });
+  function end(e){
+    if(!drawing)return;
+    drawing=false;
+    if(pts.length&&onSeg)onSeg(segNow());
+    pts=[];
+  }
+  canvas.addEventListener("pointerup",end);
+  canvas.addEventListener("pointercancel",end);
+}
+/* simple original icon drawings for bot drawers (polylines, 800x600) */
+function drLine(x1,y1,x2,y2,c,s){return {c:c||"#141a33",s:s||11,pts:[[x1,y1],[x2,y2]]};}
+function drCircle(cx,cy,r,c,s,ry){
+  var pts=[];
+  for(var i=0;i<=28;i++){var a=i/28*Math.PI*2;
+    pts.push([Math.round(cx+Math.cos(a)*r),Math.round(cy+Math.sin(a)*(ry||r))]);}
+  return {c:c||"#141a33",s:s||11,pts:pts};
+}
+function drArc(cx,cy,r,a0,a1,c,s,ry){
+  var pts=[];
+  for(var i=0;i<=24;i++){var a=a0+(a1-a0)*i/24;
+    pts.push([Math.round(cx+Math.cos(a)*r),Math.round(cy+Math.sin(a)*(ry||r))]);}
+  return {c:c||"#141a33",s:s||11,pts:pts};
+}
+function drRect(x,y,w,h,c,s){
+  return {c:c||"#141a33",s:s||11,pts:[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]]};
+}
+function drPoly(points,c,s){return {c:c||"#141a33",s:s||11,pts:points};}
+function drIconStrokes(icon){
+  var K="#141a33",R="#ef476f",O="#f4841f",Y="#ffc61a",G="#0aa37e",B="#2f7de1",P="#7b5cff",BR="#8a5a2b";
+  switch(icon){
+    case "sun":return [drCircle(400,300,110,O,14),
+      drLine(400,110,400,160,O,12),drLine(400,440,400,490,O,12),
+      drLine(210,300,260,300,O,12),drLine(540,300,590,300,O,12),
+      drLine(265,165,300,200,O,12),drLine(500,400,535,435,O,12),
+      drLine(535,165,500,200,O,12),drLine(300,400,265,435,O,12),
+      drCircle(365,280,10,K,10),drCircle(435,280,10,K,10),
+      drArc(400,320,45,0.2,Math.PI-0.2,K,10)];
+    case "moon":return [drArc(430,300,150,-1.2,1.2,Y,16),
+      drArc(500,300,130,1.1,-1.1,Y,16),
+      drPoly([[620,150],[635,185],[670,190],[640,215],[650,250],[620,225],[590,250],[600,215],[570,190],[605,185],[620,150]],Y,9)];
+    case "star":return [drPoly([[400,110],[455,255],[610,260],[485,355],[530,505],[400,415],[270,505],[315,355],[190,260],[345,255],[400,110]],Y,14)];
+    case "rain":return [drArc(400,280,150,Math.PI,2*Math.PI,B,14),drLine(250,280,550,280,B,14),
+      drLine(300,350,275,420,B,11),drLine(400,350,375,420,B,11),drLine(500,350,475,420,B,11),
+      drLine(350,450,325,520,B,11),drLine(450,450,425,520,B,11)];
+    case "snowman":return [drCircle(400,430,110,B,12),drCircle(400,260,78,B,12),
+      drCircle(375,245,9,K,9),drCircle(425,245,9,K,9),
+      drPoly([[400,265],[455,278],[400,290]],O,9),
+      drLine(320,400,235,330,BR,11),drLine(480,400,565,330,BR,11),
+      drRect(345,120,110,26,K,10),drRect(365,60,70,62,K,10)];
+    case "rainbow":return [drArc(400,470,240,Math.PI,2*Math.PI,R,18),drArc(400,470,195,Math.PI,2*Math.PI,O,18),
+      drArc(400,470,150,Math.PI,2*Math.PI,Y,18),drArc(400,470,105,Math.PI,2*Math.PI,G,18),
+      drArc(180,470,55,Math.PI,2*Math.PI,B,12),drArc(620,470,55,Math.PI,2*Math.PI,B,12)];
+    case "house":return [drPoly([[220,300],[400,150],[580,300]],R,14),drRect(270,300,260,190,BR,12),
+      drRect(365,385,70,105,BR,11),drRect(300,330,55,55,B,10),drRect(450,330,55,55,B,10),
+      drLine(490,215,490,150,K,11),drLine(490,150,545,150,K,11)];
+    case "umbrella":return [drArc(400,330,210,Math.PI,2*Math.PI,R,15),drLine(190,330,610,330,R,12),
+      drArc(242,330,52,Math.PI,0,R,10),drArc(348,330,52,Math.PI,0,R,10),
+      drArc(453,330,52,Math.PI,0,R,10),drArc(558,330,52,Math.PI,0,R,10),
+      drLine(400,330,400,500,K,12),drArc(435,500,35,Math.PI,0,K,12)];
+    case "glasses":return [drCircle(290,300,95,K,13),drCircle(510,300,95,K,13),
+      drLine(385,285,415,285,K,12),drLine(195,280,120,235,K,11),drLine(605,280,680,235,K,11)];
+    case "hat":return [drArc(400,360,140,Math.PI,2*Math.PI,P,14),drLine(180,360,620,360,P,14),
+      drLine(270,320,530,320,Y,16)];
+    case "shoe":return [drPoly([[220,430],[220,300],[330,300],[420,380],[580,400],[580,430],[220,430]],B,13),
+      drLine(220,465,580,465,K,13),drLine(330,330,385,365,R,10),drLine(360,315,415,350,R,10)];
+    case "clock":return [drCircle(400,300,170,K,14),drLine(400,300,400,190,K,12),
+      drLine(400,300,490,340,R,12),drCircle(400,300,12,K,12),
+      drLine(400,150,400,175,K,10),drLine(400,425,400,450,K,10),
+      drLine(250,300,275,300,K,10),drLine(525,300,550,300,K,10)];
+    case "key":return [drCircle(300,300,95,Y,15),drLine(390,300,620,300,Y,15),
+      drLine(540,300,540,380,Y,14),drLine(615,300,615,405,Y,14)];
+    case "scissors":return [drCircle(285,440,55,B,12),drCircle(515,440,55,B,12),
+      drLine(320,395,520,160,K,12),drLine(480,395,280,160,K,12),drCircle(400,300,11,R,11)];
+    case "balloon":return [drCircle(400,255,125,R,14,150),drPoly([[385,405],[415,405],[400,435],[385,405]],R,10),
+      drArc(400,485,45,-Math.PI/2,Math.PI/2,K,9)];
+    case "heart":return [drPoly([[400,500],[240,340],[225,225],[300,160],[400,235],[500,160],[575,225],[560,340],[400,500]],R,15)];
+    case "apple":return [drCircle(400,340,140,R,14,150),drLine(400,205,425,140,BR,12),
+      drArc(475,150,55,Math.PI,0.2,G,12,32)];
+    case "banana":return [drArc(400,240,200,0.15,Math.PI-0.4,Y,16,190),
+      drArc(400,205,200,0.15,Math.PI-0.4,Y,16,190),drLine(585,300,615,255,BR,12)];
+    case "cake":return [drRect(230,340,340,130,R,13),drRect(270,250,260,95,P,13),
+      drLine(330,250,330,190,Y,10),drLine(400,250,400,190,Y,10),drLine(470,250,470,190,Y,10),
+      drCircle(330,172,14,O,12),drCircle(400,172,14,O,12),drCircle(470,172,14,O,12)];
+    case "icecream":return [drPoly([[320,320],[480,320],[400,530],[320,320]],BR,13),
+      drCircle(400,240,105,R,14),drLine(345,380,430,460,BR,8),drLine(455,380,375,465,BR,8)];
+    case "boba":return [drPoly([[310,190],[490,190],[465,520],[335,520],[310,190]],BR,13),
+      drLine(300,190,500,190,K,12),drLine(430,190,490,80,R,14),
+      drCircle(365,470,24,K,18),drCircle(425,485,24,K,18),drCircle(395,425,24,K,18)];
+    case "pizza":return [drPoly([[210,190],[590,190],[400,530],[210,190]],Y,14),
+      drLine(210,190,590,190,BR,20),drCircle(340,280,34,R,13),
+      drCircle(455,275,34,R,13),drCircle(400,385,34,R,13)];
+    case "watermelon":return [drArc(400,230,230,0,Math.PI,G,16,210),
+      drArc(400,230,185,0,Math.PI,R,13,168),
+      drCircle(320,330,10,K,10),drCircle(400,370,10,K,10),drCircle(480,330,10,K,10)];
+    case "egg":return [drCircle(400,320,130,K,13,165),drCircle(400,350,58,Y,20)];
+    case "cat":return [drCircle(400,320,145,O,14),drPoly([[285,235],[275,120],[365,185]],O,12),
+      drPoly([[515,235],[525,120],[435,185]],O,12),
+      drCircle(345,300,11,K,11),drCircle(455,300,11,K,11),
+      drPoly([[385,345],[415,345],[400,365],[385,345]],R,9),
+      drLine(180,330,290,345,K,8),drLine(180,375,290,360,K,8),
+      drLine(620,330,510,345,K,8),drLine(620,375,510,360,K,8)];
+    case "dog":return [drCircle(400,320,140,BR,14),
+      drArc(275,300,55,-1.4,1.6,BR,16,95),drArc(525,300,55,-1.6,1.4,BR,16,95),
+      drCircle(345,295,11,K,11),drCircle(455,295,11,K,11),
+      drCircle(400,360,52,K,11,38),drCircle(400,340,20,K,18),
+      drArc(400,430,34,0,Math.PI,R,16,55)];
+    case "bird":return [drCircle(390,330,125,B,14,105),drCircle(505,225,68,B,13),
+      drPoly([[565,215],[640,240],[565,265]],O,11),drCircle(520,210,10,K,10),
+      drArc(370,335,70,0.3,2.6,P,12,48),drLine(370,435,370,500,O,10),drLine(425,435,425,500,O,10),
+      drArc(300,300,60,2.4,4.4,B,12,40)];
+    case "fish":return [drPoly([[190,300],[420,175],[610,300],[420,425],[190,300]],B,14),
+      drPoly([[195,300],[105,205],[105,395],[195,300]],O,12),
+      drCircle(520,275,12,K,12),drArc(455,300,55,-1.1,1.1,K,10),
+      drCircle(300,255,22,B,9),drCircle(355,335,22,B,9)];
+    case "butterfly":return [drCircle(290,245,95,P,13,75),drCircle(510,245,95,P,13,75),
+      drCircle(305,395,78,R,13,62),drCircle(495,395,78,R,13,62),
+      drLine(400,210,400,450,K,16),drArc(355,165,48,3.6,5.6,K,9),drArc(445,165,48,-2.6,-0.5,K,9)];
+    case "turtle":return [drArc(400,380,190,Math.PI,2*Math.PI,G,15,140),drLine(210,380,590,380,G,13),
+      drCircle(625,345,48,G,12),drCircle(640,335,8,K,8),
+      drLine(300,380,300,455,G,13),drLine(500,380,500,455,G,13),
+      drCircle(400,300,55,BR,10),drCircle(300,330,38,BR,9),drCircle(500,330,38,BR,9)];
+    case "rabbit":return [drCircle(400,360,125,K,13),
+      drCircle(335,175,42,R,12,105),drCircle(465,175,42,R,12,105),
+      drCircle(350,340,11,K,11),drCircle(450,340,11,K,11),
+      drPoly([[385,385],[415,385],[400,402],[385,385]],R,9),
+      drRect(382,410,36,34,K,9)];
+    case "elephant":return [drCircle(380,300,150,B,14,135),drCircle(545,275,85,B,13),
+      drArc(610,320,42,-1.2,1.5,B,16,95),drCircle(560,255,10,K,10),
+      drArc(490,290,55,-1.3,1.3,P,12,80),
+      drLine(300,420,300,500,B,16),drLine(460,420,460,500,B,16)];
+    case "car":return [drPoly([[190,410],[215,320],[320,310],[375,225],[520,225],[575,310],[620,325],[620,410]],R,13),
+      drLine(190,410,620,410,R,13),drCircle(295,425,52,K,16),drCircle(525,425,52,K,16),
+      drLine(405,240,405,310,K,10),drRect(330,245,60,58,B,9),drRect(420,245,70,58,B,9)];
+    case "boat":return [drPoly([[210,420],[590,420],[525,505],[285,505],[210,420]],BR,13),
+      drLine(400,420,400,150,K,12),drPoly([[400,165],[400,400],[545,400],[400,165]],Y,12),
+      drPoly([[385,200],[385,400],[275,400],[385,200]],R,12),
+      drArc(250,545,55,Math.PI,2*Math.PI,B,10),drArc(400,545,55,Math.PI,2*Math.PI,B,10),drArc(550,545,55,Math.PI,2*Math.PI,B,10)];
+    case "plane":return [drPoly([[150,340],[520,300],[650,255],[655,300],[540,360],[250,395],[150,340]],B,13),
+      drPoly([[380,325],[300,205],[365,195],[460,315]],R,12),
+      drPoly([[215,355],[150,455],[215,460],[300,380]],R,12),
+      drCircle(520,305,13,Y,11),drCircle(460,315,13,Y,11),drCircle(400,325,13,Y,11)];
+    case "train":return [drRect(215,190,330,230,R,13),drRect(250,225,115,90,B,11),
+      drRect(395,225,115,90,B,11),drCircle(300,465,42,K,15),drCircle(470,465,42,K,15),
+      drLine(180,525,620,525,K,12),drRect(545,255,70,165,G,12)];
+    case "bike":return [drCircle(255,430,85,K,12),drCircle(555,430,85,K,12),
+      drLine(255,430,380,300,R,11),drLine(380,300,555,430,R,11),
+      drLine(380,300,345,430,R,11),drLine(345,430,255,430,R,11),
+      drLine(345,430,520,300,R,11),drLine(520,300,555,430,R,11),
+      drLine(345,275,415,275,K,11),drLine(495,275,560,260,K,11)];
+    case "tree":return [drRect(375,360,50,150,BR,14),drCircle(400,255,130,G,14),
+      drCircle(300,320,75,G,12),drCircle(500,320,75,G,12),
+      drCircle(355,240,15,R,13),drCircle(455,300,15,R,13),drCircle(410,180,15,R,13)];
+    case "flower":return [drCircle(400,175,52,R,13),drCircle(310,245,52,R,13),
+      drCircle(490,245,52,R,13),drCircle(345,335,52,R,13),drCircle(455,335,52,R,13),
+      drCircle(400,265,48,Y,16),drLine(400,320,400,520,G,13),
+      drArc(460,440,55,Math.PI,0.3,G,11,30)];
+    case "guitar":return [drCircle(330,390,115,BR,14),drCircle(415,300,82,BR,13),
+      drCircle(385,335,38,K,14),drLine(465,245,625,95,BR,20),
+      drLine(600,80,650,130,K,14)];
+    case "soccer":return [drCircle(400,300,165,K,14),
+      drPoly([[400,235],[460,280],[437,350],[363,350],[340,280],[400,235]],K,11),
+      drLine(400,135,400,235,K,10),drLine(545,225,460,280,K,10),
+      drLine(500,430,437,350,K,10),drLine(300,430,363,350,K,10),drLine(255,225,340,280,K,10)];
+    case "basketball":return [drCircle(400,300,165,O,14),drLine(235,300,565,300,K,10),
+      drLine(400,135,400,465,K,10),drArc(300,300,95,-1.2,1.2,K,10,150),
+      drArc(500,300,95,1.94,4.34,K,10,150)];
+    case "swim":return [drCircle(290,255,48,Y,13),drArc(430,330,120,2.8,5.9,B,14,60),
+      drLine(330,300,500,250,B,13),
+      drArc(230,445,70,Math.PI,2*Math.PI,B,11),drArc(400,445,70,Math.PI,2*Math.PI,B,11),drArc(570,445,70,Math.PI,2*Math.PI,B,11)];
+    case "xmas":return [drPoly([[400,110],[490,260],[310,260],[400,110]],G,13),
+      drPoly([[400,215],[530,400],[270,400],[400,215]],G,13),drRect(375,400,50,80,BR,12),
+      drCircle(400,300,15,R,13),drCircle(345,365,15,Y,13),drCircle(465,360,15,B,13),
+      drPoly([[400,55],[412,85],[442,87],[418,105],[426,135],[400,117],[374,135],[382,105],[358,87],[388,85],[400,55]],Y,9)];
+    case "lantern":return [drCircle(400,310,135,R,14,155),drRect(345,125,110,34,Y,11),
+      drRect(345,460,110,34,Y,11),drLine(400,494,400,555,Y,10),
+      drArc(400,310,70,-1.35,1.35,Y,9,150),drArc(400,310,70,1.79,4.49,Y,9,150)];
+    case "robot":return [drRect(275,205,250,200,B,13),drRect(320,425,160,105,P,12),
+      drLine(400,205,400,130,K,11),drCircle(400,112,22,R,16),
+      drCircle(345,290,20,Y,16),drCircle(455,290,20,Y,16),
+      drRect(345,350,110,28,K,10),drLine(275,300,195,390,B,14),drLine(525,300,605,390,B,14)];
+    case "rocket":return [drPoly([[400,90],[490,240],[490,430],[310,430],[310,240],[400,90]],R,13),
+      drCircle(400,275,48,B,12),drPoly([[310,360],[215,500],[310,470]],O,12),
+      drPoly([[490,360],[585,500],[490,470]],O,12),
+      drPoly([[365,430],[435,430],[400,545],[365,430]],Y,12)];
+    default:return [drCircle(400,300,140,K,13),drCircle(350,270,12,K,12),
+      drCircle(450,270,12,K,12),drArc(400,330,70,0.2,Math.PI-0.2,K,11)];
+  }
+}
+function drFeedHTML(feed){
+  if(!feed.length)return '<div class="gf">還沒有人猜，快看圖猜猜看！</div>';
+  return feed.slice(-6).map(function(f){
+    return '<div class="gf'+(f.correct?" good":"")+'"><b>'+esc(f.name)+"</b> "
+      +(f.correct?"答對了！":"猜「"+esc(f.text)+"」")+"</div>";
+  }).join("");
+}
+function drRenderStage(G){
+  var cur=G.current;
+  $("dr-progress").textContent="第 "+(G.round+1)+" / "+G.cfg.totalRounds+" 回合";
+  $("dr-cat").textContent=cur.word.cat+" · 畫者："+cur.drawerName;
+  $("dr-hint").textContent=drHint(cur.word.w,cur.hintShown);
+  $("dr-feed").innerHTML=drFeedHTML(cur.feed);
+  drReplay("dr-canvas",cur.strokes);
+  drRenderOptions(G,null);
+  var mine=G.mode==="sim"&&cur.drawerId==="me";
+  $("dr-sim-box").classList.toggle("hidden",!mine);
+  $("dr-sim-canvas").dataset.enabled=mine?"1":"0";
+  if(mine)drReplay("dr-sim-canvas",cur.strokes);
+  $("dr-options-label").textContent=G.mode==="sim"
+    ?(mine?"你來畫，電腦玩家猜！":"換電腦畫，你選答案猜！")
+    :"遙控器玩家選答案猜（手機玩家在手機輸入）";
+  $("dr-btn-reveal").classList.remove("hidden");
+  pgCancelAutoNext(G);
+}
+function drRenderOptions(G,correctIdx){
+  var cur=G.current;
+  var guesserId=G.mode==="sim"?"me":"tv";
+  var already=cur.guessed.has(guesserId)||cur.drawerId===guesserId;
+  $("dr-options").innerHTML=qzOptionsHTML(cur.options,true,null,correctIdx);
+  Array.from($("dr-options").querySelectorAll("button")).forEach(function(b,i){
+    b.disabled=already||G.phase!=="playing"||cur.wrongOptions.has(i);
+    if(cur.wrongOptions.has(i))b.classList.add("dim");
+    b.addEventListener("click",function(){
+      drSubmitGuess(G,guesserId,cur.options[i],i);
+    });
+  });
+}
+function drBuzz(text,bad){
+  var pill=$("dr-buzz");
+  pill.textContent=text;
+  pill.className="pill show"+(bad?" bad":"");
+}
+function drGuessers(G){
+  return Array.from(G.players.values()).filter(function(p){
+    return p.online&&p.id!==G.current.drawerId;
+  });
+}
+function drSubmitGuess(G,playerId,text,optionIdx){
+  var cur=G.current;
+  if(G.phase!=="playing"||!cur)return false;
+  var p=G.players.get(playerId);
+  if(!p||!p.online||playerId===cur.drawerId||cur.guessed.has(playerId))return false;
+  var guess=drNorm(text);
+  if(!guess)return false;
+  var answers=[cur.word.w].concat(cur.word.alias||[]).map(drNorm);
+  if(answers.indexOf(guess)>=0){
+    var elapsed=(Date.now()-G.roundStart)/1000;
+    cur.guessed.set(playerId,{at:elapsed});
+    if(cur.firstGuesser===null)cur.firstGuesser=playerId;
+    cur.feed.push({name:p.name,text:text,correct:true});
+    drBuzz(p.name+" 答對了！");
+    sfx("found");
+    if(G.mode==="host")pgBroadcast(G,{t:"guess-feed",name:p.name,correct:true,
+      guessed:Array.from(cur.guessed.keys())});
+    $("dr-feed").innerHTML=drFeedHTML(cur.feed);
+    drRenderOptions(G,null);
+    var guessers=drGuessers(G);
+    if(guessers.length&&guessers.every(function(x){return cur.guessed.has(x.id);}))
+      setTimeout(function(){if(G.phase==="playing")pgRevealFlow(G);},800);
+    return true;
+  }
+  cur.penalties[playerId]=(cur.penalties[playerId]||0)+10;
+  if(optionIdx!=null&&(playerId==="tv"||playerId==="me"))cur.wrongOptions.add(optionIdx);
+  cur.feed.push({name:p.name,text:String(text).slice(0,12),correct:false});
+  drBuzz(p.name+" 猜「"+String(text).slice(0,12)+"」，不對喔",true);
+  sfx("wrong");
+  if(G.mode==="host")pgBroadcast(G,{t:"guess-feed",name:p.name,text:String(text).slice(0,12),correct:false});
+  $("dr-feed").innerHTML=drFeedHTML(cur.feed);
+  drRenderOptions(G,null);
+  return false;
+}
+function drApplySeg(G,seg,fromDrawer){
+  var cur=G.current;
+  if(G.phase!=="playing"||!cur)return;
+  cur.strokes.push(seg);
+  drDrawSeg(drCtx("dr-canvas"),seg);
+  if(G.mode==="host"){
+    G.players.forEach(function(p){
+      if(p.conn&&p.id!==cur.drawerId)pgSend(p.conn,{t:"seg",seg:seg});
+    });
+  }
+}
+function drApplyClear(G){
+  var cur=G.current;
+  if(G.phase!=="playing"||!cur)return;
+  cur.strokes=[];
+  drClearCanvas("dr-canvas");
+  if(G.mode==="host"){
+    G.players.forEach(function(p){
+      if(p.conn&&p.id!==cur.drawerId)pgSend(p.conn,{t:"clear"});
+    });
+  }
+}
+function drBotDraw(G){
+  var cur=G.current;
+  var strokes=drIconStrokes(cur.word.icon);
+  var delay=600;
+  strokes.forEach(function(seg){
+    var chunks=Math.max(1,Math.ceil(seg.pts.length/6));
+    for(var c=0;c<chunks;c++){
+      (function(part,d){
+        G.botTimers.push(setTimeout(function(){
+          if(G.phase==="playing"&&G.current===cur)drApplySeg(G,part,true);
+        },d));
+      })({c:seg.c,s:seg.s,pts:seg.pts.slice(c*6,c*6+7)},delay);
+      delay+=420;
+    }
+  });
+}
+function drScheduleBots(G){
+  var cur=G.current;
+  G.players.forEach(function(p){
+    if(!p.bot||!p.online||p.id===cur.drawerId)return;
+    var attempts=3;
+    for(var a=0;a<attempts;a++){
+      (function(bot,idx){
+        var delay=9000+idx*13000+Math.random()*7000;
+        G.botTimers.push(setTimeout(function(){
+          if(G.phase!=="playing"||G.current!==cur||cur.guessed.has(bot.id))return;
+          var chance=Math.min(0.8,0.3+cur.strokes.length/160+idx*0.18);
+          if(Math.random()<chance){
+            drSubmitGuess(G,bot.id,cur.word.w,null);
+          }else{
+            var wrong=cur.options.filter(function(o){return o!==cur.word.w;});
+            drSubmitGuess(G,bot.id,wrong[Math.floor(Math.random()*wrong.length)],null);
+          }
+        },delay));
+      })(p,a);
+    }
+  });
+}
+function drPayloadFor(G,p){
+  var cur=G.current;
+  var isDrawer=p.id===cur.drawerId;
+  return {t:"round",round:G.round,total:G.cfg.totalRounds,
+    drawerId:cur.drawerId,drawerName:cur.drawerName,
+    cat:cur.word.cat,hint:drHint(cur.word.w,cur.hintShown),
+    word:isDrawer?cur.word.w:null,seconds:G.duration,
+    strokes:cur.strokes,feed:cur.feed,
+    guessed:Array.from(cur.guessed.keys())};
+}
+function drRevealPayloadFor(G,p){
+  var cur=G.current;
+  var remain=G.autoNextEndsAt?Math.ceil((G.autoNextEndsAt-Date.now())/1000):AUTO_NEXT_SECONDS;
+  return {t:"reveal",word:cur.word.w,drawerName:cur.drawerName,
+    gained:G.lastGain[p.id]||0,
+    correctNames:Array.from(cur.guessed.keys()).map(function(id){
+      var x=G.players.get(id);return x?x.name:"";
+    }).filter(Boolean),
+    players:pgPublic(G),nextIn:Math.max(0,remain),
+    isFinal:G.round+1>=G.cfg.totalRounds};
+}
+var drawGame=makePartyGame({
+  key:"draw",prefix:"dr",title:"你畫我猜",homeBtn:"btn-game-draw",
+  menuScreen:"drawmenu",joinScreen:"drjoin",stageScreen:"drstage",phoneScreen:"drphone",
+  peerPrefix:"muse-tvdraw-",totalRounds:6,roundUnit:"回合",nextLabel:"下一回合",
+  duration:60,minPlayers:2,startHint:"等手機玩家加入或加電腦玩家…",
+  cardClass:"c-purple",
+  menuHead:'一個人畫，<span class="hl">大家搶猜</span>！',
+  menuSub:"共 6 回合輪流當畫者，每回合 60 秒。畫者在手機看題目畫圖，電視即時顯示，其他人搶答猜，答對畫者和答者都得分。",
+  tvDesc:"在小米電視或電腦開啟，建立房間，手機掃大廳 QR 加入。遙控器玩家用選項猜，也可以當主持。",
+  phoneDesc:"掃電視大廳的 QR 直接加入（或手動輸入房間碼）。輪到你畫時手機會顯示題目和畫布。",
+  simDesc:"不用連線，一台裝置就能玩：你和兩位電腦玩家輪流畫、輪流猜。",
+  simSetupText:"你對上兩位電腦玩家「小葵」和「阿布」，輪流當畫者。你畫的時候用滑鼠或觸控在畫布上畫；電腦畫的時候選答案猜。",
+  simStartLabel:"開始你畫我猜",
+  lobbyHint:"至少要一位手機玩家（或電腦玩家）當畫者才能開始。遙控器玩家用電視上的選項猜，手機玩家在手機輸入答案，輪流換畫者，倒數自動換回合。",
+  phoneWaitText:"看著電視，等主持人開始遊戲。<br>輪到你畫時，手機會出現題目和畫布；別人畫時，在手機輸入答案搶猜。",
+  artTv:'<svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid slice"><rect width="320" height="86" fill="#241445"/><rect x="70" y="10" width="180" height="58" rx="8" fill="#fff" stroke="#7b5cff" stroke-width="5"/><path d="M105 52 q25-30 50-8 q22 20 48-14" stroke="#ef476f" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="212" cy="30" r="9" fill="#ffc61a"/><path d="M140 78h40" stroke="#7b5cff" stroke-width="6" stroke-linecap="round"/></svg>',
+  artPhone:'<svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid slice"><rect width="320" height="86" fill="#241445"/><rect x="128" y="5" width="64" height="76" rx="10" fill="#fff" stroke="#7b5cff" stroke-width="5"/><path d="M142 58 q14-24 28-8 q12 13 24-10" stroke="#2f7de1" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M196 62 l26-26 10 10-26 26-13 3z" fill="#ffc61a" stroke="#141a33" stroke-width="3"/></svg>',
+  artSim:'<svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid slice"><rect width="320" height="86" fill="#0b3d33"/><rect x="95" y="12" width="130" height="62" rx="8" fill="#fff"/><path d="M120 58 q22-32 45-10 q20 19 42-12" stroke="#0aa37e" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M225 62 l30-30 11 11-30 30-14 3z" fill="#ffc61a" stroke="#141a33" stroke-width="3"/></svg>',
+  stageHTML:
+    '<div class="panel"><div class="meta"><span id="dr-progress">第 1 / 6 回合</span>'
+    +'<span class="cat" id="dr-cat">生活</span><span class="timer num" id="dr-timer">60</span></div>'
+    +'<div class="timerbar"><i id="dr-timer-fill"></i></div>'
+    +'<div class="word-hint" id="dr-hint">＿ ＿</div>'
+    +'<div class="buzz"><span class="pill" id="dr-buzz"></span></div>'
+    +'<div class="draw-canvas-wrap"><canvas id="dr-canvas" width="800" height="600" aria-label="畫者即時畫作"></canvas></div>'
+    +'<p class="hint center" id="dr-options-label" style="margin:10px 0 6px;font-weight:900">遙控器玩家選答案猜</p>'
+    +'<div class="options" id="dr-options"></div>'
+    +'<div class="guess-feed" id="dr-feed"></div>'
+    +'<div class="controls"><button class="btn blue" id="dr-btn-reveal">公布答案</button>'
+    +'<div class="countdown-banner hidden" id="dr-next-countdown" role="status" aria-live="polite"></div></div></div>',
+  sideHTML:
+    '<div class="panel sidebox hidden" id="dr-sim-box"><h3>你的畫布（在這裡畫）</h3>'
+    +'<div class="draw-canvas-wrap"><canvas id="dr-sim-canvas" width="800" height="600" aria-label="你的畫布"></canvas></div>'
+    +'<div class="draw-tools" id="dr-sim-tools"></div>'
+    +'<p class="hint" style="margin:8px 0 0">題目顯示在電視畫面上方，畫給電腦玩家猜！</p></div>',
+  phoneHTML:
+    '<div class="panel hidden" id="dr-p-drawer">'
+    +'<div class="meta"><span id="dr-pd-progress">第 1 / 6 回合</span><span class="cat">你來畫！</span>'
+    +'<span class="timer num" id="dr-pd-timer">60</span></div>'
+    +'<div class="timerbar"><i id="dr-pd-timer-fill"></i></div>'
+    +'<p class="hint center" style="margin:8px 0 0;font-weight:900">題目是（不要唸出來！）</p>'
+    +'<div class="drawer-word" id="dr-p-word">？？</div>'
+    +'<div class="draw-canvas-wrap"><canvas id="dr-p-canvas" width="800" height="600" aria-label="你的畫布"></canvas></div>'
+    +'<div class="draw-tools" id="dr-p-tools"></div>'
+    +'<div class="guess-feed" id="dr-pd-feed"></div></div>'
+    +'<div class="panel hidden" id="dr-p-guess">'
+    +'<div class="meta"><span id="dr-pg-progress">第 1 / 6 回合</span><span class="cat" id="dr-pg-cat">生活</span>'
+    +'<span class="timer num" id="dr-pg-timer">60</span></div>'
+    +'<div class="timerbar"><i id="dr-pg-timer-fill"></i></div>'
+    +'<div class="word-hint" id="dr-pg-hint">＿ ＿</div>'
+    +'<p class="hint center" id="dr-pg-drawer" style="margin:0;font-weight:900"></p>'
+    +'<div class="draw-canvas-wrap" style="margin-top:10px"><canvas id="dr-p-mini" width="800" height="600" aria-label="畫者即時畫作"></canvas></div>'
+    +'<div class="guess-row"><input id="dr-p-guess-input" type="text" maxlength="12" autocomplete="off" placeholder="輸入你猜的答案">'
+    +'<button class="btn primary" id="dr-p-guess-btn" style="flex:none">搶答</button></div>'
+    +'<p class="hint center" id="dr-pg-status" style="margin:8px 0 0">看電視或上方小畫面，猜到了就快輸入！猜錯扣 10 分。</p>'
+    +'<div class="guess-feed" id="dr-pg-feed"></div></div>'
+    +'<div class="panel bigstatus hidden" id="dr-p-result">'
+    +'<div class="face" id="dr-pr-face">★</div><h2 id="dr-pr-title">答案公布</h2>'
+    +'<p id="dr-pr-text"></p>'
+    +'<div class="countdown-banner small hidden" id="dr-pr-countdown" role="status" aria-live="polite"></div>'
+    +'<div id="dr-pr-scores" style="margin-top:16px;text-align:left"></div></div>',
+  wire:function(G){
+    drWireTools("dr-sim-tools","dr-sim-canvas",function(seg){
+      if(G.current&&G.current.drawerId==="me")drApplySeg(G,seg,true);
+    },function(){
+      if(G.current&&G.current.drawerId==="me")drApplyClear(G);
+    });
+    drWireTools("dr-p-tools","dr-p-canvas",function(seg){
+      if(G.phoneIsDrawer)pgSend(G.hostConn,{t:"seg",seg:seg});
+    },function(){
+      if(G.phoneIsDrawer)pgSend(G.hostConn,{t:"clear"});
+    });
+    $("dr-btn-reveal").addEventListener("click",function(){
+      if(G.phase==="playing")pgRevealFlow(G);
+    });
+    function sendGuess(){
+      var input=$("dr-p-guess-input");
+      var text=input.value.trim();
+      if(!text||G.phoneGuessed)return;
+      pgSend(G.hostConn,{t:"guess",text:text});
+      input.value="";
+    }
+    $("dr-p-guess-btn").addEventListener("click",sendGuess);
+    $("dr-p-guess-input").addEventListener("keydown",function(e){
+      if(e.key==="Enter"&&!e.isComposing)sendGuess();
+    });
+  },
+  setup:function(G){
+    G.deck=shuffle(DR_WORDS).slice(0,G.cfg.totalRounds);
+    G.drawerOrder=Array.from(G.players.values())
+      .filter(function(p){return !p.tv;}).map(function(p){return p.id;});
+    G.drawerIdx=0;
+  },
+  begin:function(G){
+    var order=G.drawerOrder.filter(function(id){
+      var p=G.players.get(id);return p&&p.online;
+    });
+    if(!order.length)order=Array.from(G.players.keys());
+    var drawerId=order[G.drawerIdx%order.length];
+    G.drawerIdx++;
+    var drawer=G.players.get(drawerId);
+    var word=G.deck[G.round%G.deck.length];
+    var decoys=shuffle(DR_WORDS.filter(function(x){
+      return x.w!==word.w&&x.cat===word.cat;
+    })).slice(0,3);
+    if(decoys.length<3)
+      decoys=decoys.concat(shuffle(DR_WORDS.filter(function(x){
+        return x.w!==word.w&&decoys.indexOf(x)<0;
+      })).slice(0,3-decoys.length));
+    G.current={word:word,drawerId:drawerId,
+      drawerName:drawer?drawer.name:"畫者",
+      options:shuffle([word.w].concat(decoys.map(function(d){return d.w;}))),
+      strokes:[],feed:[],guessed:new Map(),firstGuesser:null,
+      penalties:{},wrongOptions:new Set(),hintShown:false};
+    drRenderStage(G);
+    if(G.mode==="sim"&&drawerId==="me"){
+      $("dr-hint").textContent="題目："+word.w+"（"+word.cat+"）";
+      drBuzz("輪到你畫「"+word.w+"」，在畫布上畫給電腦猜！");
+    }else{
+      drBuzz(drawer.name+" 正在畫，大家快猜！");
+    }
+    if(G.mode==="host"){
+      G.players.forEach(function(p){
+        if(p.conn)pgSend(p.conn,drPayloadFor(G,p));
+      });
+    }
+    if(drawer&&drawer.bot)drBotDraw(G);
+    drScheduleBots(G);
+    sfx("select");
+  },
+  onTick:function(G,remain){
+    if(remain<=30&&G.current&&!G.current.hintShown){
+      G.current.hintShown=true;
+      if(!(G.mode==="sim"&&G.current.drawerId==="me"))
+        $("dr-hint").textContent=drHint(G.current.word.w,true);
+      drBuzz("提示：第一個字是「"+G.current.word.w.charAt(0)+"」");
+      if(G.mode==="host")pgBroadcast(G,{t:"hint",
+        hint:drHint(G.current.word.w,true)});
+    }
+  },
+  reveal:function(G){
+    var cur=G.current;
+    var drawerGain=Math.min(240,cur.guessed.size*60);
+    G.players.forEach(function(p){
+      var gain=0;
+      if(cur.guessed.has(p.id)){
+        var at=cur.guessed.get(p.id).at;
+        gain=100+Math.round(Math.max(0,G.duration-at)/G.duration*100);
+        if(p.id===cur.firstGuesser)gain+=30;
+      }
+      if(p.id===cur.drawerId)gain+=drawerGain;
+      gain-=(cur.penalties[p.id]||0);
+      G.lastGain[p.id]=gain;
+      p.score+=gain;
+    });
+    $("dr-hint").textContent="答案："+cur.word.w;
+    drBuzz(cur.guessed.size
+      ?"答案是「"+cur.word.w+"」，"+cur.guessed.size+" 人答對，畫者 +"+drawerGain+" 分！"
+      :"答案是「"+cur.word.w+"」，這回合沒人猜到");
+    $("dr-btn-reveal").classList.add("hidden");
+    $("dr-sim-canvas").dataset.enabled="0";
+    drRenderOptions(G,cur.options.indexOf(cur.word.w));
+    if(cur.guessed.has(G.mode==="sim"?"me":"tv"))sfx("found");
+  },
+  payloadFor:drPayloadFor,
+  revealPayloadFor:drRevealPayloadFor,
+  guestData:function(G,conn,data){
+    var cur=G.current;
+    if(!cur||G.phase!=="playing")return;
+    if(data.t==="guess"){
+      drSubmitGuess(G,conn.peer,String(data.text||"").slice(0,12),null);
+    }else if(data.t==="seg"&&conn.peer===cur.drawerId){
+      var seg=data.seg;
+      if(seg&&Array.isArray(seg.pts)&&seg.pts.length&&seg.pts.length<=60
+         &&DR_COLORS.concat(["#ffffff"]).indexOf(seg.c)>=0){
+        seg.s=clamp(Number(seg.s)||11,3,40);
+        seg.pts=seg.pts.map(function(pt){
+          return [clamp(Number(pt[0])||0,0,800),clamp(Number(pt[1])||0,0,600)];
+        });
+        drApplySeg(G,seg,true);
+      }
+    }else if(data.t==="clear"&&conn.peer===cur.drawerId){
+      drApplyClear(G);
+    }
+  },
+  onGuestGone:function(G,p){
+    if(G.phase==="playing"&&G.current&&p.id===G.current.drawerId){
+      drBuzz("畫者離線了，公布答案換下一回合",true);
+      setTimeout(function(){if(G.phase==="playing")pgRevealFlow(G);},900);
+    }
+  },
+  focusId:function(G){
+    return (G.mode==="sim"&&G.current&&G.current.drawerId==="me")
+      ?"dr-sim-canvas":"dr-btn-reveal";
+  },
+  phoneCleanup:function(G){
+    if(G.phoneTimerInt){clearInterval(G.phoneTimerInt);G.phoneTimerInt=null;}
+  },
+  phoneData:function(G,data){
+    if(data.t==="round"){
+      pgStopPhoneCountdown(G);
+      pgShowPhoneView(G,"custom");
+      G.phoneIsDrawer=data.drawerId===G.myId;
+      G.phoneGuessed=(data.guessed||[]).indexOf(G.myId)>=0;
+      G.phoneFeed=data.feed||[];
+      $("dr-p-result").classList.add("hidden");
+      $("dr-p-drawer").classList.toggle("hidden",!G.phoneIsDrawer);
+      $("dr-p-guess").classList.toggle("hidden",G.phoneIsDrawer);
+      var prog="第 "+(data.round+1)+" / "+data.total+" 回合";
+      if(G.phoneIsDrawer){
+        $("dr-pd-progress").textContent=prog;
+        $("dr-p-word").textContent=data.word||"？？";
+        $("dr-p-canvas").dataset.enabled="1";
+        drReplay("dr-p-canvas",data.strokes||[]);
+        $("dr-pd-feed").innerHTML=drFeedHTML(G.phoneFeed);
+      }else{
+        $("dr-pg-progress").textContent=prog;
+        $("dr-pg-cat").textContent=data.cat;
+        $("dr-pg-hint").textContent=data.hint;
+        $("dr-pg-drawer").textContent=data.drawerName+" 正在畫，看電視猜！";
+        $("dr-p-guess-input").disabled=G.phoneGuessed;
+        $("dr-p-guess-btn").disabled=G.phoneGuessed;
+        $("dr-pg-status").textContent=G.phoneGuessed
+          ?"你答對了！等其他人猜或公布答案。"
+          :"看電視或上方小畫面，猜到了就快輸入！猜錯扣 10 分。";
+        drReplay("dr-p-mini",data.strokes||[]);
+        $("dr-pg-feed").innerHTML=drFeedHTML(G.phoneFeed);
+      }
+      var remain=data.seconds||60;
+      if(G.phoneTimerInt)clearInterval(G.phoneTimerInt);
+      var tick=function(){
+        var txt=Math.max(0,Math.ceil(remain));
+        $("dr-pd-timer").textContent=txt;
+        $("dr-pg-timer").textContent=txt;
+        var w=Math.max(0,remain/60*100)+"%";
+        $("dr-pd-timer-fill").style.width=w;
+        $("dr-pg-timer-fill").style.width=w;
+      };
+      tick();
+      G.phoneTimerInt=setInterval(function(){
+        remain-=0.1;
+        if(remain<=0){remain=0;clearInterval(G.phoneTimerInt);}
+        tick();
+      },100);
+      sfx("select");
+      return;
+    }
+    if(data.t==="seg"){
+      if(!G.phoneIsDrawer)drDrawSeg(drCtx("dr-p-mini"),data.seg);
+      return;
+    }
+    if(data.t==="clear"){
+      if(!G.phoneIsDrawer)drClearCanvas("dr-p-mini");
+      return;
+    }
+    if(data.t==="hint"){
+      if(!G.phoneIsDrawer)$("dr-pg-hint").textContent=data.hint;
+      return;
+    }
+    if(data.t==="guess-feed"){
+      G.phoneFeed=G.phoneFeed||[];
+      G.phoneFeed.push({name:data.name,text:data.text,correct:data.correct});
+      $("dr-pd-feed").innerHTML=drFeedHTML(G.phoneFeed);
+      $("dr-pg-feed").innerHTML=drFeedHTML(G.phoneFeed);
+      if(data.correct&&(data.guessed||[]).indexOf(G.myId)>=0){
+        G.phoneGuessed=true;
+        $("dr-p-guess-input").disabled=true;
+        $("dr-p-guess-btn").disabled=true;
+        $("dr-pg-status").textContent="你答對了！等其他人猜或公布答案。";
+        sfx("found");
+      }
+      return;
+    }
+    if(data.t==="reveal"){
+      if(G.phoneTimerInt)clearInterval(G.phoneTimerInt);
+      pgShowPhoneView(G,"custom");
+      $("dr-p-drawer").classList.add("hidden");
+      $("dr-p-guess").classList.add("hidden");
+      $("dr-p-result").classList.remove("hidden");
+      $("dr-p-canvas").dataset.enabled="0";
+      var mine=data.correctNames.indexOf(G.myName)>=0;
+      $("dr-pr-face").textContent=mine||G.phoneIsDrawer?"★":"…";
+      $("dr-pr-title").textContent="答案是「"+data.word+"」";
+      $("dr-pr-text").innerHTML="畫者 "+esc(data.drawerName)
+        +(data.correctNames.length
+          ?"<br>答對："+esc(data.correctNames.join("、"))
+          :"<br>這回合沒人猜到")
+        +"<br>這回合你 "+(data.gained>=0?"+":"")+data.gained+" 分";
+      pgPhoneSyncScore(G,data.players||[]);
+      pgPhoneCountdown(G,typeof data.nextIn==="number"?data.nextIn:AUTO_NEXT_SECONDS,
+                       data.isFinal);
+      $("dr-pr-scores").innerHTML=pgScoreRows(G,data.players||[],G.myId);
+      if(mine)sfx("found");
+      return;
+    }
+  }
+});
+
+/* ================= 聽聲音猜動物 =================
+   All calls are original Web Audio syntheses (oscillator + noise),
+   no audio files. Music ducks while a call plays. */
+var AN_ANIMALS=[
+  {id:"dog",name:"小狗",emoji:"🐶"},{id:"cat",name:"貓咪",emoji:"🐱"},
+  {id:"bird",name:"小鳥",emoji:"🐦"},{id:"frog",name:"青蛙",emoji:"🐸"},
+  {id:"cow",name:"乳牛",emoji:"🐮"},{id:"sheep",name:"綿羊",emoji:"🐑"},
+  {id:"chicken",name:"小雞",emoji:"🐔"},{id:"duck",name:"鴨子",emoji:"🦆"},
+  {id:"lion",name:"獅子",emoji:"🦁"},{id:"elephant",name:"大象",emoji:"🐘"},
+  {id:"pig",name:"小豬",emoji:"🐷"},{id:"horse",name:"馬",emoji:"🐴"}
+];
+function anVoice(type,f0,f1,delay,dur,vol,vibrato){
+  if(!audioCtx)return;
+  var t=audioCtx.currentTime+delay;
+  var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type;
+  o.frequency.setValueAtTime(Math.max(30,f0),t);
+  o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
+  if(vibrato){
+    var lfo=audioCtx.createOscillator(),lg=audioCtx.createGain();
+    lfo.frequency.value=vibrato.rate;
+    lg.gain.value=vibrato.depth;
+    lfo.connect(lg);lg.connect(o.frequency);
+    lfo.start(t);lfo.stop(t+dur+0.05);
+  }
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+Math.min(0.05,dur*0.3));
+  g.gain.setValueAtTime(vol,t+Math.max(0.05,dur*0.65));
+  g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  var f=audioCtx.createBiquadFilter();
+  f.type="lowpass";f.frequency.value=3200;
+  o.connect(g);g.connect(f);f.connect(masterGain);
+  o.start(t);o.stop(t+dur+0.05);
+}
+function anNoise(delay,dur,vol,freq,type){
+  if(!audioCtx)return;
+  var t=audioCtx.currentTime+delay;
+  var len=Math.max(1,Math.floor(audioCtx.sampleRate*dur));
+  var buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+  var d=buf.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len*0.6);
+  var src=audioCtx.createBufferSource();src.buffer=buf;
+  var f=audioCtx.createBiquadFilter();
+  f.type=type||"bandpass";f.frequency.value=freq||900;f.Q.value=1.1;
+  var g=audioCtx.createGain();
+  g.gain.setValueAtTime(vol,t);
+  g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  src.connect(f);f.connect(g);g.connect(masterGain);
+  src.start(t);
+}
+var anLastSound={id:null,count:0,at:0};
+function playAnimalSound(id){
+  if(!ensureAudio())return 0;
+  anLastSound={id:id,count:anLastSound.count+1,at:Date.now()};
+  var waves=$("an-waves");
+  if(waves){
+    waves.classList.add("playing");
+    setTimeout(function(){waves.classList.remove("playing");},1900);
+  }
+  if(musicGain&&MUSIC_VOLS[musicVolIdx]>0){
+    var target=MUSIC_VOLS[musicVolIdx];
+    musicGain.gain.cancelScheduledValues(audioCtx.currentTime);
+    musicGain.gain.setValueAtTime(target*0.18,audioCtx.currentTime);
+    musicGain.gain.setValueAtTime(target*0.18,audioCtx.currentTime+1.7);
+    musicGain.gain.linearRampToValueAtTime(target,audioCtx.currentTime+2.2);
+  }
+  switch(id){
+    case "dog": /* woof woof */
+      [0,0.42].forEach(function(d){
+        anVoice("sawtooth",420,150,d,0.22,0.34);
+        anVoice("square",210,95,d,0.2,0.2);
+        anNoise(d,0.14,0.16,1100);
+      });break;
+    case "cat": /* meow glide */
+      anVoice("sine",620,980,0,0.32,0.3);
+      anVoice("sine",980,520,0.3,0.45,0.3);
+      anVoice("triangle",1240,1040,0.05,0.5,0.1);break;
+    case "bird": /* chirp chirp chirp */
+      [0,0.28,0.56].forEach(function(d,i){
+        anVoice("sine",2600+i*250,3400+i*250,d,0.14,0.2);
+        anVoice("sine",3400+i*250,2800,d+0.13,0.1,0.16);
+      });break;
+    case "frog": /* ribbit croaks */
+      [0,0.45].forEach(function(d){
+        for(var i=0;i<5;i++)anVoice("square",140,90,d+i*0.07,0.06,0.3);
+      });break;
+    case "cow": /* moo */
+      anVoice("sawtooth",165,110,0,1.15,0.3,{rate:9,depth:14});
+      anVoice("sine",82,62,0,1.15,0.26);break;
+    case "sheep": /* baa vibrato */
+      anVoice("sawtooth",440,390,0,0.95,0.24,{rate:22,depth:55});
+      anVoice("triangle",880,780,0,0.95,0.1,{rate:22,depth:80});break;
+    case "chicken": /* cluck cluck */
+      [0,0.24,0.48].forEach(function(d){
+        anVoice("square",950,620,d,0.13,0.2);
+        anNoise(d,0.07,0.1,2400,"highpass");
+      });break;
+    case "duck": /* quack quack */
+      [0,0.4].forEach(function(d){
+        anVoice("sawtooth",380,240,d,0.26,0.3,{rate:28,depth:40});
+        anNoise(d,0.18,0.13,750);
+      });break;
+    case "lion": /* roar */
+      anVoice("sawtooth",95,60,0,1.3,0.42,{rate:13,depth:16});
+      anVoice("square",55,42,0,1.3,0.3);
+      anNoise(0,1.15,0.22,320,"lowpass");break;
+    case "elephant": /* trumpet */
+      anVoice("sawtooth",520,1180,0,0.55,0.26);
+      anVoice("sawtooth",1180,760,0.52,0.55,0.26,{rate:16,depth:45});
+      anVoice("square",260,590,0,0.55,0.12);break;
+    case "pig": /* oink oink */
+      [0,0.42].forEach(function(d){
+        anVoice("square",300,180,d,0.24,0.28,{rate:30,depth:35});
+        anNoise(d,0.16,0.12,600);
+      });break;
+    case "horse": /* neigh descending */
+      anVoice("sawtooth",880,420,0,1.05,0.22,{rate:24,depth:70});
+      anVoice("triangle",1320,700,0,1.0,0.1,{rate:24,depth:90});break;
+    default:
+      anVoice("sine",700,1000,0,0.4,0.22);
+  }
+  return 1900;
+}
+function anOptionsHTML(opts,asButtons,chosen,correctIdx){
+  return opts.map(function(a,i){
+    var cls="opt "+QZ_OPTCLASS[i];
+    if(correctIdx!=null)cls+=(i===correctIdx?" correct":" dim");
+    if(chosen===i)cls+=" chosen";
+    var inner='<span class="animal-emoji">'+a.emoji+"</span><span>"
+      +QZ_LETTERS[i]+". "+esc(a.name)+"</span>";
+    if(asButtons)
+      return '<button type="button" class="'+cls+'" data-choice="'+i+'">'+inner+"</button>";
+    return '<div class="'+cls+'">'+inner+"</div>";
+  }).join("");
+}
+function anBuzz(text,bad){
+  var pill=$("an-buzz");
+  pill.textContent=text;
+  pill.className="pill show"+(bad?" bad":"");
+}
+function anRenderStageOptions(G,correctIdx){
+  var cur=G.current;
+  var meId=G.mode==="sim"?"me":"tv";
+  var mine=cur.answers.get(meId);
+  $("an-options").innerHTML=anOptionsHTML(cur.options,true,mine?mine.choice:null,correctIdx);
+  Array.from($("an-options").querySelectorAll("button")).forEach(function(b){
+    b.disabled=!!mine||G.phase!=="playing";
+    b.addEventListener("click",function(){
+      anSubmit(G,meId,parseInt(b.getAttribute("data-choice"),10));
+    });
+  });
+}
+function anRenderAnswered(G){
+  var cur=G.current;
+  var row=$("an-answered");
+  if(!cur.answers.size){
+    row.innerHTML='<span class="hint">仔細聽，是哪種動物？快搶答！</span>';
+  }else{
+    row.innerHTML=Array.from(cur.answers.keys()).map(function(id){
+      var p=G.players.get(id);if(!p)return "";
+      return '<span class="achip">'+avatarHTML(p)+esc(p.name)
+        +(id===cur.firstId?" · 先搶到":"")+"</span>";
+    }).join("");
+  }
+}
+function anSubmit(G,playerId,choice){
+  var cur=G.current;
+  if(G.phase!=="playing"||!cur)return;
+  var p=G.players.get(playerId);
+  if(!p||!p.online||cur.answers.has(playerId))return;
+  if(typeof choice!=="number"||choice<0||choice>3)return;
+  var elapsed=(Date.now()-G.roundStart)/1000;
+  cur.answers.set(playerId,{choice:choice,at:elapsed});
+  if(cur.firstId===null){
+    cur.firstId=playerId;
+    anBuzz(p.name+" 先搶到！");
+    sfx("found");
+    if(G.mode==="host")pgBroadcast(G,{t:"buzz",name:p.name,round:G.round});
+  }else sfx("move");
+  anRenderAnswered(G);
+  anRenderStageOptions(G,null);
+  var online=Array.from(G.players.values()).filter(function(x){return x.online;});
+  if(online.length&&online.every(function(x){return cur.answers.has(x.id);}))
+    setTimeout(function(){if(G.phase==="playing")pgRevealFlow(G);},650);
+}
+function anPayloadFor(G,p){
+  var cur=G.current;
+  return {t:"question",round:G.round,total:G.cfg.totalRounds,
+    options:cur.options.map(function(a){return {name:a.name,emoji:a.emoji};}),
+    seconds:G.duration};
+}
+function anRevealPayloadFor(G,p){
+  var cur=G.current;
+  var mine=cur.answers.get(p.id);
+  var remain=G.autoNextEndsAt?Math.ceil((G.autoNextEndsAt-Date.now())/1000):AUTO_NEXT_SECONDS;
+  return {t:"reveal",correct:cur.ans,animal:cur.animal.name,emoji:cur.animal.emoji,
+    yourChoice:mine?mine.choice:null,gained:G.lastGain[p.id]||0,
+    firstName:cur.firstId&&G.players.get(cur.firstId)?G.players.get(cur.firstId).name:null,
+    players:pgPublic(G),nextIn:Math.max(0,remain),
+    isFinal:G.round+1>=G.cfg.totalRounds};
+}
+var animalGame=makePartyGame({
+  key:"animal",prefix:"an",title:"聽聲音猜動物",homeBtn:"btn-game-animal",
+  menuScreen:"animalmenu",joinScreen:"anjoin",stageScreen:"anstage",phoneScreen:"anphone",
+  peerPrefix:"muse-tvanimal-",totalRounds:8,roundUnit:"題",nextLabel:"下一題",
+  duration:15,minPlayers:1,
+  cardClass:"c-green",
+  menuHead:'聽叫聲，<span class="hl">猜動物</span>！',
+  menuSub:"共 8 題，每題 15 秒。電視播放動物叫聲（狗狗、貓咪、青蛙、獅子、大象…共 12 種），手機四選一搶答，越快答對分數越高。",
+  tvDesc:"在小米電視或電腦開啟，建立房間，手機掃大廳 QR 加入。電視播叫聲，遙控器玩家也能選答案。",
+  phoneDesc:"掃電視大廳的 QR 直接加入（或手動輸入房間碼），聽電視的叫聲，用手機點答案搶答。",
+  simDesc:"不用連線，一台裝置就能玩：你對上兩位電腦玩家，聽聲音選答案，遙控器也能選。",
+  simSetupText:"你對上兩位電腦玩家「小葵」和「阿布」。仔細聽叫聲，用觸控、滑鼠，或電視遙控器方向鍵＋確認鍵選答案。聽不清楚可以按「再聽一次」。",
+  simStartLabel:"開始猜動物",
+  lobbyHint:"遙控器玩家已列入名單：電視播叫聲，遙控器選答案跟手機同場搶答，同一張排行榜，倒數自動下一題。也可以加入電腦玩家一起比。",
+  phoneWaitText:"看著電視，等主持人開始遊戲。<br>叫聲從電視播出來，手機會跳出四個選項，點得越快分數越高。",
+  artTv:'<svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid slice"><rect width="320" height="86" fill="#0b3d33"/><rect x="70" y="10" width="180" height="58" rx="8" fill="#171f47" stroke="#0aa37e" stroke-width="5"/><path d="M120 55v-24l28 12-28 12z" fill="#ffc61a"/><path d="M168 28q22 15 0 30M192 20q32 23 0 46" stroke="#0aa37e" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M140 78h40" stroke="#0aa37e" stroke-width="6" stroke-linecap="round"/></svg>',
+  artPhone:'<svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid slice"><rect width="320" height="86" fill="#0b3d33"/><rect x="132" y="5" width="56" height="76" rx="10" fill="#171f47" stroke="#0aa37e" stroke-width="5"/><rect x="141" y="15" width="38" height="13" rx="4" fill="#ef476f"/><rect x="141" y="32" width="38" height="13" rx="4" fill="#ffc61a"/><rect x="141" y="49" width="38" height="13" rx="4" fill="#2f7de1"/></svg>',
+  artSim:'<svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid slice"><rect width="320" height="86" fill="#0b3d33"/><circle cx="160" cy="43" r="30" fill="none" stroke="#0aa37e" stroke-width="6"/><path d="M148 30l24 13-24 13z" fill="#ffc61a"/><path d="M80 30q16 13 0 26M240 30q-16 13 0 26" stroke="#ffc61a" stroke-width="6" fill="none" stroke-linecap="round"/></svg>',
+  stageHTML:
+    '<div class="panel"><div class="meta"><span id="an-progress">第 1 / 8 題</span>'
+    +'<span class="cat">聽聲音猜動物</span><span class="timer num" id="an-timer">15</span></div>'
+    +'<div class="timerbar"><i id="an-timer-fill"></i></div>'
+    +'<div class="animal-stage"><div class="animal-face" id="an-face">？</div>'
+    +'<div class="sound-waves" id="an-waves"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'
+    +'<button class="btn blue" id="an-btn-replay">再聽一次</button></div>'
+    +'<div class="buzz"><span class="pill" id="an-buzz"></span></div>'
+    +'<div class="options" id="an-options"></div>'
+    +'<div class="answered" id="an-answered"></div>'
+    +'<div class="controls"><button class="btn blue" id="an-btn-reveal">公布答案</button>'
+    +'<div class="countdown-banner hidden" id="an-next-countdown" role="status" aria-live="polite"></div></div></div>',
+  sideHTML:
+    '<div class="panel sidebox"><h3>玩法</h3>'
+    +'<p class="hint" style="margin:0;font-size:16px;font-weight:700;line-height:1.7">'
+    +"仔細聽電視的叫聲，選出正確的動物。答對 100 分加速度獎勵，第一個搶到再加 30 分。聽不清楚就按「再聽一次」。</p></div>",
+  phoneHTML:
+    '<div class="panel hidden" id="an-p-question">'
+    +'<div class="meta"><span id="an-pq-progress">第 1 / 8 題</span><span class="cat">聽聲音</span>'
+    +'<span class="timer num" id="an-pq-timer">15</span></div>'
+    +'<div class="timerbar"><i id="an-pq-timer-fill"></i></div>'
+    +'<p class="hint center" style="margin:12px 0 4px;font-weight:900;font-size:18px">聽電視的叫聲，是哪種動物？</p>'
+    +'<div class="buzz"><span class="pill" id="an-pq-buzz"></span></div>'
+    +'<div class="phone-opts" id="an-pq-options"></div>'
+    +'<p class="hint center" id="an-pq-hint" style="margin:14px 0 0">點選答案搶答，選了就不能改！</p></div>'
+    +'<div class="panel bigstatus hidden" id="an-p-result">'
+    +'<div class="face" id="an-pr-face">★</div><h2 id="an-pr-title">答對了！</h2>'
+    +'<p id="an-pr-text"></p>'
+    +'<div class="countdown-banner small hidden" id="an-pr-countdown" role="status" aria-live="polite"></div>'
+    +'<div id="an-pr-scores" style="margin-top:16px;text-align:left"></div></div>',
+  wire:function(G){
+    $("an-btn-reveal").addEventListener("click",function(){
+      if(G.phase==="playing")pgRevealFlow(G);
+    });
+    $("an-btn-replay").addEventListener("click",function(){
+      if(G.current)playAnimalSound(G.current.animal.id);
+    });
+  },
+  setup:function(G){
+    G.deck=shuffle(AN_ANIMALS).slice(0,G.cfg.totalRounds);
+  },
+  begin:function(G){
+    var animal=G.deck[G.round%G.deck.length];
+    var decoys=shuffle(AN_ANIMALS.filter(function(a){return a.id!==animal.id;})).slice(0,3);
+    var options=shuffle([animal].concat(decoys));
+    G.current={animal:animal,options:options,
+      ans:options.indexOf(animal),answers:new Map(),firstId:null};
+    $("an-progress").textContent="第 "+(G.round+1)+" / "+G.cfg.totalRounds+" 題";
+    $("an-face").textContent="？";
+    $("an-buzz").className="pill";$("an-buzz").textContent="";
+    $("an-btn-reveal").classList.remove("hidden");
+    pgCancelAutoNext(G);
+    anRenderStageOptions(G,null);
+    anRenderAnswered(G);
+    if(G.mode==="host"){
+      G.players.forEach(function(p){
+        if(p.conn)pgSend(p.conn,anPayloadFor(G,p));
+      });
+    }
+    G.botTimers.push(setTimeout(function(){
+      if(G.phase==="playing"&&G.current&&G.current.animal===animal)
+        playAnimalSound(animal.id);
+    },450));
+    G.players.forEach(function(p){
+      if(!p.bot||!p.online)return;
+      var delay=2500+Math.random()*8000,round=G.round;
+      G.botTimers.push(setTimeout(function(){
+        if(G.phase!=="playing"||G.round!==round)return;
+        var choice=G.current.ans;
+        if(Math.random()>=0.7){
+          var wrong=[0,1,2,3].filter(function(i){return i!==G.current.ans;});
+          choice=wrong[Math.floor(Math.random()*wrong.length)];
+        }
+        anSubmit(G,p.id,choice);
+      },delay));
+    });
+  },
+  reveal:function(G){
+    var cur=G.current;
+    G.players.forEach(function(p){
+      var a=cur.answers.get(p.id),gain=0;
+      if(a&&a.choice===cur.ans){
+        gain=100+Math.round(Math.max(0,G.duration-a.at)/G.duration*100);
+        if(p.id===cur.firstId)gain+=30;
+      }
+      G.lastGain[p.id]=gain;
+      p.score+=gain;
+    });
+    $("an-face").textContent=cur.animal.emoji;
+    var first=cur.firstId?G.players.get(cur.firstId):null;
+    var firstAns=cur.firstId?cur.answers.get(cur.firstId):null;
+    anBuzz("答案是"+cur.animal.emoji+" "+cur.animal.name+"！"
+      +(first?(firstAns&&firstAns.choice===cur.ans
+        ?" "+first.name+" 先搶到又答對！"
+        :" "+first.name+" 先搶到，可惜答錯了"):""));
+    $("an-btn-reveal").classList.add("hidden");
+    anRenderStageOptions(G,cur.ans);
+    anRenderAnswered(G);
+    playAnimalSound(cur.animal.id);
+    var mine=cur.answers.get(G.mode==="sim"?"me":"tv");
+    if(mine&&mine.choice===cur.ans)sfx("found");
+    else if(mine)sfx("wrong");
+  },
+  payloadFor:anPayloadFor,
+  revealPayloadFor:anRevealPayloadFor,
+  guestData:function(G,conn,data){
+    if(data.t==="answer")anSubmit(G,conn.peer,data.choice);
+  },
+  onGuestGone:function(G){
+    if(G.phase!=="playing")return;
+    var online=Array.from(G.players.values()).filter(function(p){return p.online;});
+    if(online.length&&online.every(function(p){return G.current.answers.has(p.id);}))
+      setTimeout(function(){if(G.phase==="playing")pgRevealFlow(G);},500);
+  },
+  focusId:function(){return "an-btn-replay";},
+  phoneCleanup:function(G){
+    if(G.phoneTimerInt){clearInterval(G.phoneTimerInt);G.phoneTimerInt=null;}
+  },
+  phoneData:function(G,data){
+    if(data.t==="question"){
+      pgStopPhoneCountdown(G);
+      pgShowPhoneView(G,"custom");
+      $("an-p-result").classList.add("hidden");
+      $("an-p-question").classList.remove("hidden");
+      G.phoneOpts=data.options||[];
+      G.phoneAnswered=false;
+      $("an-pq-progress").textContent="第 "+(data.round+1)+" / "+data.total+" 題";
+      $("an-pq-buzz").className="pill";$("an-pq-buzz").textContent="";
+      $("an-pq-hint").textContent="點選答案搶答，選了就不能改！";
+      $("an-pq-options").innerHTML=anOptionsHTML(G.phoneOpts,true,null,null);
+      Array.from($("an-pq-options").querySelectorAll("button")).forEach(function(b){
+        b.addEventListener("click",function(){
+          if(G.phoneAnswered)return;
+          G.phoneAnswered=true;
+          var choice=parseInt(b.getAttribute("data-choice"),10);
+          pgSend(G.hostConn,{t:"answer",choice:choice});
+          $("an-pq-options").innerHTML=anOptionsHTML(G.phoneOpts,true,choice,null);
+          Array.from($("an-pq-options").querySelectorAll("button"))
+            .forEach(function(x){x.disabled=true;});
+          $("an-pq-hint").textContent="已搶答！等電視公布答案…";
+          sfx("select");
+        });
+      });
+      var remain=data.seconds||15;
+      if(G.phoneTimerInt)clearInterval(G.phoneTimerInt);
+      var tick=function(){
+        $("an-pq-timer").textContent=Math.max(0,Math.ceil(remain));
+        $("an-pq-timer-fill").style.width=Math.max(0,remain/15*100)+"%";
+      };
+      tick();
+      G.phoneTimerInt=setInterval(function(){
+        remain-=0.1;
+        if(remain<=0){remain=0;clearInterval(G.phoneTimerInt);}
+        tick();
+      },100);
+      return;
+    }
+    if(data.t==="buzz"){
+      var pill=$("an-pq-buzz");
+      pill.textContent=data.name+" 先搶到！";
+      pill.className="pill show";
+      return;
+    }
+    if(data.t==="reveal"){
+      if(G.phoneTimerInt)clearInterval(G.phoneTimerInt);
+      pgShowPhoneView(G,"custom");
+      $("an-p-question").classList.add("hidden");
+      $("an-p-result").classList.remove("hidden");
+      var correct=data.yourChoice===data.correct;
+      var answered=data.yourChoice!=null;
+      $("an-pr-face").textContent=data.emoji;
+      $("an-pr-title").textContent=correct?"答對了！":(answered?"答錯了":"你沒有作答");
+      $("an-pr-text").innerHTML="答案是 <b>"+esc(data.emoji+" "+data.animal)+"</b>"
+        +(data.gained?("<br>這題 +"+data.gained+" 分"):"<br>這題 0 分")
+        +(data.firstName?("<br>"+esc(data.firstName)+" 是第一個搶到的"):"");
+      pgPhoneSyncScore(G,data.players||[]);
+      pgPhoneCountdown(G,typeof data.nextIn==="number"?data.nextIn:AUTO_NEXT_SECONDS,
+                       data.isFinal);
+      $("an-pr-scores").innerHTML=pgScoreRows(G,data.players||[],G.myId);
+      if(correct)sfx("found");else if(answered)sfx("wrong");
+      return;
+    }
+  }
+});
+
 /* ================= menu wiring ================= */
 $("btn-game-quiz").addEventListener("click",function(){
   sfx("select");showScreen("quizmenu");focusEl("qz-btn-role-tv");
@@ -2940,8 +4827,14 @@ function goBack(){
   if(currentScreen==="join"){showScreen("spotmenu");focusEl("btn-role-phone");return;}
   if(currentScreen==="quizmenu"){showScreen("home");focusEl("btn-game-quiz");return;}
   if(currentScreen==="qzjoin"){showScreen("quizmenu");focusEl("qz-btn-role-phone");return;}
+  if(currentScreen==="drawmenu"){showScreen("home");focusEl("btn-game-draw");return;}
+  if(currentScreen==="drjoin"){showScreen("drawmenu");focusEl("dr-btn-role-phone");return;}
+  if(currentScreen==="animalmenu"){showScreen("home");focusEl("btn-game-animal");return;}
+  if(currentScreen==="anjoin"){showScreen("animalmenu");focusEl("an-btn-role-phone");return;}
   if(currentScreen==="stage"||currentScreen==="phone"||
-     currentScreen==="qzstage"||currentScreen==="qzphone"){
+     currentScreen==="qzstage"||currentScreen==="qzphone"||
+     currentScreen==="drstage"||currentScreen==="drphone"||
+     currentScreen==="anstage"||currentScreen==="anphone"){
     leaveToHome();return;
   }
 }
@@ -2988,7 +4881,13 @@ document.addEventListener("keydown",function(e){
   var qparams=new URLSearchParams(location.search);
   var room=(params.get("room")||qparams.get("room")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
   var game=(params.get("game")||qparams.get("game")||"").toLowerCase();
-  if(room.length===6&&game==="quiz"){
+  if(room.length===6&&(game==="draw"||game==="animal")){
+    var pg=PARTY_GAMES[game];
+    $(pg.p+"-join-code").value=room;
+    $(pg.p+"-join-scan-banner").classList.remove("hidden");
+    showScreen(pg.cfg.joinScreen);
+    setTimeout(function(){$(pg.p+"-join-name").focus();},80);
+  }else if(room.length===6&&game==="quiz"){
     $("qz-join-code").value=room;
     $("qz-join-scan-banner").classList.remove("hidden");
     showScreen("qzjoin");
@@ -3015,7 +4914,23 @@ window.__party={
     question:qz.currentQ?{cat:qz.currentQ.cat,q:qz.currentQ.q,opts:qz.currentQ.opts.slice(),
                           ans:qz.currentQ.ans}:null,
     answers:Array.from(qz.answers.keys()),firstAnswerId:qz.firstAnswerId,
-    players:qzPublic()};}
+    players:qzPublic()};},
+  draw:function(){var G=drawGame;return {mode:G.mode,phase:G.phase,round:G.round,
+    word:G.current?G.current.word.w:null,drawerId:G.current?G.current.drawerId:null,
+    options:G.current?G.current.options.slice():[],
+    strokes:G.current?G.current.strokes.length:0,
+    guessed:G.current?Array.from(G.current.guessed.keys()):[],
+    feed:G.current?G.current.feed.slice():[],
+    players:pgPublic(G)};},
+  animal:function(){var G=animalGame;return {mode:G.mode,phase:G.phase,round:G.round,
+    animal:G.current?G.current.animal.id:null,
+    animalName:G.current?G.current.animal.name:null,
+    options:G.current?G.current.options.map(function(a){return a.id;}):[],
+    ans:G.current?G.current.ans:null,
+    answers:Array.from(G.current?G.current.answers.keys():[]),
+    lastSound:{id:anLastSound.id,count:anLastSound.count},
+    players:pgPublic(G)};},
+  playAnimal:function(id){return playAnimalSound(id);}
 };
 })();
 </script>
