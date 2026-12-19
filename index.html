@@ -212,6 +212,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   .found-dots i.got{background:var(--green);border-color:var(--green)}
   .controls{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
   .controls .btn{flex:1;min-width:150px}
+  .countdown-banner{flex:1;min-width:220px;background:var(--yellow);color:#141a33;
+    border:3px solid #141a33;border-radius:16px;padding:14px 20px;text-align:center;
+    font-size:clamp(20px,3vw,30px);font-weight:900;line-height:1.35;box-shadow:var(--shadow)}
+  .countdown-banner .num{font-size:1.45em;line-height:1}
+  .countdown-banner.small{font-size:20px;padding:12px 16px;margin-top:16px}
+  .overlay .countdown-banner{margin:0 0 16px}
   .scoreboard h3,.sidebox h3{margin:0 0 12px;font-size:19px;font-weight:900}
   .srow{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:2px solid var(--line);font-weight:900}
   .srow:last-child{border-bottom:0}
@@ -361,6 +367,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   html[data-hatch-target="tv"] #home-qr-caption{font-size:12px}
   html[data-hatch-target="tv"] label.f{margin:6px 0 4px;font-size:13px}
   html[data-hatch-target="tv"] input[type="text"],html[data-hatch-target="tv"] input[type="url"]{min-height:38px;font-size:14px;padding:7px 12px}
+  html[data-hatch-target="tv"] .countdown-banner{font-size:22px;padding:8px 14px}
   html[data-hatch-target="tv"] .buzz{min-height:36px;margin:2px 0}
   html[data-hatch-target="tv"] .buzz .pill{font-size:16px;padding:5px 18px}
   html[data-hatch-target="tv"] .meta .timer{font-size:26px}
@@ -556,7 +563,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         <div class="scene-pair" id="stage-scenes"></div>
         <div class="controls">
           <button class="btn blue hidden" id="btn-reveal">公布答案</button>
-          <button class="btn primary hidden" id="btn-next">下一關 →</button>
+          <div class="countdown-banner hidden" id="next-countdown" role="status" aria-live="polite"></div>
         </div>
         <p class="hint center" id="stage-hint" style="margin:10px 0 0">方向鍵移動游標，確認鍵圈選；也可以直接點圖。</p>
       </div>
@@ -621,6 +628,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         <div class="face">★</div>
         <h2 id="ple-title">這一關結束</h2>
         <p id="ple-text"></p>
+        <div class="countdown-banner small hidden" id="ple-countdown" role="status" aria-live="polite"></div>
         <div id="ple-scores" style="margin-top:16px;text-align:left"></div>
       </div>
 
@@ -758,7 +766,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         <div class="answered" id="qz-answered"></div>
         <div class="controls">
           <button class="btn blue" id="qz-btn-reveal">公布答案</button>
-          <button class="btn primary hidden" id="qz-btn-next">下一題 →</button>
+          <div class="countdown-banner hidden" id="qz-next-countdown" role="status" aria-live="polite"></div>
         </div>
       </div>
       <div>
@@ -825,6 +833,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         <div class="face" id="qz-pr-face">★</div>
         <h2 id="qz-pr-title">答對了！</h2>
         <p id="qz-pr-text"></p>
+        <div class="countdown-banner small hidden" id="qz-pr-countdown" role="status" aria-live="polite"></div>
         <div id="qz-pr-scores" style="margin-top:16px;text-align:left"></div>
       </div>
 
@@ -860,6 +869,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         <div class="box">
           <h2 id="bk-ov-title">打磚塊</h2>
           <p id="bk-ov-text">遙控器左右鍵移動板子，確認鍵發球與射雷射。接住掉落道具：變長、多球、雷射、加命。手機可以滑動移動板子。</p>
+          <div class="countdown-banner hidden" id="bk-ov-countdown" role="status" aria-live="polite"></div>
           <div class="btns">
             <button class="btn primary" id="bk-ov-main">開始遊戲</button>
             <button class="btn hidden" id="bk-ov-restart">重新開始</button>
@@ -1177,6 +1187,27 @@ function showScreen(name){
   else if(name==="plane") setBgm("plane");
 }
 function focusEl(id){var el=$(id);if(el)setTimeout(function(){el.focus();},60);}
+/* Auto-advance countdown: level/question changes never wait for a remote press. */
+var AUTO_NEXT_SECONDS=5;
+function startAutoCountdown(seconds,onTick,onDone){
+  var endsAt=Date.now()+seconds*1000,last=null;
+  var id=setInterval(tick,100);
+  function tick(){
+    var remain=Math.max(0,(endsAt-Date.now())/1000),whole=Math.ceil(remain);
+    if(whole!==last){
+      last=whole;
+      if(onTick)onTick(whole);
+      if(whole>0&&whole<=3)sfx("tick");
+    }
+    if(remain<=0){clearInterval(id);if(onDone)onDone();}
+  }
+  tick();
+  return id;
+}
+function countdownText(label,whole,finalLabel){
+  if(whole<=0)return "馬上開始…";
+  return label+' <span class="num">'+whole+"</span> 秒後"+(finalLabel||"自動開始")+"，不用按遙控器";
+}
 function showError(id,html){var el=$(id);el.innerHTML=html;el.classList.add("show");}
 function hideError(id){var el=$(id);el.classList.remove("show");el.innerHTML="";}
 function confettiBurst(){
@@ -1563,7 +1594,12 @@ var SPOT_LEVELS=3, SPOT_SECONDS=90, SPOT_DIFFS=5, HIT_R=30;
 var mode=null;               /* host | solo | phone */
 var players=new Map();       /* id -> {id,name,color,score,online,bot,conn,lockUntil,botNext} */
 var spot={phase:"idle",level:1,sceneId:"nightmarket",seed:1,diffIds:[],found:new Map(),
-          endsAt:0,timerInt:null,autoNext:null,sceneOrder:[]};
+          endsAt:0,timerInt:null,autoNext:null,autoNextEndsAt:0,sceneOrder:[]};
+function cancelSpotAutoNext(){
+  if(spot.autoNext){clearInterval(spot.autoNext);spot.autoNext=null;}
+  spot.autoNextEndsAt=0;
+  var el=$("next-countdown");if(el)el.classList.add("hidden");
+}
 var myId=null,myName="",myColor=COLORS[0],myScore=0;
 var logLines=[];
 function sortedPlayers(){return Array.from(players.values()).sort(function(a,b){return b.score-a.score||a.name.localeCompare(b.name);});}
@@ -1644,7 +1680,7 @@ function startSpotLevel(){
   spot.endsAt=Date.now()+SPOT_SECONDS*1000;
   players.forEach(function(p){p.lockUntil=0;if(p.bot)p.botNext=Date.now()+6000+Math.random()*9000;});
   $("btn-reveal").classList.toggle("hidden",mode!=="host");
-  $("btn-next").classList.add("hidden");
+  cancelSpotAutoNext();
   $("stage-hint").textContent=mode==="solo"
     ? "方向鍵移動游標，確認鍵圈選；也可以直接點圖。點錯扣 5 秒！"
     : "比賽中：遙控器玩家用方向鍵移動游標、確認鍵圈選；手機玩家點圖找不同，同場計分！";
@@ -1751,25 +1787,33 @@ function endSpotLevel(reason){
   pushLog("第 "+spot.level+" 關結束，找到 "+spot.found.size+"/"+SPOT_DIFFS);
   renderStageScenes(true); renderScoreboard();
   $("btn-reveal").classList.add("hidden");
-  var next=$("btn-next");
-  next.classList.remove("hidden");
-  next.textContent=spot.level>=SPOT_LEVELS?"看最終排名 →":"下一關 →";
-  if(mode==="host") broadcast({t:"levelEnd",level:spot.level,totalLevels:SPOT_LEVELS,
-    foundCount:spot.found.size,players:publicPlayers()});
+  var isFinal=spot.level>=SPOT_LEVELS;
+  $("stage-hint").textContent="不用按遙控器，倒數結束自動"+(isFinal?"公布最終排名":"進下一關")+"；返回鍵可回主選單。";
+  var banner=$("next-countdown");
+  banner.classList.remove("hidden");
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   sfx(spot.found.size>=SPOT_DIFFS?"win":"select");
-  clearTimeout(spot.autoNext);
-  spot.autoNext=setTimeout(function(){advanceSpot();},8000);
-  focusEl("btn-next");
+  cancelSpotAutoNext();banner.classList.remove("hidden");
+  spot.autoNextEndsAt=Date.now()+AUTO_NEXT_SECONDS*1000;
+  if(mode==="host") broadcast(spotLevelEndPayload());
+  spot.autoNext=startAutoCountdown(AUTO_NEXT_SECONDS,function(whole){
+    banner.innerHTML=countdownText(isFinal?"最終排名":"下一關",whole,isFinal?"自動公布":"自動開始");
+  },function(){advanceSpot();});
+}
+function spotLevelEndPayload(){
+  var remain=spot.autoNextEndsAt?Math.ceil((spot.autoNextEndsAt-Date.now())/1000):AUTO_NEXT_SECONDS;
+  return {t:"levelEnd",level:spot.level,totalLevels:SPOT_LEVELS,
+    foundCount:spot.found.size,players:publicPlayers(),
+    nextIn:Math.max(0,remain),isFinal:spot.level>=SPOT_LEVELS};
 }
 function advanceSpot(){
-  clearTimeout(spot.autoNext);
+  cancelSpotAutoNext();
   if(spot.phase!=="reveal")return;
   if(spot.level>=SPOT_LEVELS){finishSpotGame();return;}
   spot.level++;
   startSpotLevel();
 }
 $("btn-reveal").addEventListener("click",function(){if(spot.phase==="playing")endSpotLevel("公布答案！");});
-$("btn-next").addEventListener("click",advanceSpot);
 function finishSpotGame(){
   spot.phase="final";
   stopSpotTimer();
@@ -1817,7 +1861,7 @@ function cursorTap(){
 /* ================= host / solo setup ================= */
 function resetSpotState(){
   players.clear(); spot.phase="idle"; spot.found=new Map(); logLines=[];
-  stopSpotTimer(); clearTimeout(spot.autoNext);
+  stopSpotTimer(); cancelSpotAutoNext(); stopPhoneCountdown();
 }
 function openSolo(){
   mode="solo"; destroyPeer(); resetSpotState();
@@ -1996,6 +2040,7 @@ function handleGuestData(conn,data){
     renderLobby();renderScoreboard();
     broadcast({t:"players",players:publicPlayers()});
     if(spot.phase==="playing")sendTo(conn,levelPayload());
+    else if(spot.phase==="reveal")sendTo(conn,spotLevelEndPayload());
     else if(spot.phase==="final")sendTo(conn,{t:"final",players:publicPlayers()});
   }
   else if(data.t==="tap"){
@@ -2126,7 +2171,19 @@ $("btn-random-name").addEventListener("click",function(){
 });
 
 var phoneSpot={sceneId:"nightmarket",seed:1,diffIds:[],found:new Map(),players:[],
-               endsAt:0,timerInt:null,lockUntil:0,playing:false};
+               endsAt:0,timerInt:null,lockUntil:0,playing:false,autoNext:null};
+function stopPhoneCountdown(){
+  if(phoneSpot.autoNext){clearInterval(phoneSpot.autoNext);phoneSpot.autoNext=null;}
+  var el=$("ple-countdown");if(el)el.classList.add("hidden");
+}
+function startPhoneCountdown(seconds,isFinal){
+  stopPhoneCountdown();
+  var banner=$("ple-countdown");
+  banner.classList.remove("hidden");
+  phoneSpot.autoNext=startAutoCountdown(Math.max(0,seconds),function(whole){
+    banner.innerHTML=countdownText(isFinal?"最終排名":"下一關",whole,isFinal?"自動公布":"自動開始");
+  },function(){banner.textContent="馬上開始…";});
+}
 function phonePlayersById(){
   var m=new Map();
   phoneSpot.players.forEach(function(p){m.set(p.id,p);});
@@ -2195,6 +2252,7 @@ function handleHostData(data){
     return;
   }
   if(data.t==="level"){
+    stopPhoneCountdown();
     phoneSpot.sceneId=data.sceneId;phoneSpot.seed=data.seed;phoneSpot.diffIds=data.diffIds||[];
     phoneSpot.found=new Map((data.found||[]).map(function(f){return [f.id,{playerId:f.playerId}];}));
     phoneSpot.playing=true;phoneSpot.lockUntil=0;
@@ -2233,14 +2291,15 @@ function handleHostData(data){
     syncPhonePlayers(data.players||[]);
     showPhoneView("levelend");
     $("ple-title").textContent="第 "+data.level+" 關結束";
-    $("ple-text").innerHTML="全場找到 "+data.foundCount+" / "+SPOT_DIFFS+" 處。"
-      +(data.level>=data.totalLevels?"<br>看電視公布最終排名！":"<br>下一關馬上開始，看電視倒數。");
+    $("ple-text").innerHTML="全場找到 "+data.foundCount+" / "+SPOT_DIFFS+" 處。";
+    startPhoneCountdown(typeof data.nextIn==="number"?data.nextIn:AUTO_NEXT_SECONDS,
+                        data.isFinal||data.level>=data.totalLevels);
     $("ple-scores").innerHTML=scoreRowsHTML(phoneSpot.players,myId);
     return;
   }
   if(data.t==="final"){
     phoneSpot.playing=false;
-    stopPhoneTimer();
+    stopPhoneTimer();stopPhoneCountdown();
     syncPhonePlayers(data.players||[]);
     showPhoneView("final");
     var list=data.players||[];
@@ -2271,7 +2330,11 @@ $("btn-phone-home").addEventListener("click",leaveToHome);
 var BK_W=960,BK_H=600;
 var bk={state:"idle",score:0,level:1,lives:3,bricks:[],balls:[],paddle:{x:480,w:140},
         powerups:[],bullets:[],wideUntil:0,laserUntil:0,lastShot:0,raf:null,lastT:0,
-        keys:{},pointerX:null,msg:"",msgUntil:0};
+        keys:{},pointerX:null,msg:"",msgUntil:0,autoNext:null};
+function bkCancelAutoNext(){
+  if(bk.autoNext){clearInterval(bk.autoNext);bk.autoNext=null;}
+  var el=$("bk-ov-countdown");if(el)el.classList.add("hidden");
+}
 var BK_COLORS=["#ef476f","#f4841f","#ffc61a","#0aa37e","#2f7de1","#7b5cff"];
 function bkPattern(level){
   var cols=10,bw=84,bh=26,gap=6,x0=(BK_W-cols*(bw+gap)+gap)/2,y0=70;
@@ -2295,6 +2358,7 @@ function bkResetBall(){
   bk.balls=[{x:bk.paddle.x,y:BK_H-64,r:10,vx:0,vy:0,stuck:true}];
 }
 function bkStartLevel(level){
+  bkCancelAutoNext();
   bk.level=level;
   bk.bricks=bkPattern(level);
   bk.powerups=[];bk.bullets=[];bk.wideUntil=0;bk.laserUntil=0;
@@ -2319,16 +2383,20 @@ function bkHud(){
   $("bk-power").textContent="道具："+(parts.length?parts.join("・"):"無");
 }
 function bkMsg(t){bk.msg=t;bk.msgUntil=Date.now()+2200;}
-function bkShowOverlay(title,text,mainLabel,showRestart){
+function bkShowOverlay(title,text,mainLabel,showRestart,showMain){
+  bkCancelAutoNext();
   $("bk-ov-title").textContent=title;
   $("bk-ov-text").textContent=text;
   $("bk-ov-main").textContent=mainLabel;
+  $("bk-ov-main").classList.toggle("hidden",showMain===false);
   $("bk-ov-restart").classList.toggle("hidden",!showRestart);
   $("bk-overlay").classList.remove("hidden");
-  focusEl("bk-ov-main");
+  if(showMain!==false)focusEl("bk-ov-main");
+  else if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
 }
 function bkHideOverlay(){$("bk-overlay").classList.add("hidden");}
 function openBreakout(){
+  bkCancelAutoNext();
   showScreen("breakout");
   bk.state="idle";bk.score=0;bk.level=1;bk.lives=3;
   bk.bricks=bkPattern(1);bk.paddle.x=BK_W/2;bk.paddle.w=140;
@@ -2337,6 +2405,7 @@ function openBreakout(){
   bkLoopStart();
 }
 function stopBreakout(){
+  bkCancelAutoNext();
   if(bk.raf)cancelAnimationFrame(bk.raf);
   bk.raf=null;bk.state="idle";
 }
@@ -2387,7 +2456,18 @@ function bkHitBrick(br){
     bk.state="levelclear";
     bk.score+=200+bk.lives*50;
     sfx("win");confettiBurst();bkHud();
-    bkShowOverlay("第 "+bk.level+" 關完成！","得分 "+bk.score+"，生命 "+bk.lives+"。下一關磚塊更多、球更快！","下一關",true);
+    bkShowOverlay("第 "+bk.level+" 關完成！","得分 "+bk.score+"，生命 "+bk.lives+"。下一關磚塊更多、球更快！倒數結束自動進下一關並發球，返回鍵可回主選單。","",false,false);
+    var banner=$("bk-ov-countdown");
+    banner.classList.remove("hidden");
+    bk.autoNext=startAutoCountdown(AUTO_NEXT_SECONDS,function(whole){
+      banner.innerHTML=countdownText("下一關",whole,"自動開始");
+    },function(){
+      bk.autoNext=null;
+      if(bk.state!=="levelclear"||currentScreen!=="breakout")return;
+      bkStartLevel(bk.level+1);
+      bkLaunchOrShoot();
+      bkMsg("第 "+bk.level+" 關開始！");
+    });
   }
 }
 function bkLoseBall(){
@@ -2550,7 +2630,7 @@ function bkPause(){
 }
 $("bk-ov-main").addEventListener("click",function(){
   sfx("select");
-  if(bk.state==="levelclear")bkStartLevel(bk.level+1);
+  if(bk.state==="levelclear"){bkStartLevel(bk.level+1);bkLaunchOrShoot();}
   else if(bk.state==="paused"){bk.state=bk.prevState||"serve";bkHideOverlay();}
   else bkNewGame();
 });
@@ -3373,7 +3453,16 @@ var qz={mode:null,peer:null,hostConn:null,roomCode:"",myId:null,myName:"",
         deck:[],qIndex:0,currentQ:null,qid:0,answers:new Map(),firstAnswerId:null,
         questionStart:0,timerInt:null,botTimers:[],joinTimer:null,hostTimer:null,
         welcomed:false,lastGain:{},phoneTimerInt:null,phoneQid:null,
-        phoneAnswered:false,phoneOpts:[]};
+        phoneAnswered:false,phoneOpts:[],autoNext:null,autoNextEndsAt:0,phoneAutoNext:null};
+function qzCancelAutoNext(){
+  if(qz.autoNext){clearInterval(qz.autoNext);qz.autoNext=null;}
+  qz.autoNextEndsAt=0;
+  var el=$("qz-next-countdown");if(el)el.classList.add("hidden");
+}
+function qzStopPhoneCountdown(){
+  if(qz.phoneAutoNext){clearInterval(qz.phoneAutoNext);qz.phoneAutoNext=null;}
+  var el=$("qz-pr-countdown");if(el)el.classList.add("hidden");
+}
 function qzSorted(){
   return Array.from(qz.players.values())
     .sort(function(a,b){return b.score-a.score||a.name.localeCompare(b.name);});
@@ -3400,7 +3489,7 @@ function qzScoreRows(list,highlightId){
 function qzReset(){
   qz.players.clear();qz.answers.clear();qz.lastGain={};
   qz.phase="idle";qz.deck=[];qz.qIndex=0;qz.currentQ=null;qz.firstAnswerId=null;
-  qzStopTimer();qzClearBots();qzStopPhoneTimer();
+  qzStopTimer();qzClearBots();qzStopPhoneTimer();qzCancelAutoNext();qzStopPhoneCountdown();
 }
 function qzDestroyPeer(){
   try{if(qz.hostConn)qz.hostConn.close();}catch(e){}
@@ -3606,6 +3695,7 @@ $("qz-btn-leave").addEventListener("click",leaveToHome);
 $("qz-btn-final-home").addEventListener("click",leaveToHome);
 $("qz-btn-phone-home").addEventListener("click",leaveToHome);
 function qzStartGame(){
+  qzCancelAutoNext();
   qz.deck=shuffle(QZ_QUESTIONS).slice(0,QZ_TOTAL).map(function(q){
     var order=shuffle([0,1,2,3]);
     return {cat:q.cat,q:q.q,
@@ -3676,7 +3766,7 @@ function qzRenderStage(){
   qzRenderStageOptions(null);
   $("qz-buzz").className="pill";$("qz-buzz").textContent="";
   $("qz-btn-reveal").classList.remove("hidden");
-  $("qz-btn-next").classList.add("hidden");
+  qzCancelAutoNext();
   qzRenderAnswered();qzRenderSimPad(null);
   qzTimerUI(QZ_TIME);
 }
@@ -3779,17 +3869,20 @@ function qzTimerUI(remain){
 $("qz-btn-reveal").addEventListener("click",function(){
   if(qz.phase==="question")qzReveal();
 });
-$("qz-btn-next").addEventListener("click",function(){
+function qzAdvance(){
+  qzCancelAutoNext();
   if(qz.phase!=="reveal")return;
   qz.qIndex++;qzNextQuestion();
-});
+}
 function qzRevealPayload(forId){
   var mine=qz.answers.get(forId);
+  var remain=qz.autoNextEndsAt?Math.ceil((qz.autoNextEndsAt-Date.now())/1000):AUTO_NEXT_SECONDS;
   return {t:"reveal",qid:qz.qid,correct:qz.currentQ.ans,
           yourChoice:mine?mine.choice:null,gained:mine?mine.gained:0,
           firstName:qz.firstAnswerId&&qz.players.get(qz.firstAnswerId)
             ?qz.players.get(qz.firstAnswerId).name:null,
-          players:qzPublic()};
+          players:qzPublic(),nextIn:Math.max(0,remain),
+          isFinal:qz.qIndex+1>=QZ_TOTAL};
 }
 function qzReveal(){
   if(qz.phase!=="question"||!qz.currentQ)return;
@@ -3818,9 +3911,8 @@ function qzReveal(){
     pill.className="pill show";
   }
   $("qz-btn-reveal").classList.add("hidden");
-  var next=$("qz-btn-next");
-  next.classList.remove("hidden");
-  next.textContent=qz.qIndex+1>=QZ_TOTAL?"看最終排名 →":"下一題 →";
+  var isFinal=qz.qIndex+1>=QZ_TOTAL;
+  var banner=$("qz-next-countdown");
   qzRenderAnswered();qzRenderScoreboard();
   qzRenderSimPad(qz.currentQ.ans);
   if(qz.mode==="sim"){
@@ -3828,13 +3920,18 @@ function qzReveal(){
     if(mine&&mine.choice===qz.currentQ.ans)sfx("found");
     else if(mine)sfx("wrong");
   }
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  qzCancelAutoNext();banner.classList.remove("hidden");
+  qz.autoNextEndsAt=Date.now()+AUTO_NEXT_SECONDS*1000;
   if(qz.mode==="host")
     qz.players.forEach(function(p){if(p.conn)qzSend(p.conn,qzRevealPayload(p.id));});
-  focusEl("qz-btn-next");
+  qz.autoNext=startAutoCountdown(AUTO_NEXT_SECONDS,function(whole){
+    banner.innerHTML=countdownText(isFinal?"最終排名":"下一題",whole,isFinal?"自動公布":"自動開始");
+  },function(){qzAdvance();});
 }
 function qzFinalPayload(){return {t:"final",players:qzPublic()};}
 function qzFinish(){
-  qz.phase="final";qzStopTimer();qzClearBots();
+  qz.phase="final";qzStopTimer();qzClearBots();qzCancelAutoNext();
   $("qz-game-view").classList.add("hidden");
   $("qz-final-view").classList.remove("hidden");
   var list=qzPublic(),champ=list[0];
@@ -3988,6 +4085,7 @@ function qzHandleHost(data){
     return;
   }
   if(data.t==="question"){
+    qzStopPhoneCountdown();
     qz.phoneQid=data.qid;qz.phoneAnswered=false;qz.phoneOpts=data.opts||[];
     qzShowPhoneView("question");
     $("qz-pq-progress").textContent="第 "+(data.index+1)+" / "+data.total+" 題";
@@ -4040,18 +4138,26 @@ function qzHandleHost(data){
     var correctText=QZ_LETTERS[data.correct]+". "+(qz.phoneOpts[data.correct]||"");
     $("qz-pr-text").innerHTML="正確答案是 <b>"+esc(correctText)+"</b>"
       +(data.gained?("<br>這題 +"+data.gained+" 分"):"<br>這題 0 分")
-      +(data.firstName?("<br>"+esc(data.firstName)+" 是第一個搶到的"):"")
-      +"<br>看電視等下一題。";
+      +(data.firstName?("<br>"+esc(data.firstName)+" 是第一個搶到的"):"");
     var list=data.players||[];
     var me2=list.filter(function(p){return p.id===qz.myId;})[0];
     if(me2){qz.myScore=me2.score;$("qz-my-score").textContent=qz.myScore;}
     qz.phase="reveal";
+    qzStopPhoneCountdown();
+    var prBanner=$("qz-pr-countdown");
+    prBanner.classList.remove("hidden");
+    qz.phoneAutoNext=startAutoCountdown(
+      typeof data.nextIn==="number"?Math.max(0,data.nextIn):AUTO_NEXT_SECONDS,
+      function(whole){
+        prBanner.innerHTML=countdownText(data.isFinal?"最終排名":"下一題",whole,
+                                         data.isFinal?"自動公布":"自動開始");
+      },function(){prBanner.textContent="馬上開始…";});
     $("qz-pr-scores").innerHTML=qzScoreRows(list,qz.myId);
     if(correct)sfx("found");else if(answered)sfx("wrong");
     return;
   }
   if(data.t==="final"){
-    qzStopPhoneTimer();
+    qzStopPhoneTimer();qzStopPhoneCountdown();
     qzShowPhoneView("final");
     var list2=data.players||[];
     var rank=list2.findIndex(function(p){return p.id===qz.myId;})+1;
