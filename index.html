@@ -140,8 +140,20 @@
   .lobby-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
   .roomcode{font-family:"Baloo 2",monospace;font-size:clamp(52px,8vw,84px);font-weight:800;
     letter-spacing:.14em;line-height:1;text-align:center;margin:6px 0 2px}
-  .qrbox{width:232px;height:232px;margin:14px auto;background:#fff;border-radius:18px;
-    display:grid;place-items:center;padding:12px;border:3px dashed var(--line)}
+  .qrbox{width:min(308px,84vw);height:min(308px,84vw);margin:14px auto;background:#fff;border-radius:18px;
+    display:grid;place-items:center;padding:12px;border:3px solid var(--yellow);overflow:hidden}
+  .qrbox.qrbox-sm{width:min(172px,62vw);height:min(172px,62vw);margin:8px auto}
+  .join-url{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--muted);
+    word-break:break-all;line-height:1.5;margin:8px 0 0}
+  .scan-banner{background:#d9f6ea;border:2px solid var(--green);color:#065f46;border-radius:14px;
+    padding:12px 16px;font-weight:900;line-height:1.6;margin-top:14px}
+  @media (prefers-color-scheme: dark){.scan-banner{background:#0b3d33;color:#a7f3d0}}
+  html[data-hatch-target="tv"] .scan-banner{background:#0b3d33;color:#a7f3d0}
+  .home-qr{display:flex;gap:22px;align-items:center;margin:20px 0 4px;text-align:left}
+  .home-qr .qrbox{margin:0;flex:none}
+  .home-qr h2{margin:0 0 8px;font-size:clamp(24px,3.4vw,34px);font-weight:900}
+  .home-qr p{margin:0;color:var(--muted);line-height:1.65;font-size:16px}
+  @media (max-width:700px){.home-qr{flex-direction:column;text-align:center}}
   .qrbox img,.qrbox canvas{width:100% !important;height:100% !important}
   .qrbox .ph{text-align:center;color:#5a6485;line-height:1.55;font-size:14px;padding:8px}
   .qrbox .ph .big{font-family:"Baloo 2",monospace;font-size:30px;letter-spacing:.12em;color:#141a33;font-weight:800}
@@ -273,9 +285,10 @@
   .overlay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,12,34,.62);
     border-radius:18px;z-index:5;padding:16px}
   .overlay .box{background:var(--panel);border:3px solid var(--line);border-radius:20px;
-    padding:24px 26px;text-align:center;max-width:460px;width:100%;box-shadow:var(--shadow)}
+    padding:24px 26px;text-align:center;max-width:460px;width:100%;box-shadow:var(--shadow);
+    max-height:100%;overflow-y:auto}
   .overlay h2{margin:0 0 8px;font-size:30px;font-weight:900}
-  .overlay p{color:var(--muted);line-height:1.65;margin:0 0 16px}
+  .overlay p,.overlay .ov-text{color:var(--muted);line-height:1.65;margin:0 0 16px}
   .overlay .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
   .overlay .btns .btn{flex:1;min-width:130px}
 
@@ -319,9 +332,30 @@
   html[data-hatch-target="tv"] .remote-bar{margin-top:8px}
   html[data-hatch-target="tv"] .panel{padding:14px 16px}
   html[data-hatch-target="tv"] .roomcode{font-size:46px}
-  html[data-hatch-target="tv"] .qrbox{width:118px;height:118px;margin:4px auto;padding:8px}
+  html[data-hatch-target="tv"] .qrbox{width:150px;height:150px;margin:4px auto;padding:8px}
+  html[data-hatch-target="tv"] .qrbox.qrbox-sm{width:118px;height:118px}
+  html[data-hatch-target="tv"] .join-url{font-size:10px;margin-top:3px}
+  html[data-hatch-target="tv"] .home-qr{margin:8px 0 0;padding:10px 16px;gap:16px}
+  html[data-hatch-target="tv"] .home-qr .qrbox{width:140px;height:140px;padding:7px}
+  html[data-hatch-target="tv"] .home-qr h2{font-size:23px;margin-bottom:4px}
+  html[data-hatch-target="tv"] .home-qr p{font-size:13px;line-height:1.5}
+  html[data-hatch-target="tv"] .home-qr .join-url{font-size:12px}
+  html[data-hatch-target="tv"] .qrbox .ph{font-size:12px;line-height:1.45;padding:2px;word-break:break-all}
+  html[data-hatch-target="tv"] .qrbox .ph .big{font-size:22px}
+  html[data-hatch-target="tv"] .manual-hint{display:none}
+  html[data-hatch-target="tv"] .wrap{padding:28px 58px}
+  html[data-hatch-target="tv"] .chipbtn{padding:5px 14px;min-height:36px;font-size:14px}
+  html[data-hatch-target="tv"] .hero .kicker{font-size:12px;padding:4px 13px}
+  html[data-hatch-target="tv"] .hero h1{font-size:30px;margin:4px 0 0}
+  html[data-hatch-target="tv"] .hero p{display:none}
+  html[data-hatch-target="tv"] .cards{margin:9px 0 6px}
+  html[data-hatch-target="tv"] .cards.home-cards .card{padding:8px}
+  html[data-hatch-target="tv"] .cards.home-cards .card .art{height:36px}
+  html[data-hatch-target="tv"] .remote-bar{margin-top:6px}
+  html[data-hatch-target="tv"] .remote-bar span{padding:5px 13px;font-size:13px}
   html[data-hatch-target="tv"] .steps{display:none}
-  html[data-hatch-target="tv"] #qr-caption{font-size:12px}
+  html[data-hatch-target="tv"] #qr-caption,html[data-hatch-target="tv"] #qz-qr-caption,
+  html[data-hatch-target="tv"] #home-qr-caption{font-size:12px}
   html[data-hatch-target="tv"] label.f{margin:6px 0 4px;font-size:13px}
   html[data-hatch-target="tv"] input[type="text"],html[data-hatch-target="tv"] input[type="url"]{min-height:38px;font-size:14px;padding:7px 12px}
   html[data-hatch-target="tv"] .buzz{min-height:36px;margin:2px 0}
@@ -395,7 +429,15 @@
       <span><b>確認鍵 / Enter</b> 選擇・射擊・圈選</span>
       <span><b>返回鍵 / Esc</b> 回上一層</span>
     </div>
-    <p class="note">混合比賽：搶答與找碴由電視遙控器開房間，遙控器玩家直接列入參賽者名單，手機玩家輸入房間碼加入，同題、同倒數、同一張排行榜比賽；九九乘法打飛機也有比賽模式，手機加入跟遙控器搶先答對得分。打磚塊、打氣球在電視用遙控器、手機開同一頁用觸控。連線透過網路點對點（WebRTC），兩邊都要連上網路，不需安裝 App；雙裝置實際連線尚未在小米電視上實測，連不上時畫面會顯示原因與重試，也可先玩單人／模擬模式。</p>
+    <div class="panel home-qr">
+      <div class="qrbox" id="home-qrbox"><div class="ph">QR 產生中…</div></div>
+      <div>
+        <h2>手機掃碼加入，不用打網址</h2>
+        <p id="home-qr-caption">手機相機掃這個 QR 就開啟遊戲。電視開好比賽房間後，大廳會出現更大的 QR，手機掃了直接進加入畫面，房間碼自動填好，輸入暱稱就能玩。</p>
+        <p class="join-url" id="home-join-url"></p>
+      </div>
+    </div>
+    <p class="note">混合比賽：搶答與找碴由電視遙控器開房間，遙控器玩家直接列入參賽者名單，手機玩家掃大廳 QR 加入（房間碼自動填好），同題、同倒數、同一張排行榜比賽；九九乘法打飛機也有比賽模式，手機加入跟遙控器搶先答對得分。打磚塊、打氣球在電視用遙控器、手機開同一頁用觸控。連線透過網路點對點（WebRTC），兩邊都要連上網路，不需安裝 App；雙裝置實際連線尚未在小米電視上實測，連不上時畫面會顯示原因與重試，也可先玩單人／模擬模式。</p>
   </section>
 
   <!-- ================= SPOT MENU ================= -->
@@ -413,13 +455,13 @@
       <button class="card c-red" id="btn-role-tv">
         <span class="art"><svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid slice"><rect width="320" height="86" fill="#2b1b4d"/><rect x="70" y="12" width="180" height="56" rx="8" fill="#171f47" stroke="#ef476f" stroke-width="5"/><rect x="88" y="24" width="64" height="32" rx="5" fill="#ffd166"/><rect x="168" y="24" width="64" height="32" rx="5" fill="#ffd166"/><circle cx="120" cy="40" r="9" fill="#ef476f"/><circle cx="200" cy="40" r="9" fill="#2f7de1"/><path d="M140 78h40" stroke="#ef476f" stroke-width="6" stroke-linecap="round"/></svg></span>
         <h2>我是電視（主持）</h2>
-        <p>在小米電視或電腦開啟，建立房間，把房間碼唸給大家。電視也能用遙控器游標一起找！</p>
+        <p>在小米電視或電腦開啟，建立房間，手機掃大廳 QR 就能加入。電視也能用遙控器游標一起找！</p>
         <span class="go">建立房間 →</span>
       </button>
       <button class="card c-blue" id="btn-role-phone">
         <span class="art"><svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid slice"><rect width="320" height="86" fill="#123a6b"/><rect x="132" y="6" width="56" height="74" rx="10" fill="#171f47" stroke="#2f7de1" stroke-width="5"/><rect x="141" y="16" width="38" height="24" rx="4" fill="#ffd166"/><rect x="141" y="45" width="38" height="24" rx="4" fill="#ffd166"/><circle cx="160" cy="28" r="7" fill="#ef476f"/><circle cx="160" cy="57" r="7" fill="#0aa37e"/></svg></span>
         <h2>我是手機（加入）</h2>
-        <p>輸入電視上的房間碼和暱稱，手機會顯示同一組圖，直接點不同的地方。</p>
+        <p>掃電視大廳的 QR 直接加入（或手動輸入房間碼），手機會顯示同一組圖，直接點不同的地方。</p>
         <span class="go">加入房間 →</span>
       </button>
       <button class="card c-green" id="btn-role-solo">
@@ -441,7 +483,8 @@
       </div>
       <div class="panel">
         <h2 style="margin:0 0 4px;font-size:26px;font-weight:900">加入找碴房間</h2>
-        <p class="hint" style="margin:0">看電視畫面上的房間碼，輸入後取個暱稱就能進場。</p>
+        <p class="hint" style="margin:0">掃電視大廳的 QR 房間碼會自動填好；也可以手動輸入電視上的房間碼。取個暱稱就能進場。</p>
+        <div class="scan-banner hidden" id="join-scan-banner">已掃碼加入：房間碼自動填好了，輸入暱稱按「加入房間」就好，不用打網址。</div>
         <label class="f" for="join-code">房間碼（6 碼）</label>
         <input class="code" id="join-code" type="text" maxlength="6" autocomplete="off"
                autocapitalize="characters" spellcheck="false" placeholder="ABC123">
@@ -472,23 +515,21 @@
       <div class="panel center">
         <div class="hint" style="font-weight:900">房間碼</div>
         <div class="roomcode" id="room-code">------</div>
-        <div class="qrbox" id="qrbox">
-          <div class="ph">手機先開啟同一個連結<br>點「我是手機」輸入房間碼<br><span class="big" id="qr-ph-code">------</span></div>
-        </div>
-        <p class="hint" id="qr-caption" style="margin:0">限制說明：這頁無法自動取得自己的公開連結，所以 QR code 要先在下方貼上公開分享連結才會產生；不貼也能用房間碼加入。</p>
-        <label class="f" for="base-url" style="text-align:left">公開分享連結（選填，產生掃碼 QR）</label>
-        <input id="base-url" type="url" placeholder="貼上分享連結，例如 https://…" autocomplete="off" spellcheck="false">
+        <div class="qrbox" id="qrbox"><div class="ph">QR 產生中…</div></div>
+        <p class="hint" id="qr-caption" style="margin:0;font-weight:900">手機相機掃 QR 直接加入，房間碼自動填好，輸入暱稱就好。</p>
+        <p class="join-url" id="join-url"></p>
         <ol class="steps" style="text-align:left">
-          <li>手機開啟同一個連結（或掃上方 QR）</li>
-          <li>點「大家來找碴」→「我是手機」，輸入房間碼與暱稱</li>
+          <li>手機相機掃上方 QR（不用打網址）</li>
+          <li>輸入暱稱，按「加入房間」</li>
           <li>人到齊後，電視按「開始比賽」</li>
         </ol>
+        <p class="hint manual-hint" style="margin:8px 0 0;text-align:left">掃不到 QR 時：手機手動開啟上方網址，點「大家來找碴」→「我是手機」，輸入房間碼加入。</p>
         <div class="error" id="host-error" role="alert" style="text-align:left"></div>
       </div>
       <div class="panel">
         <h3 style="margin:0;font-size:22px;font-weight:900">比賽參賽者 <span class="num" id="player-count">0</span> 人</h3>
         <div class="players" id="lobby-players"></div>
-        <div class="empty" id="lobby-empty">還沒有人加入。<br>把左邊的房間碼唸給大家，手機輸入後就會出現在這裡。</div>
+        <div class="empty" id="lobby-empty">還沒有人加入。<br>請大家用手機相機掃左邊的 QR，輸入暱稱後就會出現在這裡。</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn" id="btn-add-bot">＋ 加入電腦玩家</button>
           <button class="btn primary" id="btn-start" disabled style="flex:1">開始遊戲</button>
@@ -607,13 +648,13 @@
       <button class="card c-orange" id="qz-btn-role-tv">
         <span class="art"><svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid slice"><rect width="320" height="86" fill="#3d2408"/><rect x="70" y="12" width="180" height="56" rx="8" fill="#171f47" stroke="#f4841f" stroke-width="5"/><rect x="88" y="24" width="64" height="14" rx="4" fill="#ef476f"/><rect x="168" y="24" width="64" height="14" rx="4" fill="#2f7de1"/><rect x="88" y="44" width="64" height="14" rx="4" fill="#ffc61a"/><rect x="168" y="44" width="64" height="14" rx="4" fill="#0aa37e"/><path d="M140 78h40" stroke="#f4841f" stroke-width="6" stroke-linecap="round"/></svg></span>
         <h2>我是電視（主持）</h2>
-        <p>在小米電視或電腦開啟，建立房間，把房間碼唸給大家，電視出題計分。</p>
+        <p>在小米電視或電腦開啟，建立房間，手機掃大廳 QR 就能加入，電視出題計分。</p>
         <span class="go">建立房間 →</span>
       </button>
       <button class="card c-blue" id="qz-btn-role-phone">
         <span class="art"><svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid slice"><rect width="320" height="86" fill="#123a6b"/><rect x="132" y="6" width="56" height="74" rx="10" fill="#171f47" stroke="#2f7de1" stroke-width="5"/><rect x="141" y="16" width="38" height="13" rx="4" fill="#ef476f"/><rect x="141" y="33" width="38" height="13" rx="4" fill="#ffc61a"/><rect x="141" y="50" width="38" height="13" rx="4" fill="#0aa37e"/></svg></span>
         <h2>我是手機（加入）</h2>
-        <p>輸入電視上的房間碼和暱稱，題目出現後用手機點答案搶答。</p>
+        <p>掃電視大廳的 QR 直接加入（或手動輸入房間碼），題目出現後用手機點答案搶答。</p>
         <span class="go">加入房間 →</span>
       </button>
       <button class="card c-green" id="qz-btn-role-sim">
@@ -636,7 +677,8 @@
       </div>
       <div class="panel">
         <h2 style="margin:0 0 4px;font-size:26px;font-weight:900">加入搶答房間</h2>
-        <p class="hint" style="margin:0">看電視畫面上的房間碼，輸入後取個暱稱就能進場。</p>
+        <p class="hint" style="margin:0">掃電視大廳的 QR 房間碼會自動填好；也可以手動輸入電視上的房間碼。取個暱稱就能進場。</p>
+        <div class="scan-banner hidden" id="qz-join-scan-banner">已掃碼加入：房間碼自動填好了，輸入暱稱按「加入房間」就好，不用打網址。</div>
         <label class="f" for="qz-join-code">房間碼（6 碼）</label>
         <input class="code" id="qz-join-code" type="text" maxlength="6" autocomplete="off"
                autocapitalize="characters" spellcheck="false" placeholder="ABC123">
@@ -666,23 +708,21 @@
       <div class="panel center">
         <div class="hint" style="font-weight:900">房間碼</div>
         <div class="roomcode" id="qz-room-code">------</div>
-        <div class="qrbox" id="qz-qrbox">
-          <div class="ph">手機先開啟同一個連結<br>點「搶答王」→「我是手機」輸入房間碼<br><span class="big" id="qz-qr-ph-code">------</span></div>
-        </div>
-        <p class="hint" id="qz-qr-caption" style="margin:0">限制說明：這頁無法自動取得自己的公開連結，所以 QR code 要先在下方貼上公開分享連結才會產生；不貼也能用房間碼加入。</p>
-        <label class="f" for="qz-base-url" style="text-align:left">公開分享連結（選填，產生掃碼 QR）</label>
-        <input id="qz-base-url" type="url" placeholder="貼上分享連結，例如 https://…" autocomplete="off" spellcheck="false">
+        <div class="qrbox" id="qz-qrbox"><div class="ph">QR 產生中…</div></div>
+        <p class="hint" id="qz-qr-caption" style="margin:0;font-weight:900">手機相機掃 QR 直接加入，房間碼自動填好，輸入暱稱就好。</p>
+        <p class="join-url" id="qz-join-url"></p>
         <ol class="steps" style="text-align:left">
-          <li>手機開啟同一個連結（或掃上方 QR）</li>
-          <li>點「搶答王」→「我是手機」，輸入房間碼與暱稱</li>
+          <li>手機相機掃上方 QR（不用打網址）</li>
+          <li>輸入暱稱，按「加入房間」</li>
           <li>人到齊後，電視按「開始比賽」</li>
         </ol>
+        <p class="hint manual-hint" style="margin:8px 0 0;text-align:left">掃不到 QR 時：手機手動開啟上方網址，點「搶答王」→「我是手機」，輸入房間碼加入。</p>
         <div class="error" id="qz-host-error" role="alert" style="text-align:left"></div>
       </div>
       <div class="panel">
         <h3 style="margin:0;font-size:22px;font-weight:900">比賽參賽者 <span class="num" id="qz-player-count">0</span> 人</h3>
         <div class="players" id="qz-lobby-players"></div>
-        <div class="empty" id="qz-lobby-empty">還沒有人加入。<br>把左邊的房間碼唸給大家，手機輸入後就會出現在這裡。</div>
+        <div class="empty" id="qz-lobby-empty">還沒有人加入。<br>請大家用手機相機掃左邊的 QR，輸入暱稱後就會出現在這裡。</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn" id="qz-btn-add-bot">＋ 加入電腦玩家</button>
           <button class="btn primary" id="qz-btn-start" disabled style="flex:1">開始遊戲</button>
@@ -884,7 +924,7 @@
       <div class="overlay" id="pl-overlay">
         <div class="box">
           <h2 id="pl-ov-title">九九乘法打飛機</h2>
-          <p id="pl-ov-text">題目例如 7×8＝？，敵機帶著不同數字飛下來。左右移動飛機，子彈自動射擊，打中答案正確的敵機得分；打錯扣 30 分，漏掉正確敵機扣 1 命。共 20 題，答錯的題目會再出現練習。手機滑動移動飛機。</p>
+          <div class="ov-text" id="pl-ov-text">題目例如 7×8＝？，敵機帶著不同數字飛下來。左右移動飛機，子彈自動射擊，打中答案正確的敵機得分；打錯扣 30 分，漏掉正確敵機扣 1 命。共 20 題，答錯的題目會再出現練習。手機滑動移動飛機。</div>
           <div class="btns">
             <button class="btn primary" id="pl-ov-main">開始遊戲</button>
             <button class="btn hidden" id="pl-ov-restart">重新開始</button>
@@ -909,7 +949,8 @@
       </div>
       <div class="panel">
         <h2 style="margin:0 0 4px;font-size:26px;font-weight:900">加入打飛機比賽</h2>
-        <p class="hint" style="margin:0">看電視比賽房間的房間碼，輸入後取個暱稱。比賽開始後手機會出現題目和數字，點中正確答案得分，跟遙控器玩家搶先！</p>
+        <p class="hint" style="margin:0">掃電視比賽大廳的 QR 房間碼會自動填好；也可以手動輸入房間碼。取個暱稱後，比賽開始手機會出現題目和數字，點中正確答案得分，跟遙控器玩家搶先！</p>
+        <div class="scan-banner hidden" id="pl-join-scan-banner">已掃碼加入：房間碼自動填好了，輸入暱稱按「加入比賽」就好，不用打網址。</div>
         <label class="f" for="pl-join-code">房間碼（6 碼）</label>
         <input class="code" id="pl-join-code" type="text" maxlength="6" autocomplete="off"
                autocapitalize="characters" spellcheck="false" placeholder="ABC123">
@@ -959,6 +1000,44 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(M
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
 function initial(name){return (String(name||"?").trim().charAt(0)||"?").toUpperCase();}
 function mulberry32(seed){var t=seed>>>0;return function(){t+=0x6D2B79F5;var r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return ((r^r>>>14)>>>0)/4294967296;};}
+/* ---- QR join: current page URL + room code, scan to join ---- */
+function cleanPageUrl(){
+  try{var u=new URL(location.href);u.hash="";
+    u.searchParams.delete("room");u.searchParams.delete("game");return u;}
+  catch(e){return null;}
+}
+function joinUrlFor(game,code){
+  var u=cleanPageUrl();
+  if(!u)return location.href.split("#")[0]+"#room="+code+"&game="+game;
+  u.hash="room="+encodeURIComponent(code)+"&game="+encodeURIComponent(game);
+  return u.toString();
+}
+function homeUrlFor(){
+  var u=cleanPageUrl();
+  return u?u.toString():location.href.split("#")[0];
+}
+function renderQrInto(boxId,captionId,urlId,url,okText,code){
+  var box=$(boxId);if(!box)return;
+  var cap=captionId?$(captionId):null,urlEl=urlId?$(urlId):null;
+  if(urlEl)urlEl.textContent=url;
+  function fail(msg){
+    box.innerHTML='<div class="ph">'+msg
+      +(code?'<br>手動輸入網址<br>房間碼<br><span class="big">'+esc(code)+"</span>"
+             :"<br>手動輸入旁邊的網址")+"</div>";
+    if(cap)cap.textContent="QR code 產生失敗（QR 元件可能被網路擋住）。請手機手動輸入下方網址"
+      +(code?"，開啟後輸入房間碼 "+code+" 加入。":"開啟遊戲。");
+  }
+  box.innerHTML="";
+  if(typeof QRCode==="undefined"){fail("QR 元件載入失敗");return;}
+  try{
+    new QRCode(box,{text:url,width:320,height:320,correctLevel:QRCode.CorrectLevel.M});
+    if(cap)cap.textContent=okText;
+  }catch(e){fail("QR 產生失敗");}
+}
+function renderHomeQR(){
+  renderQrInto("home-qrbox","home-qr-caption","home-join-url",homeUrlFor(),
+    "手機相機掃這個 QR 就開啟遊戲，不用打網址。電視開好比賽房間後，大廳會出現更大的 QR，掃了房間碼自動填好，輸入暱稱就能加入。","");
+}
 function avatarHTML(p){return '<span class="avatar" style="background:'+p.color+'">'+esc(initial(p.name))+"</span>";}
 
 /* ================= audio: sfx + original BGM ================= */
@@ -1798,34 +1877,9 @@ function destroyPeer(){
   if(hostTimer){clearTimeout(hostTimer);hostTimer=null;}
 }
 function renderQR(){
-  var box=$("qrbox"),base=$("base-url").value.trim();
-  if(!base){
-    box.innerHTML='<div class="ph">手機先開啟同一個連結<br>點「我是手機」輸入房間碼<br><span class="big">'+esc(roomCode||"------")+"</span></div>";
-    $("qr-caption").textContent="限制說明：這頁無法自動取得自己的公開連結，所以 QR code 要先在下方貼上公開分享連結才會產生；不貼也能用房間碼加入。";
-    return;
-  }
-  if(!/^https?:\/\//i.test(base)){
-    box.innerHTML='<div class="ph">連結格式不對<br>請貼上以 https:// 開頭的<br>公開分享連結</div>';
-    $("qr-caption").textContent="連結要以 https:// 開頭，貼對後 QR code 會自動出現。";
-    return;
-  }
-  var url=base+(base.indexOf("#")>=0?(base.endsWith("#")?"":"&"):"#")+"room="+roomCode+"&game=spot";
-  box.innerHTML="";
-  if(typeof QRCode==="undefined"){
-    box.innerHTML='<div class="ph">QR 產生器載入失敗<br>請改用房間碼加入<br><span class="big">'+esc(roomCode)+"</span></div>";
-    return;
-  }
-  try{
-    new QRCode(box,{text:url,width:208,height:208,correctLevel:QRCode.CorrectLevel.M});
-    $("qr-caption").textContent="手機掃這個 QR code，就會直接開啟加入畫面，房間碼已自動填好。";
-  }catch(e){
-    box.innerHTML='<div class="ph">QR 產生失敗<br>請改用房間碼加入<br><span class="big">'+esc(roomCode)+"</span></div>";
-  }
+  renderQrInto("qrbox","qr-caption","join-url",joinUrlFor("spot",roomCode),
+    "手機相機掃 QR 直接開啟加入畫面，房間碼已自動填好，輸入暱稱就好。掃不到也可以手動輸入下方網址和房間碼。",roomCode);
 }
-var qrDebounce=null;
-$("base-url").addEventListener("input",function(){
-  clearTimeout(qrDebounce);qrDebounce=setTimeout(renderQR,350);
-});
 function startHost(){
   mode="host"; resetSpotState(); destroyPeer();
   showScreen("stage");
@@ -2797,7 +2851,12 @@ function plShowOverlay(title,html,mainLabel,showRestart,restartLabel,showJoin){
   $("pl-ov-restart").classList.toggle("hidden",!showRestart);
   $("pl-ov-join").classList.toggle("hidden",!showJoin);
   $("pl-overlay").classList.remove("hidden");
-  focusEl("pl-ov-main");
+  var box=document.querySelector("#pl-overlay .box");
+  if(box)box.scrollTop=0;
+  setTimeout(function(){
+    var b=$("pl-ov-main");if(b)b.focus({preventScroll:true});
+    if(box)box.scrollTop=0;
+  },60);
 }
 function plHideOverlay(){$("pl-overlay").classList.add("hidden");}
 function plDemoWave(){
@@ -3351,35 +3410,9 @@ function qzLibError(){
     +'<button class="btn small green" data-act="qz-sim">同機模擬試玩</button></div>';
 }
 function qzRenderQR(){
-  var box=$("qz-qrbox"),base=$("qz-base-url").value.trim();
-  if(!base){
-    box.innerHTML='<div class="ph">手機先開啟同一個連結<br>點「搶答王」→「我是手機」輸入房間碼<br><span class="big">'+esc(qz.roomCode||"------")+"</span></div>";
-    $("qz-qr-caption").textContent="限制說明：這頁無法自動取得自己的公開連結，所以 QR code 要先在下方貼上公開分享連結才會產生；不貼也能用房間碼加入。";
-    return;
-  }
-  if(!/^https?:\/\//i.test(base)){
-    box.innerHTML='<div class="ph">連結格式不對<br>請貼上以 https:// 開頭的<br>公開分享連結</div>';
-    $("qz-qr-caption").textContent="連結要以 https:// 開頭，貼對後 QR code 會自動出現。";
-    return;
-  }
-  var url=base+(base.indexOf("#")>=0?(base.endsWith("#")?"":"&"):"#")
-    +"room="+qz.roomCode+"&game=quiz";
-  box.innerHTML="";
-  if(typeof QRCode==="undefined"){
-    box.innerHTML='<div class="ph">QR 產生器載入失敗<br>請改用房間碼加入<br><span class="big">'+esc(qz.roomCode)+"</span></div>";
-    return;
-  }
-  try{
-    new QRCode(box,{text:url,width:208,height:208,correctLevel:QRCode.CorrectLevel.M});
-    $("qz-qr-caption").textContent="手機掃這個 QR code，就會直接開啟搶答加入畫面，房間碼已自動填好。";
-  }catch(e){
-    box.innerHTML='<div class="ph">QR 產生失敗<br>請改用房間碼加入<br><span class="big">'+esc(qz.roomCode)+"</span></div>";
-  }
+  renderQrInto("qz-qrbox","qz-qr-caption","qz-join-url",joinUrlFor("quiz",qz.roomCode),
+    "手機相機掃 QR 直接開啟加入畫面，房間碼已自動填好，輸入暱稱就好。掃不到也可以手動輸入下方網址和房間碼。",qz.roomCode);
 }
-var qzQrDebounce=null;
-$("qz-base-url").addEventListener("input",function(){
-  clearTimeout(qzQrDebounce);qzQrDebounce=setTimeout(qzRenderQR,350);
-});
 function qzSend(conn,obj){try{if(conn&&conn.open)conn.send(obj);}catch(e){}}
 function qzBroadcast(obj){qz.players.forEach(function(p){if(p.conn)qzSend(p.conn,obj);});}
 function qzEnsureTvPlayer(){
@@ -4053,12 +4086,17 @@ function plRaceRosterHTML(){
 }
 function plRaceLobbyOverlay(extra){
   plShowOverlay("九九乘法比賽",
-    "房間碼 <b style=\"font-size:30px;letter-spacing:.18em\">"+esc(pl.roomCode)+"</b><br>"
-    +"手機開啟同一個連結 →「九九乘法打飛機」→「手機加入比賽」，輸入房間碼加入。"
-    +"比賽共 10 題，同一題誰先答對誰得分，打錯扣 30 分。<br><br>"
+    "房間碼 <b style=\"font-size:30px;letter-spacing:.18em\">"+esc(pl.roomCode)+"</b>"
+    +'<div class="qrbox qrbox-sm" id="pl-qrbox"><div class="ph">QR 產生中…</div></div>'
+    +'<div id="pl-qr-caption" style="font-weight:900">手機相機掃 QR 直接加入，房間碼自動填好，輸入暱稱就好。</div>'
+    +'<div class="join-url" id="pl-join-url"></div>'
+    +"比賽共 10 題，同一題誰先答對誰得分，打錯扣 30 分。"
+    +"掃不到 QR 時，手機手動開啟上方網址 →「九九乘法打飛機」→「手機加入比賽」，輸入房間碼加入。<br><br>"
     +"<b>參賽者名單</b><br>"+plRaceRosterHTML()
     +(extra?"<br><br>"+extra:""),
     "開始比賽",true,"＋ 電腦玩家",false);
+  renderQrInto("pl-qrbox","pl-qr-caption","pl-join-url",joinUrlFor("plane",pl.roomCode),
+    "手機相機掃 QR 直接開啟加入畫面，房間碼已自動填好，輸入暱稱就好。掃不到也可以手動輸入下方網址和房間碼。",pl.roomCode);
 }
 function plOpenRaceLobby(){
   pl.race=true;pl.state="raceLobby";
@@ -4588,20 +4626,24 @@ window.addEventListener("blur",function(){bk.keys={};bl.keys={};pl.keys={};});
 
 /* ================= init ================= */
 (function init(){
+  renderHomeQR();
   var params=new URLSearchParams(location.hash.slice(1));
   var qparams=new URLSearchParams(location.search);
   var room=(params.get("room")||qparams.get("room")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
   var game=(params.get("game")||qparams.get("game")||"").toLowerCase();
   if(room.length===6&&game==="plane"){
     $("pl-join-code").value=room;
+    $("pl-join-scan-banner").classList.remove("hidden");
     showScreen("pljoin");
     setTimeout(function(){$("pl-join-name").focus();},80);
   }else if(room.length===6&&game==="quiz"){
     $("qz-join-code").value=room;
+    $("qz-join-scan-banner").classList.remove("hidden");
     showScreen("qzjoin");
     setTimeout(function(){$("qz-join-name").focus();},80);
   }else if(room.length===6){
     $("join-code").value=room;
+    $("join-scan-banner").classList.remove("hidden");
     showScreen("join");
     setTimeout(function(){$("join-name").focus();},80);
   }else{
