@@ -80,9 +80,12 @@
   @media (prefers-color-scheme: dark){.hero .kicker{background:var(--yellow);color:#141a33}}
   html[data-hatch-target="tv"] .hero .kicker{background:var(--yellow);color:#141a33}
   .hero h1{font-size:clamp(36px,6.4vw,64px);line-height:1.1;margin:14px 0 8px;font-weight:900}
-  .hero h1 .hl{color:var(--red)} .hero h1 .hl2{color:var(--blue)} .hero h1 .hl3{color:var(--green)}
+  .hero h1 .hl{color:var(--red)} .hero h1 .hl2{color:var(--blue)} .hero h1 .hl3{color:var(--green)} .hero h1 .hl4{color:var(--purple)} .hero h1 .hl5{color:var(--orange)}
   .hero p{color:var(--muted);font-size:clamp(15px,2.2vw,19px);margin:0 auto;max-width:680px;line-height:1.6}
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0 16px}
+  .cards.home-cards{grid-template-columns:repeat(5,1fr);gap:12px}
+  .cards.home-cards .card{padding:16px}
+  .cards.home-cards .card h2{font-size:23px}
   .card{text-align:left;border:3px solid var(--line);background:var(--panel);color:var(--ink);
     border-radius:22px;padding:20px;box-shadow:var(--shadow);min-height:230px;
     display:flex;flex-direction:column;gap:8px;transition:transform .15s,border-color .15s}
@@ -96,6 +99,7 @@
   .card.c-blue{border-color:var(--blue)} .card.c-blue .go{color:var(--blue)}
   .card.c-green{border-color:var(--green)} .card.c-green .go{color:var(--green)}
   .card.c-purple{border-color:var(--purple)} .card.c-purple .go{color:var(--purple)}
+  .card.c-orange{border-color:var(--orange)} .card.c-orange .go{color:var(--orange)}
   .remote-bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
   .remote-bar span{background:var(--panel);border:2px solid var(--line);border-radius:999px;
     padding:8px 16px;font-weight:900;font-size:14px}
@@ -229,6 +233,35 @@
   .confetti i{position:absolute;top:-16px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
   @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 
+  /* ---------- quiz (搶答) ---------- */
+  .question{font-size:clamp(26px,4.4vw,44px);font-weight:900;line-height:1.3;margin:14px 0 6px;min-height:1.3em}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .opt{display:flex;align-items:center;gap:14px;border-radius:18px;padding:18px;color:#fff;
+    font-size:clamp(18px,2.6vw,25px);font-weight:900;line-height:1.35;min-height:84px;
+    border:4px solid transparent;text-align:left;width:100%}
+  .opt .shape{font-size:26px;flex:none;width:44px;height:44px;border-radius:12px;
+    background:rgba(255,255,255,.25);display:grid;place-items:center}
+  .opt.a{background:var(--red)} .opt.b{background:var(--blue)}
+  .opt.c{background:var(--yellow);color:#141a33} .opt.c .shape{background:rgba(0,0,0,.14)}
+  .opt.d{background:var(--green)}
+  .opt.dim{opacity:.32;filter:grayscale(.6)}
+  .opt.correct{border-color:var(--ink);box-shadow:0 0 0 4px var(--yellow)}
+  .opt.chosen{border-color:var(--ink)}
+  button.opt:active{transform:scale(.98)}
+  .answered{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px;min-height:36px;align-items:center}
+  .phonepad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .phonepad .opt{min-height:64px;font-size:17px;padding:12px}
+  .phonepad .opt .shape{width:34px;height:34px;font-size:19px}
+  .phone-opts{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  .phone-opts .opt{min-height:76px;font-size:21px}
+  @media (max-width:700px){
+    .options{grid-template-columns:1fr}
+    .opt{min-height:68px}
+  }
+  html[data-hatch-target="tv"] .question{font-size:30px;margin:6px 0 2px}
+  html[data-hatch-target="tv"] .opt{min-height:56px;font-size:19px;padding:10px 14px}
+  html[data-hatch-target="tv"] .answered{min-height:30px;margin:8px 0 0}
+
   /* ---------- canvas games ---------- */
   .hud{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
   .hud .stat{background:var(--panel);border:2px solid var(--line);border-radius:14px;
@@ -248,6 +281,7 @@
 
   @media (max-width:860px){
     .cards{grid-template-columns:1fr}
+    .cards.home-cards{grid-template-columns:1fr 1fr}
     .card{min-height:0}
     .lobby-grid{grid-template-columns:1fr}
     .game-grid{grid-template-columns:1fr}
@@ -255,6 +289,9 @@
   }
   @media (max-width:700px){
     #stage-scenes{flex-direction:column}
+  }
+  @media (max-width:560px){
+    .cards.home-cards{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion: reduce){
     *{animation:none !important;transition:none !important}
@@ -265,9 +302,15 @@
   html[data-hatch-target="tv"] .wrap{max-width:none;height:100vh;padding:32px 58px;overflow:hidden}
   html[data-hatch-target="tv"] button:focus{transform:scale(1.015)}
   html[data-hatch-target="tv"] .hero{padding-top:0}
-  html[data-hatch-target="tv"] .hero h1{font-size:40px;margin:6px 0 2px}
+  html[data-hatch-target="tv"] .hero h1{font-size:34px;margin:6px 0 2px}
   html[data-hatch-target="tv"] .hero p{font-size:15px}
   html[data-hatch-target="tv"] .cards{margin:12px 0 8px}
+  html[data-hatch-target="tv"] .cards.home-cards{gap:8px}
+  html[data-hatch-target="tv"] .cards.home-cards .card{min-height:0;padding:10px}
+  html[data-hatch-target="tv"] .cards.home-cards .card .art{height:44px}
+  html[data-hatch-target="tv"] .cards.home-cards .card h2{font-size:19px}
+  html[data-hatch-target="tv"] .cards.home-cards .card p{display:none}
+  html[data-hatch-target="tv"] .cards.home-cards .card .go{font-size:14px}
   html[data-hatch-target="tv"] .card{min-height:158px;padding:12px}
   html[data-hatch-target="tv"] .card .art{height:56px}
   html[data-hatch-target="tv"] .card h2{font-size:22px}
@@ -312,27 +355,39 @@
   <section id="screen-home">
     <div class="hero">
       <span class="kicker">客廳派對</span>
-      <h1><span class="hl">找碴</span>、<span class="hl2">打磚塊</span>、<span class="hl3">打氣球</span></h1>
+      <h1><span class="hl5">搶答</span>、<span class="hl">找碴</span>、<span class="hl2">打磚塊</span>、<span class="hl3">打氣球</span>、<span class="hl4">打飛機</span></h1>
       <p>電視遙控器就能玩，手機也能加入。選一個遊戲開始吧！</p>
     </div>
-    <div class="cards">
+    <div class="cards home-cards">
+      <button class="card c-orange" id="btn-game-quiz">
+        <span class="art" style="background:#3d2408"><svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid meet"><rect width="320" height="86" fill="#3d2408"/><rect x="26" y="12" width="118" height="28" rx="8" fill="#ef476f"/><rect x="176" y="12" width="118" height="28" rx="8" fill="#2f7de1"/><rect x="26" y="48" width="118" height="28" rx="8" fill="#ffc61a"/><rect x="176" y="48" width="118" height="28" rx="8" fill="#0aa37e"/><text x="46" y="34" font-family="Baloo 2,sans-serif" font-size="19" font-weight="800" fill="#fff">▲ A</text><text x="196" y="34" font-family="Baloo 2,sans-serif" font-size="19" font-weight="800" fill="#fff">● B</text><text x="46" y="70" font-family="Baloo 2,sans-serif" font-size="19" font-weight="800" fill="#141a33">■ C</text><text x="196" y="70" font-family="Baloo 2,sans-serif" font-size="19" font-weight="800" fill="#fff">◆ D</text><path d="M166 6 L146 42 h13 L150 66 L178 32 h-14 L172 6 Z" fill="#fff" stroke="#141a33" stroke-width="2.5"/></svg></span>
+        <h2>搶答王</h2>
+        <p>電視出題，遙控器玩家與手機玩家同場搶答比賽！共 8 題、每題 15 秒，越快答對分數越高。也能同機模擬對電腦玩家。</p>
+        <span class="go">開始搶答 →</span>
+      </button>
       <button class="card c-red" id="btn-game-spot">
-        <span class="art"><svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid slice"><rect width="320" height="86" fill="#2b1b4d"/><rect x="18" y="14" width="128" height="58" rx="8" fill="#ffd166"/><rect x="174" y="14" width="128" height="58" rx="8" fill="#ffd166"/><circle cx="52" cy="34" r="11" fill="#ef476f"/><circle cx="208" cy="34" r="11" fill="#2f7de1"/><rect x="86" y="24" width="38" height="38" rx="6" fill="#0aa37e"/><rect x="242" y="24" width="38" height="38" rx="6" fill="#0aa37e"/><circle cx="238" cy="52" r="17" fill="none" stroke="#141a33" stroke-width="6"/><line x1="250" y1="64" x2="266" y2="80" stroke="#141a33" stroke-width="7" stroke-linecap="round"/></svg></span>
+        <span class="art" style="background:#2b1b4d"><svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid meet"><rect width="320" height="86" fill="#2b1b4d"/><rect x="18" y="14" width="128" height="58" rx="8" fill="#ffd166"/><rect x="174" y="14" width="128" height="58" rx="8" fill="#ffd166"/><circle cx="52" cy="34" r="11" fill="#ef476f"/><circle cx="208" cy="34" r="11" fill="#2f7de1"/><rect x="86" y="24" width="38" height="38" rx="6" fill="#0aa37e"/><rect x="242" y="24" width="38" height="38" rx="6" fill="#0aa37e"/><circle cx="238" cy="52" r="17" fill="none" stroke="#141a33" stroke-width="6"/><line x1="250" y1="64" x2="266" y2="80" stroke="#141a33" stroke-width="7" stroke-linecap="round"/></svg></span>
         <h2>大家來找碴</h2>
-        <p>電視出兩張幾乎一樣的圖，每關藏 5 處不同。手機點出不同處，比誰先找完！也能單人用遙控器游標圈選。</p>
+        <p>電視出兩張幾乎一樣的圖，每關藏 5 處不同。遙控器游標與手機玩家同場比賽，比誰先找到！也能單人玩。</p>
         <span class="go">開始找碴 →</span>
       </button>
       <button class="card c-blue" id="btn-game-breakout">
-        <span class="art"><svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid slice"><rect width="320" height="86" fill="#10173d"/><g><rect x="26" y="10" width="40" height="13" rx="3" fill="#ef476f"/><rect x="72" y="10" width="40" height="13" rx="3" fill="#f4841f"/><rect x="118" y="10" width="40" height="13" rx="3" fill="#ffc61a"/><rect x="164" y="10" width="40" height="13" rx="3" fill="#0aa37e"/><rect x="210" y="10" width="40" height="13" rx="3" fill="#2f7de1"/><rect x="256" y="10" width="40" height="13" rx="3" fill="#7b5cff"/><rect x="49" y="28" width="40" height="13" rx="3" fill="#2f7de1"/><rect x="95" y="28" width="40" height="13" rx="3" fill="#7b5cff"/><rect x="187" y="28" width="40" height="13" rx="3" fill="#ef476f"/><rect x="233" y="28" width="40" height="13" rx="3" fill="#ffc61a"/></g><circle cx="168" cy="56" r="7" fill="#fff"/><rect x="126" y="72" width="84" height="9" rx="4.5" fill="#ffc61a"/></svg></span>
+        <span class="art" style="background:#10173d"><svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid meet"><rect width="320" height="86" fill="#10173d"/><g><rect x="26" y="10" width="40" height="13" rx="3" fill="#ef476f"/><rect x="72" y="10" width="40" height="13" rx="3" fill="#f4841f"/><rect x="118" y="10" width="40" height="13" rx="3" fill="#ffc61a"/><rect x="164" y="10" width="40" height="13" rx="3" fill="#0aa37e"/><rect x="210" y="10" width="40" height="13" rx="3" fill="#2f7de1"/><rect x="256" y="10" width="40" height="13" rx="3" fill="#7b5cff"/><rect x="49" y="28" width="40" height="13" rx="3" fill="#2f7de1"/><rect x="95" y="28" width="40" height="13" rx="3" fill="#7b5cff"/><rect x="187" y="28" width="40" height="13" rx="3" fill="#ef476f"/><rect x="233" y="28" width="40" height="13" rx="3" fill="#ffc61a"/></g><circle cx="168" cy="56" r="7" fill="#fff"/><rect x="126" y="72" width="84" height="9" rx="4.5" fill="#ffc61a"/></svg></span>
         <h2>打磚塊</h2>
         <p>遙控器左右移動板子接球打磚，球越打越快，還有變長、多球、雷射道具掉落。</p>
         <span class="go">開始打磚 →</span>
       </button>
       <button class="card c-green" id="btn-game-balloon">
-        <span class="art"><svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid slice"><rect width="320" height="86" fill="#8fd0ff"/><ellipse cx="70" cy="36" rx="24" ry="29" fill="#ef476f"/><path d="M70 65 q-6 10 2 18" stroke="#141a33" fill="none" stroke-width="2.5"/><ellipse cx="160" cy="26" rx="20" ry="25" fill="#ffc61a"/><path d="M160 51 q6 10 -2 18" stroke="#141a33" fill="none" stroke-width="2.5"/><ellipse cx="248" cy="40" rx="22" ry="27" fill="#7b5cff"/><path d="M248 67 q-6 8 2 16" stroke="#141a33" fill="none" stroke-width="2.5"/><g stroke="#141a33" stroke-width="4" fill="none"><circle cx="160" cy="26" r="17"/><path d="M160 2v12M160 38v12M136 26h12M172 26h12"/></g></svg></span>
+        <span class="art" style="background:#8fd0ff"><svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid meet"><rect width="320" height="86" fill="#8fd0ff"/><ellipse cx="70" cy="36" rx="24" ry="29" fill="#ef476f"/><path d="M70 65 q-6 10 2 18" stroke="#141a33" fill="none" stroke-width="2.5"/><ellipse cx="160" cy="26" rx="20" ry="25" fill="#ffc61a"/><path d="M160 51 q6 10 -2 18" stroke="#141a33" fill="none" stroke-width="2.5"/><ellipse cx="248" cy="40" rx="22" ry="27" fill="#7b5cff"/><path d="M248 67 q-6 8 2 16" stroke="#141a33" fill="none" stroke-width="2.5"/><g stroke="#141a33" stroke-width="4" fill="none"><circle cx="160" cy="26" r="17"/><path d="M160 2v12M160 38v12M136 26h12M172 26h12"/></g></svg></span>
         <h2>打氣球</h2>
         <p>氣球一直往上飛，方向鍵移動準心、確認鍵射擊。連擊加分，金氣球大獎，炸彈氣球不要打！</p>
         <span class="go">開始打氣球 →</span>
+      </button>
+      <button class="card c-purple" id="btn-game-plane">
+        <span class="art" style="background:#1b2350"><svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid meet"><rect width="320" height="86" fill="#1b2350"/><g><path d="M70 8 L82 34 L112 46 L84 48 L80 62 L70 54 L60 62 L56 48 L28 46 L58 34 Z" fill="#ef476f"/><circle cx="70" cy="38" r="15" fill="#fff"/><text x="70" y="45" text-anchor="middle" font-family="Baloo 2,sans-serif" font-size="17" font-weight="800" fill="#141a33">54</text></g><g><path d="M160 2 L172 28 L202 40 L174 42 L170 56 L160 48 L150 56 L146 42 L118 40 L148 28 Z" fill="#ffc61a"/><circle cx="160" cy="32" r="15" fill="#fff"/><text x="160" y="39" text-anchor="middle" font-family="Baloo 2,sans-serif" font-size="17" font-weight="800" fill="#141a33">56</text></g><g><path d="M250 8 L262 34 L292 46 L264 48 L260 62 L250 54 L240 62 L236 48 L208 46 L238 34 Z" fill="#2f7de1"/><circle cx="250" cy="38" r="15" fill="#fff"/><text x="250" y="45" text-anchor="middle" font-family="Baloo 2,sans-serif" font-size="17" font-weight="800" fill="#141a33">63</text></g><path d="M160 86 L150 72 L132 66 L152 64 L160 56 L168 64 L188 66 L170 72 Z" fill="#0aa37e"/><rect x="157" y="40" width="6" height="14" rx="3" fill="#ffd166"/></svg></span>
+        <h2>九九乘法打飛機</h2>
+        <p>題目 7×8＝？敵機帶著數字飛下來，移動飛機打中答案正確的那架。也能開比賽模式，手機加入搶先答對得分！</p>
+        <span class="go">開始打飛機 →</span>
       </button>
     </div>
     <div class="remote-bar">
@@ -340,7 +395,7 @@
       <span><b>確認鍵 / Enter</b> 選擇・射擊・圈選</span>
       <span><b>返回鍵 / Esc</b> 回上一層</span>
     </div>
-    <p class="note">找碴連線方式：電視與手機透過網路點對點連線（WebRTC），兩邊都要連上網路，不需安裝 App。提醒：雙裝置實際連線尚未在小米電視上實測，能否連上取決於電視瀏覽器與網路環境；連不上時畫面會顯示原因與重試，也可先玩單人模式。</p>
+    <p class="note">混合比賽：搶答與找碴由電視遙控器開房間，遙控器玩家直接列入參賽者名單，手機玩家輸入房間碼加入，同題、同倒數、同一張排行榜比賽；九九乘法打飛機也有比賽模式，手機加入跟遙控器搶先答對得分。打磚塊、打氣球在電視用遙控器、手機開同一頁用觸控。連線透過網路點對點（WebRTC），兩邊都要連上網路，不需安裝 App；雙裝置實際連線尚未在小米電視上實測，連不上時畫面會顯示原因與重試，也可先玩單人／模擬模式。</p>
   </section>
 
   <!-- ================= SPOT MENU ================= -->
@@ -426,19 +481,19 @@
         <ol class="steps" style="text-align:left">
           <li>手機開啟同一個連結（或掃上方 QR）</li>
           <li>點「大家來找碴」→「我是手機」，輸入房間碼與暱稱</li>
-          <li>人到齊後，電視按「開始遊戲」</li>
+          <li>人到齊後，電視按「開始比賽」</li>
         </ol>
         <div class="error" id="host-error" role="alert" style="text-align:left"></div>
       </div>
       <div class="panel">
-        <h3 style="margin:0;font-size:22px;font-weight:900">已加入玩家 <span class="num" id="player-count">0</span> 人</h3>
+        <h3 style="margin:0;font-size:22px;font-weight:900">比賽參賽者 <span class="num" id="player-count">0</span> 人</h3>
         <div class="players" id="lobby-players"></div>
         <div class="empty" id="lobby-empty">還沒有人加入。<br>把左邊的房間碼唸給大家，手機輸入後就會出現在這裡。</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn" id="btn-add-bot">＋ 加入電腦玩家</button>
           <button class="btn primary" id="btn-start" disabled style="flex:1">開始遊戲</button>
         </div>
-        <p class="hint" style="margin:12px 0 0">至少要一位玩家才能開始；遊戲中電視也能用遙控器方向鍵移動游標、確認鍵圈選，一起參戰。一個人先試的話，可以加入電腦玩家陪玩。</p>
+        <p class="hint" style="margin:12px 0 0">遙控器玩家已列入名單，手機玩家加入後同場比賽：同一組圖、同步倒數、即時排行榜，結束頒獎。也可以加入電腦玩家一起比。</p>
       </div>
     </div>
 
@@ -483,7 +538,7 @@
         </div>
         <div class="final-list" id="final-list"></div>
         <div class="controls" style="max-width:560px;margin:20px auto 0">
-          <button class="btn primary" id="btn-again">再玩一場</button>
+          <button class="btn primary" id="btn-again">再來一場</button>
           <button class="btn" id="btn-final-home">回主選單</button>
         </div>
       </div>
@@ -533,6 +588,211 @@
         </div>
         <div id="pf-list"></div>
         <button class="btn" id="btn-phone-home" style="width:100%;margin-top:18px">離開房間</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ MENU ================= -->
+  <section id="screen-quizmenu" class="hidden">
+    <div class="topbar">
+      <span class="badge">搶答王</span>
+      <span class="spacer"></span>
+      <button class="btn small" id="btn-quizmenu-back">← 回主選單</button>
+    </div>
+    <div class="hero" style="padding-top:6px">
+      <h1 style="font-size:clamp(30px,5vw,48px)">電視出題，<span class="hl5">手機搶答</span>！</h1>
+      <p>共 8 題，每題 15 秒。答對 100 分加速度獎勵，第一個搶到再加 30 分。</p>
+    </div>
+    <div class="cards">
+      <button class="card c-orange" id="qz-btn-role-tv">
+        <span class="art"><svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid slice"><rect width="320" height="86" fill="#3d2408"/><rect x="70" y="12" width="180" height="56" rx="8" fill="#171f47" stroke="#f4841f" stroke-width="5"/><rect x="88" y="24" width="64" height="14" rx="4" fill="#ef476f"/><rect x="168" y="24" width="64" height="14" rx="4" fill="#2f7de1"/><rect x="88" y="44" width="64" height="14" rx="4" fill="#ffc61a"/><rect x="168" y="44" width="64" height="14" rx="4" fill="#0aa37e"/><path d="M140 78h40" stroke="#f4841f" stroke-width="6" stroke-linecap="round"/></svg></span>
+        <h2>我是電視（主持）</h2>
+        <p>在小米電視或電腦開啟，建立房間，把房間碼唸給大家，電視出題計分。</p>
+        <span class="go">建立房間 →</span>
+      </button>
+      <button class="card c-blue" id="qz-btn-role-phone">
+        <span class="art"><svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid slice"><rect width="320" height="86" fill="#123a6b"/><rect x="132" y="6" width="56" height="74" rx="10" fill="#171f47" stroke="#2f7de1" stroke-width="5"/><rect x="141" y="16" width="38" height="13" rx="4" fill="#ef476f"/><rect x="141" y="33" width="38" height="13" rx="4" fill="#ffc61a"/><rect x="141" y="50" width="38" height="13" rx="4" fill="#0aa37e"/></svg></span>
+        <h2>我是手機（加入）</h2>
+        <p>輸入電視上的房間碼和暱稱，題目出現後用手機點答案搶答。</p>
+        <span class="go">加入房間 →</span>
+      </button>
+      <button class="card c-green" id="qz-btn-role-sim">
+        <span class="art"><svg viewBox="0 0 320 86" preserveAspectRatio="xMidYMid slice"><rect width="320" height="86" fill="#0b3d33"/><circle cx="160" cy="43" r="30" fill="none" stroke="#0aa37e" stroke-width="6"/><path d="M150 28l24 15-24 15z" fill="#ffc61a"/><circle cx="72" cy="43" r="17" fill="#ef476f"/><circle cx="248" cy="43" r="17" fill="#2f7de1"/></svg></span>
+        <h2>同機模擬試玩</h2>
+        <p>不用連線，一台裝置就能玩：你對上兩位電腦玩家，遙控器方向鍵選答案。</p>
+        <span class="go">直接試玩 →</span>
+      </button>
+    </div>
+    <p class="note">連線方式：電視與手機透過網路點對點連線（WebRTC），兩邊都要連上網路，不需安裝 App。提醒：雙裝置實際連線尚未在小米電視上實測；連不上時畫面會顯示原因與重試，也可先用同機模擬試玩法。</p>
+  </section>
+
+  <!-- ================= QUIZ JOIN (phone) ================= -->
+  <section id="screen-qzjoin" class="hidden">
+    <div class="phonewrap">
+      <div class="topbar">
+        <span class="badge">手機加入搶答</span>
+        <span class="spacer"></span>
+        <button class="btn small" id="qz-btn-join-back">← 返回</button>
+      </div>
+      <div class="panel">
+        <h2 style="margin:0 0 4px;font-size:26px;font-weight:900">加入搶答房間</h2>
+        <p class="hint" style="margin:0">看電視畫面上的房間碼，輸入後取個暱稱就能進場。</p>
+        <label class="f" for="qz-join-code">房間碼（6 碼）</label>
+        <input class="code" id="qz-join-code" type="text" maxlength="6" autocomplete="off"
+               autocapitalize="characters" spellcheck="false" placeholder="ABC123">
+        <label class="f" for="qz-join-name">你的暱稱</label>
+        <div style="display:flex;gap:10px">
+          <input id="qz-join-name" type="text" maxlength="8" autocomplete="off" placeholder="例如：阿哲" style="flex:1">
+          <button class="btn" id="qz-btn-random-name" type="button">隨機</button>
+        </div>
+        <button class="btn primary" id="qz-btn-join" style="width:100%;margin-top:22px">加入房間</button>
+        <div class="error" id="qz-join-error" role="alert"></div>
+        <p class="hint center" style="margin:16px 0 0">一直連不上？先用
+          <button class="btn small green" id="qz-btn-join-sim" type="button">同機模擬試玩</button>
+          熟悉玩法。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ STAGE (host / sim) ================= -->
+  <section id="screen-qzstage" class="hidden">
+    <div class="topbar">
+      <span class="badge"><span class="dot wait" id="qz-stage-dot"></span><span id="qz-stage-badge">建立房間中…</span></span>
+      <span class="spacer"></span>
+      <button class="btn small" id="qz-btn-leave">離開</button>
+    </div>
+
+    <div id="qz-lobby-view" class="lobby-grid hidden">
+      <div class="panel center">
+        <div class="hint" style="font-weight:900">房間碼</div>
+        <div class="roomcode" id="qz-room-code">------</div>
+        <div class="qrbox" id="qz-qrbox">
+          <div class="ph">手機先開啟同一個連結<br>點「搶答王」→「我是手機」輸入房間碼<br><span class="big" id="qz-qr-ph-code">------</span></div>
+        </div>
+        <p class="hint" id="qz-qr-caption" style="margin:0">限制說明：這頁無法自動取得自己的公開連結，所以 QR code 要先在下方貼上公開分享連結才會產生；不貼也能用房間碼加入。</p>
+        <label class="f" for="qz-base-url" style="text-align:left">公開分享連結（選填，產生掃碼 QR）</label>
+        <input id="qz-base-url" type="url" placeholder="貼上分享連結，例如 https://…" autocomplete="off" spellcheck="false">
+        <ol class="steps" style="text-align:left">
+          <li>手機開啟同一個連結（或掃上方 QR）</li>
+          <li>點「搶答王」→「我是手機」，輸入房間碼與暱稱</li>
+          <li>人到齊後，電視按「開始比賽」</li>
+        </ol>
+        <div class="error" id="qz-host-error" role="alert" style="text-align:left"></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0;font-size:22px;font-weight:900">比賽參賽者 <span class="num" id="qz-player-count">0</span> 人</h3>
+        <div class="players" id="qz-lobby-players"></div>
+        <div class="empty" id="qz-lobby-empty">還沒有人加入。<br>把左邊的房間碼唸給大家，手機輸入後就會出現在這裡。</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="qz-btn-add-bot">＋ 加入電腦玩家</button>
+          <button class="btn primary" id="qz-btn-start" disabled style="flex:1">開始遊戲</button>
+        </div>
+        <p class="hint" style="margin:12px 0 0">遙控器玩家已列入名單：比賽時用方向鍵選答案、確認鍵搶答，跟手機玩家同題、同倒數、同一張排行榜，結束頒獎。也可以加入電腦玩家一起比。</p>
+      </div>
+    </div>
+
+    <div id="qz-sim-setup" class="hidden">
+      <div class="panel" style="max-width:620px;margin:0 auto">
+        <h2 style="margin:0 0 4px;font-size:26px;font-weight:900">同機模擬試玩</h2>
+        <p class="hint" style="margin:0">你對上兩位電腦玩家「小葵」和「阿布」。用觸控、滑鼠，或電視遙控器方向鍵＋確認鍵選答案。</p>
+        <label class="f" for="qz-sim-name">你的暱稱</label>
+        <input id="qz-sim-name" type="text" maxlength="8" autocomplete="off" placeholder="例如：挑戰者">
+        <button class="btn primary green" id="qz-btn-sim-start" style="width:100%;margin-top:22px">開始搶答</button>
+      </div>
+    </div>
+
+    <div id="qz-game-view" class="game-grid hidden">
+      <div class="panel">
+        <div class="meta">
+          <span id="qz-progress">第 1 / 8 題</span>
+          <span class="cat" id="qz-cat">生活</span>
+          <span class="timer num" id="qz-timer">15</span>
+        </div>
+        <div class="timerbar"><i id="qz-timer-fill"></i></div>
+        <div class="question" id="qz-text">題目載入中…</div>
+        <div class="buzz"><span class="pill" id="qz-buzz"></span></div>
+        <div class="options" id="qz-options"></div>
+        <div class="answered" id="qz-answered"></div>
+        <div class="controls">
+          <button class="btn blue" id="qz-btn-reveal">公布答案</button>
+          <button class="btn primary hidden" id="qz-btn-next">下一題 →</button>
+        </div>
+      </div>
+      <div>
+        <div class="panel scoreboard">
+          <h3>排行榜</h3>
+          <div id="qz-scoreboard"></div>
+        </div>
+        <div class="panel sidebox hidden" id="qz-sim-pad-box">
+          <h3>你的手機（點這裡搶答）</h3>
+          <div class="phonepad" id="qz-sim-pad"></div>
+          <p class="hint" id="qz-sim-pad-hint" style="margin:10px 0 0">看到題目就快點，越快答對分數越高！</p>
+        </div>
+        <div class="panel sidebox" id="qz-host-side">
+          <h3>作答進度</h3>
+          <p class="hint" id="qz-answer-progress" style="margin:0;font-size:17px;font-weight:700">等待玩家作答…</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="qz-final-view" class="hidden">
+      <div class="panel">
+        <div class="champion">
+          <div class="crown">♛</div>
+          <h2 id="qz-champion-name">冠軍出爐！</h2>
+          <p id="qz-champion-sub"></p>
+        </div>
+        <div class="final-list" id="qz-final-list"></div>
+        <div class="controls" style="max-width:560px;margin:20px auto 0">
+          <button class="btn primary" id="qz-btn-again">再來一場</button>
+          <button class="btn" id="qz-btn-final-home">回主選單</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ PHONE (player) ================= -->
+  <section id="screen-qzphone" class="hidden">
+    <div class="phonewrap">
+      <div class="phone-head">
+        <span class="avatar" id="qz-my-avatar">?</span>
+        <span class="who" id="qz-my-name">玩家</span>
+        <span class="score"><span class="v num" id="qz-my-score">0</span><br><span class="l">分數</span></span>
+      </div>
+      <div class="error" id="qz-phone-error" role="alert"></div>
+
+      <div class="panel bigstatus" id="qz-phone-wait">
+        <div class="face">◎</div>
+        <h2>已加入房間！</h2>
+        <p>看著電視，等主持人開始遊戲。<br>題目出現後，手機會跳出選項，點得越快分數越高。</p>
+        <div id="qz-phone-wait-players" style="margin-top:16px;text-align:left"></div>
+      </div>
+
+      <div class="panel hidden" id="qz-phone-question">
+        <div class="meta"><span id="qz-pq-progress">第 1 / 8 題</span><span class="cat" id="qz-pq-cat">生活</span>
+          <span class="timer num" id="qz-pq-timer">15</span></div>
+        <div class="timerbar"><i id="qz-pq-timer-fill"></i></div>
+        <div class="question" id="qz-pq-text" style="font-size:24px"></div>
+        <div class="buzz"><span class="pill" id="qz-pq-buzz"></span></div>
+        <div class="phone-opts" id="qz-pq-options"></div>
+        <p class="hint center" id="qz-pq-hint" style="margin:14px 0 0">點選答案搶答，選了就不能改！</p>
+      </div>
+
+      <div class="panel bigstatus hidden" id="qz-phone-result">
+        <div class="face" id="qz-pr-face">★</div>
+        <h2 id="qz-pr-title">答對了！</h2>
+        <p id="qz-pr-text"></p>
+        <div id="qz-pr-scores" style="margin-top:16px;text-align:left"></div>
+      </div>
+
+      <div class="panel hidden" id="qz-phone-final">
+        <div class="champion">
+          <div class="crown">♛</div>
+          <h2 id="qz-pf-title">比賽結束</h2>
+          <p id="qz-pf-sub"></p>
+        </div>
+        <div id="qz-pf-list"></div>
+        <button class="btn" id="qz-btn-phone-home" style="width:100%;margin-top:18px">離開房間</button>
       </div>
     </div>
   </section>
@@ -600,6 +860,88 @@
     </div>
     <div class="remote-bar">
       <span><b>方向鍵</b> 移動準心</span><span><b>確認鍵</b> 射擊</span><span><b>返回鍵</b> 暫停</span>
+    </div>
+  </section>
+
+
+  <!-- ================= PLANE (九九乘法打飛機) ================= -->
+  <section id="screen-plane" class="hidden">
+    <div class="topbar">
+      <span class="badge">九九乘法打飛機</span>
+      <span class="spacer"></span>
+      <button class="btn small" id="btn-plane-pause">暫停</button>
+      <button class="btn small" id="btn-plane-home">回主選單</button>
+    </div>
+    <div class="hud">
+      <span class="stat">題目 <span class="num" id="pl-question">7×8＝？</span></span>
+      <span class="stat">分數 <span class="num" id="pl-score">0</span></span>
+      <span class="stat">連擊 <span class="num" id="pl-combo">0</span></span>
+      <span class="stat"><span id="pl-lives-label">生命</span> <span class="num" id="pl-lives">♥♥♥</span></span>
+      <span class="stat">進度 <span class="num" id="pl-progress">第 1 / 20 題</span></span>
+    </div>
+    <div class="canvas-wrap">
+      <canvas class="game" id="pl-canvas" width="960" height="600" aria-label="九九乘法打飛機遊戲畫面"></canvas>
+      <div class="overlay" id="pl-overlay">
+        <div class="box">
+          <h2 id="pl-ov-title">九九乘法打飛機</h2>
+          <p id="pl-ov-text">題目例如 7×8＝？，敵機帶著不同數字飛下來。左右移動飛機，子彈自動射擊，打中答案正確的敵機得分；打錯扣 30 分，漏掉正確敵機扣 1 命。共 20 題，答錯的題目會再出現練習。手機滑動移動飛機。</p>
+          <div class="btns">
+            <button class="btn primary" id="pl-ov-main">開始遊戲</button>
+            <button class="btn hidden" id="pl-ov-restart">重新開始</button>
+            <button class="btn blue hidden" id="pl-ov-join">手機加入比賽</button>
+            <button class="btn" id="pl-ov-home">回主選單</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="remote-bar">
+      <span><b>← →</b> 移動飛機</span><span><b>確認鍵</b> 射擊（也會自動射擊）</span><span><b>返回鍵</b> 暫停</span>
+    </div>
+  </section>
+
+  <!-- ================= PLANE JOIN / PHONE (比賽) ================= -->
+  <section id="screen-pljoin" class="hidden">
+    <div class="phonewrap">
+      <div class="topbar">
+        <span class="badge">手機加入九九乘法比賽</span>
+        <span class="spacer"></span>
+        <button class="btn small" id="pl-btn-join-back">← 返回</button>
+      </div>
+      <div class="panel">
+        <h2 style="margin:0 0 4px;font-size:26px;font-weight:900">加入打飛機比賽</h2>
+        <p class="hint" style="margin:0">看電視比賽房間的房間碼，輸入後取個暱稱。比賽開始後手機會出現題目和數字，點中正確答案得分，跟遙控器玩家搶先！</p>
+        <label class="f" for="pl-join-code">房間碼（6 碼）</label>
+        <input class="code" id="pl-join-code" type="text" maxlength="6" autocomplete="off"
+               autocapitalize="characters" spellcheck="false" placeholder="ABC123">
+        <label class="f" for="pl-join-name">你的暱稱</label>
+        <div style="display:flex;gap:10px">
+          <input id="pl-join-name" type="text" maxlength="8" autocomplete="off" placeholder="例如：阿哲" style="flex:1">
+          <button class="btn" id="pl-btn-random-name" type="button">隨機</button>
+        </div>
+        <button class="btn primary" id="pl-btn-join" style="width:100%;margin-top:22px">加入比賽</button>
+        <div class="error" id="pl-join-error" role="alert"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-plphone" class="hidden">
+    <div class="phonewrap">
+      <div class="phone-head">
+        <span class="avatar" id="pl-my-avatar">?</span>
+        <span class="who" id="pl-my-name">玩家</span>
+        <span class="score"><span class="v num" id="pl-my-score">0</span><br><span class="l">分數</span></span>
+      </div>
+      <div class="error" id="pl-phone-error" role="alert"></div>
+      <div class="panel">
+        <div class="meta"><span id="pl-pq-progress">等待開始</span>
+          <span class="cat" id="pl-pq-cat">九九乘法比賽</span></div>
+        <div class="question" id="pl-pq-text" style="font-size:34px;text-align:center">已加入比賽！</div>
+        <div class="buzz"><span class="pill" id="pl-pq-buzz"></span></div>
+        <div class="phone-opts" id="pl-pq-options" style="grid-template-columns:1fr 1fr"></div>
+        <p class="hint center" id="pl-pq-hint" style="margin:14px 0 0">等電視主持人開始比賽，題目出現後點正確答案搶分！</p>
+        <div id="pl-pq-scores" style="margin-top:16px"></div>
+        <button class="btn hidden" id="pl-btn-phone-home" style="width:100%;margin-top:18px">離開比賽</button>
+      </div>
     </div>
   </section>
 
@@ -686,7 +1028,11 @@ var BGM={
   breakout:{bpm:138,lead:[64,0,64,67,0,64,69,0,67,0,64,0,62,0,64,0,64,0,64,67,0,64,72,0,71,0,69,0,67,0,64,0],
         bass:[40,40,0,40,40,0,40,0,45,45,0,45,45,0,43,0,40,40,0,40,40,0,40,0,47,47,0,47,45,0,43,0]},
   balloon:{bpm:126,lead:[76,0,79,0,84,0,79,0,81,0,79,0,76,0,74,0,76,0,79,0,84,0,86,0,84,0,79,0,76,0,0,0],
-        bass:[48,0,55,0,53,0,55,0,50,0,57,0,48,0,55,0,48,0,55,0,53,0,55,0,55,0,59,0,48,0,55,0]}
+        bass:[48,0,55,0,53,0,55,0,50,0,57,0,48,0,55,0,48,0,55,0,53,0,55,0,55,0,59,0,48,0,55,0]},
+  quiz:{bpm:124,lead:[76,0,76,0,79,0,76,0,81,0,81,0,79,0,76,0,74,0,74,0,76,0,79,0,76,0,74,0,72,0,0,0],
+        bass:[48,0,55,0,48,0,55,0,53,0,60,0,53,0,60,0,50,0,57,0,50,0,57,0,48,0,55,0,48,0,55,0]},
+  plane:{bpm:132,lead:[72,0,72,76,79,0,76,0,81,0,79,76,74,0,72,0,72,0,72,76,79,0,84,0,83,0,79,0,76,0,72,0],
+        bass:[48,48,0,48,53,0,48,0,50,50,0,50,55,0,50,0,48,48,0,48,53,0,48,0,55,55,0,55,48,0,55,0]}
 };
 var bgmName="menu", bgmStep=0, bgmNextTime=0, bgmTimer=null;
 function midiFreq(m){return 440*Math.pow(2,(m-69)/12);}
@@ -727,15 +1073,18 @@ document.addEventListener("keydown",function(){ensureAudio();},{capture:true});
 
 /* ================= screens & navigation ================= */
 var currentScreen="home";
-var SCREENS=["home","spotmenu","join","stage","phone","breakout","balloon"];
+var SCREENS=["home","spotmenu","join","stage","phone","quizmenu","qzjoin","qzstage","qzphone","breakout","balloon","plane","pljoin","plphone"];
 function showScreen(name){
   currentScreen=name;
   SCREENS.forEach(function(s){$("screen-"+s).classList.toggle("hidden",s!==name);});
   window.scrollTo(0,0);
-  if(name==="home"||name==="spotmenu"||name==="join"||name==="phone") setBgm("menu");
+  if(name==="home"||name==="spotmenu"||name==="join"||name==="phone"||
+     name==="quizmenu"||name==="qzjoin"||name==="qzphone"||name==="pljoin"||name==="plphone") setBgm("menu");
   else if(name==="stage") setBgm("spot");
+  else if(name==="qzstage") setBgm("quiz");
   else if(name==="breakout") setBgm("breakout");
   else if(name==="balloon") setBgm("balloon");
+  else if(name==="plane") setBgm("plane");
 }
 function focusEl(id){var el=$(id);if(el)setTimeout(function(){el.focus();},60);}
 function showError(id,html){var el=$(id);el.innerHTML=html;el.classList.add("show");}
@@ -1129,18 +1478,19 @@ var myId=null,myName="",myColor=COLORS[0],myScore=0;
 var logLines=[];
 function sortedPlayers(){return Array.from(players.values()).sort(function(a,b){return b.score-a.score||a.name.localeCompare(b.name);});}
 function publicPlayers(){return sortedPlayers().map(function(p){
-  return {id:p.id,name:p.name,color:p.color,score:p.score,online:p.online,bot:!!p.bot};});}
+  return {id:p.id,name:p.name,color:p.color,score:p.score,online:p.online,bot:!!p.bot,tv:!!p.tv};});}
 function scoreRowsHTML(list,highlightId){
   if(!list.length)return '<p class="hint">尚無玩家</p>';
   return list.map(function(p,i){
     return '<div class="srow'+(p.id===highlightId?" me":"")+'"><span class="rank">'+(i+1)+"</span>"
       +avatarHTML(p)+"<span>"+esc(p.name)
       +(p.bot?' <span style="color:var(--muted);font-size:12px">電腦</span>':"")
+      +(p.tv?' <span style="color:var(--muted);font-size:12px">遙控器</span>':"")
       +(p.online===false?' <span style="color:var(--muted);font-size:12px">離線</span>':"")
       +'</span><span class="pts num">'+p.score+"</span></div>";
   }).join("");
 }
-function renderScoreboard(){$("scoreboard").innerHTML=scoreRowsHTML(publicPlayers(),mode==="solo"?"me":null);}
+function renderScoreboard(){$("scoreboard").innerHTML=scoreRowsHTML(publicPlayers(),mode==="solo"?"me":(mode==="host"?"tv":null));}
 function pushLog(text){
   logLines.unshift(text); logLines=logLines.slice(0,4);
   $("battle-log").innerHTML=logLines.map(esc).join("<br>");
@@ -1178,13 +1528,14 @@ function bindSceneTaps(container,handler){
 }
 function ensureTvPlayer(){
   if(!players.has("tv")){
-    players.set("tv",{id:"tv",name:"電視",color:"#141a33",score:0,online:true,bot:false,conn:null,lockUntil:0});
+    players.set("tv",{id:"tv",name:"遙控器玩家",color:"#f4841f",score:0,online:true,bot:false,tv:true,conn:null,lockUntil:0});
     renderScoreboard();
     if(mode==="host") broadcast({t:"players",players:publicPlayers()});
-    pushLog("電視玩家加入戰局！");
+    pushLog("遙控器玩家加入比賽！");
   }
 }
 function startSpotGame(){
+  if(mode==="host")setStageBadge("比賽進行中 · 房間碼 "+roomCode,"");
   players.forEach(function(p){p.score=0;p.lockUntil=0;});
   spot.level=1;
   spot.sceneOrder=shuffle(SCENE_IDS);
@@ -1206,7 +1557,7 @@ function startSpotLevel(){
   $("btn-next").classList.add("hidden");
   $("stage-hint").textContent=mode==="solo"
     ? "方向鍵移動游標，確認鍵圈選；也可以直接點圖。點錯扣 5 秒！"
-    : "手機點圖找不同；電視也能用方向鍵移動游標、確認鍵圈選參戰。";
+    : "比賽中：遙控器玩家用方向鍵移動游標、確認鍵圈選；手機玩家點圖找不同，同場計分！";
   buzz("第 "+spot.level+" 關「"+SCENES[spot.sceneId].name+"」開始，找 5 處不同！");
   updateSpotMeta(); renderStageScenes(false); renderScoreboard();
   startSpotTimer();
@@ -1335,10 +1686,10 @@ function finishSpotGame(){
   $("game-view").classList.add("hidden");
   $("final-view").classList.remove("hidden");
   var list=publicPlayers(),champ=list[0];
-  $("champion-name").textContent=champ?champ.name+" 奪冠！":"比賽結束";
+  $("champion-name").textContent=champ?"頒獎："+champ.name+" 奪冠！":"比賽結束";
   $("champion-sub").textContent=champ
     ?"總分 "+champ.score+" 分 · 共 "+SPOT_LEVELS+" 關 · "+list.length+" 位玩家":"";
-  $("final-list").innerHTML=scoreRowsHTML(list,mode==="solo"?"me":null);
+  $("final-list").innerHTML=scoreRowsHTML(list,mode==="solo"?"me":(mode==="host"?"tv":null));
   if(mode==="host") broadcast({t:"final",players:list});
   sfx("win"); confettiBurst();
   focusEl("btn-again");
@@ -1393,9 +1744,15 @@ function setStageBadge(text,dotClass){
   $("stage-dot").className="dot"+(dotClass?(" "+dotClass):"");
 }
 function leaveToHome(){
+  var from=currentScreen;
   destroyPeer(); resetSpotState(); mode=null; roomCode=""; myId=null; myScore=0;
-  stopBreakout(); stopBalloon();
-  showScreen("home"); focusEl("btn-game-spot");
+  stopBreakout(); stopBalloon(); stopPlane(); plDestroyPeer();
+  qzDestroyPeer(); qzReset();
+  showScreen("home");
+  focusEl(from==="plane"?"btn-game-plane":from==="breakout"?"btn-game-breakout":
+          from==="balloon"?"btn-game-balloon":
+          (from==="quizmenu"||from==="qzjoin"||from==="qzstage"||from==="qzphone")?"btn-game-quiz":
+          "btn-game-spot");
 }
 $("btn-leave").addEventListener("click",leaveToHome);
 
@@ -1425,6 +1782,13 @@ document.addEventListener("click",function(e){
   else if(act==="retry-host")startHost();
   else if(act==="retry-join")joinRoom();
   else if(act==="reconnect")reconnect();
+  else if(act==="qz-sim"){qzDestroyPeer();qzOpenSimSetup();}
+  else if(act==="qz-retry-host")qzStartHost();
+  else if(act==="qz-retry-join")qzJoinRoom();
+  else if(act==="qz-reconnect")qzReconnect();
+  else if(act==="pl-practice")openPlane();
+  else if(act==="pl-retry-join")plJoinRoom();
+  else if(act==="pl-reconnect")plReconnect();
 });
 function destroyPeer(){
   try{if(hostConn)hostConn.close();}catch(e){}
@@ -1445,7 +1809,7 @@ function renderQR(){
     $("qr-caption").textContent="連結要以 https:// 開頭，貼對後 QR code 會自動出現。";
     return;
   }
-  var url=base+(base.indexOf("#")>=0?(base.endsWith("#")?"":"&"):"#")+"room="+roomCode;
+  var url=base+(base.indexOf("#")>=0?(base.endsWith("#")?"":"&"):"#")+"room="+roomCode+"&game=spot";
   box.innerHTML="";
   if(typeof QRCode==="undefined"){
     box.innerHTML='<div class="ph">QR 產生器載入失敗<br>請改用房間碼加入<br><span class="big">'+esc(roomCode)+"</span></div>";
@@ -1471,6 +1835,7 @@ function startHost(){
   hideError("host-error");
   roomCode=genCode();
   $("room-code").textContent=roomCode;
+  ensureTvPlayer();
   renderQR(); renderLobby();
   focusEl("btn-add-bot");
   if(peerLibMissing()){
@@ -1581,11 +1946,11 @@ function renderLobby(){
   $("lobby-empty").classList.toggle("hidden",list.length>0);
   $("lobby-players").innerHTML=list.map(function(p){
     return '<div class="pcard'+(p.online?"":" off")+'">'+avatarHTML(p)+"<span>"+esc(p.name)+"</span>"
-      +'<span class="tag">'+(p.bot?"電腦玩家":(p.online?"已加入":"離線"))+"</span></div>";
+      +'<span class="tag">'+(p.tv?"遙控器參賽":p.bot?"電腦玩家":(p.online?"手機已加入":"離線"))+"</span></div>";
   }).join("");
   var canStart=list.some(function(p){return p.online;});
   $("btn-start").disabled=!canStart;
-  $("btn-start").textContent=canStart?"開始遊戲（"+SPOT_LEVELS+" 關）":"等待玩家加入…";
+  $("btn-start").textContent=canStart?"開始比賽（"+SPOT_LEVELS+" 關）":"等待玩家加入…";
 }
 $("btn-add-bot").addEventListener("click",function(){
   if(players.size>=MAX_PLAYERS)return;
@@ -2403,12 +2768,1676 @@ $("btn-balloon-pause").addEventListener("click",blPause);
   });
 })();
 
+/* ================= plane (九九乘法打飛機) ================= */
+var PL_W=960,PL_H=600,PL_TOTAL=20;
+var pl={state:"idle",score:0,combo:0,bestCombo:0,lives:3,answered:0,correct:0,firstTry:0,
+        total:PL_TOTAL,question:null,enemies:[],bullets:[],particles:[],floaters:[],
+        player:{x:480,y:518},keys:{},pointerX:null,dragging:false,fireIn:0,raf:null,lastT:0,
+        msg:"",msgIn:0,bannerIn:0,pendingEnd:false,shakeIn:0,elapsed:0,
+        mistakes:{},review:[],wrongThisQ:0,prevKey:"",
+        race:false,qid:0,qStart:0,botTimers:[],peer:null,hostConn:null,roomCode:"",
+        players:new Map(),myId:null,myName:"",myColor:COLORS[0],myScore:0,
+        welcomed:false,joinTimer:null,hostTimer:null,phoneQid:null,phoneValues:[]};
+var PL_COLORS=["#ef476f","#2f7de1","#7b5cff","#f4841f"];
+function plMsg(t){pl.msg=t;pl.msgIn=2.1;}
+function plHud(){
+  $("pl-score").textContent=pl.score;
+  $("pl-combo").textContent=pl.combo;
+  $("pl-lives-label").textContent=pl.race?"模式":"生命";
+  $("pl-lives").textContent=pl.race?"比賽":("♥".repeat(Math.max(0,pl.lives))||"—");
+  $("pl-question").textContent=pl.question?(pl.question.a+"×"+pl.question.b+"＝？"):"—";
+  var cur=pl.state==="gameover"?pl.answered:Math.min(pl.answered+1,pl.total);
+  $("pl-progress").textContent="第 "+cur+" / "+pl.total+" 題";
+}
+function plShowOverlay(title,html,mainLabel,showRestart,restartLabel,showJoin){
+  $("pl-ov-title").textContent=title;
+  $("pl-ov-text").innerHTML=html;
+  $("pl-ov-main").textContent=mainLabel;
+  $("pl-ov-restart").textContent=restartLabel||"重新開始";
+  $("pl-ov-restart").classList.toggle("hidden",!showRestart);
+  $("pl-ov-join").classList.toggle("hidden",!showJoin);
+  $("pl-overlay").classList.remove("hidden");
+  focusEl("pl-ov-main");
+}
+function plHideOverlay(){$("pl-overlay").classList.add("hidden");}
+function plDemoWave(){
+  pl.question={a:7,b:8,answer:56};
+  pl.enemies=[54,56,63,48].map(function(v,i){
+    return {x:150+i*220,baseX:150+i*220,y:150+(i%2)*14,value:v,vy:0,
+            color:PL_COLORS[i],phase:i*1.7};
+  });
+  pl.player={x:PL_W/2,y:518};pl.bullets=[];pl.particles=[];pl.floaters=[];
+}
+function openPlane(){
+  showScreen("plane");
+  pl.state="idle";pl.race=false;plDestroyPeer();
+  pl.score=0;pl.combo=0;pl.bestCombo=0;pl.lives=3;
+  pl.answered=0;pl.correct=0;pl.firstTry=0;pl.total=PL_TOTAL;
+  pl.mistakes={};pl.review=[];pl.wrongThisQ=0;pl.bannerIn=0;pl.pendingEnd=false;
+  plDemoWave();plHud();
+  plShowOverlay("九九乘法打飛機",
+    "題目例如 7×8＝？，敵機帶著不同數字飛下來。左右移動飛機，子彈自動射擊，打中答案正確的敵機得分；打錯扣 30 分，漏掉正確敵機扣 1 命。單人練習共 20 題，答錯的題目會再出現；比賽模式共 10 題，手機加入跟遙控器搶先答對得分。手機滑動也能移動飛機。",
+    "單人練習",true,"比賽模式（手機加入）",true);
+  plLoopStart();
+}
+function stopPlane(){
+  if(pl.raf)cancelAnimationFrame(pl.raf);
+  pl.raf=null;pl.state="idle";pl.keys={};pl.dragging=false;plClearBots();
+}
+function plDistractors(a,b){
+  var ans=a*b,cands=[(a-1)*b,(a+1)*b,a*(b-1),a*(b+1),ans-10,ans+10,ans-a,ans+a,ans-b,ans+b,
+                      (a-1)*(b+1),(a+1)*(b-1)];
+  if(ans>=10)cands.push(parseInt(String(ans).split("").reverse().join(""),10));
+  var seen={},out=[];
+  shuffle(cands).forEach(function(v){
+    if(v>=2&&v<=99&&v!==ans&&!seen[v]){seen[v]=1;out.push(v);}
+  });
+  var i=2;
+  while(out.length<3){if(!seen[ans+i]&&ans+i!==ans){seen[ans+i]=1;out.push(ans+i);}i++;}
+  return out.slice(0,3);
+}
+function plRecordMistake(a,b){
+  var key=a+"x"+b;
+  if(!pl.mistakes[key])pl.mistakes[key]={a:a,b:b,wrong:0};
+  pl.mistakes[key].wrong++;
+  /* reappear after two intervening questions; extend the run so it always comes back */
+  var due=pl.answered+4;
+  if(!pl.review.some(function(r){return r.a===a&&r.b===b;}))
+    pl.review.push({a:a,b:b,due:due});
+  if(!pl.race&&due>pl.total&&pl.total<28)pl.total=Math.min(28,due);
+}
+function plNextQuestion(){
+  if(pl.answered>=pl.total||pl.lives<=0){plEnd();return;}
+  var qNum=pl.answered+1,q=null;
+  pl.review.sort(function(x,y){return x.due-y.due;});
+  if(pl.review.length&&pl.review[0].due<=qNum){
+    var r=pl.review.shift();q={a:r.a,b:r.b};
+    plMsg("複習題來了："+q.a+"×"+q.b+"＝？");
+  }else{
+    for(var t=0;t<24;t++){
+      q={a:2+Math.floor(Math.random()*8),b:2+Math.floor(Math.random()*8)};
+      if(q.a+"x"+q.b!==pl.prevKey)break;
+    }
+  }
+  pl.prevKey=q.a+"x"+q.b;
+  pl.question={a:q.a,b:q.b,answer:q.a*q.b};
+  pl.wrongThisQ=0;
+  var values=shuffle([pl.question.answer].concat(plDistractors(q.a,q.b)));
+  var speed=Math.min(96,54+pl.answered*2.2);
+  pl.enemies=values.map(function(v,i){
+    var lane=150+i*220+(Math.random()*36-18);
+    return {x:lane,baseX:lane,y:150+(i%2)*14,value:v,
+            vy:speed+Math.random()*8,color:PL_COLORS[i],phase:Math.random()*6.28};
+  });
+  pl.bullets=[];pl.fireIn=0.18;pl.bannerIn=0;
+  pl.qid++;pl.qStart=Date.now();
+  plHud();
+  if(pl.race){plBroadcastQuestion();plScheduleBots();}
+}
+function plNewGame(raceMode){
+  pl.race=!!raceMode;
+  pl.score=0;pl.combo=0;pl.bestCombo=0;pl.lives=3;pl.answered=0;pl.correct=0;
+  pl.firstTry=0;pl.total=pl.race?10:PL_TOTAL;pl.mistakes={};pl.review=[];pl.prevKey="";
+  pl.particles=[];pl.floaters=[];pl.player={x:PL_W/2,y:518};pl.elapsed=0;
+  if(pl.race){
+    plEnsureRemote();
+    pl.players.forEach(function(p){p.score=0;p.lockUntil=0;});
+  }
+  pl.state="playing";pl.pendingEnd=false;
+  plHideOverlay();
+  plNextQuestion();
+  plMsg(pl.race?"比賽開始！誰先答對誰得分":"出發！打中答案正確的敵機");
+  plHud();
+}
+function plBurst(x,y,color){
+  for(var i=0;i<22;i++){
+    var a=Math.random()*Math.PI*2,sp=90+Math.random()*260;
+    pl.particles.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0.6,
+                       color:color,r:3+Math.random()*5});
+  }
+}
+function plFloater(x,y,text,color){
+  pl.floaters.push({x:x,y:y,text:text,color:color,life:1.1});
+}
+function plResolveBanner(){
+  plClearBots();
+  pl.enemies=[];pl.bullets=[];
+  pl.bannerIn=0.78;
+  pl.pendingEnd=pl.lives<=0||pl.answered>=pl.total;
+  plHud();
+}
+function plHitEnemy(e,byId){
+  byId=byId||"tv";
+  pl.enemies=pl.enemies.filter(function(v){return v!==e;});
+  plBurst(e.x,e.y,e.color);
+  var q=pl.question;
+  var scorer=pl.race?pl.players.get(byId):null;
+  var scorerName=scorer?scorer.name:"遙控器玩家";
+  if(e.value===q.answer){
+    var gained;
+    if(pl.race){
+      var elapsed=(Date.now()-pl.qStart)/1000;
+      gained=100+Math.round(Math.max(0,8-elapsed)/8*50);
+      if(scorer)scorer.score+=gained;
+      if(byId==="tv"){
+        pl.score=scorer?scorer.score:pl.score+gained;
+        pl.combo++;pl.bestCombo=Math.max(pl.bestCombo,pl.combo);
+        pl.correct++;
+        if(pl.wrongThisQ===0)pl.firstTry++;
+      }else{
+        pl.combo=0;
+      }
+    }else{
+      pl.combo++;pl.bestCombo=Math.max(pl.bestCombo,pl.combo);
+      gained=100+(pl.combo-1)*20;
+      pl.score+=gained;pl.correct++;
+      if(pl.wrongThisQ===0)pl.firstTry++;
+    }
+    pl.answered++;
+    plMsg(pl.race
+      ? scorerName+" 先答對！"+q.a+"×"+q.b+"＝"+q.answer+"　+"+gained+" 分"
+      : "答對！"+q.a+"×"+q.b+"＝"+q.answer+"　+"+gained+" 分"+(pl.combo>=3?"（連擊 "+pl.combo+"）":""));
+    plFloater(e.x,e.y-46,"+"+gained,"#ffc61a");
+    sfx(pl.combo>=3?"gold":"found");
+    if(pl.race)plBroadcastResult();
+    plResolveBanner();
+  }else{
+    if(byId==="tv"){
+      pl.wrongThisQ++;pl.combo=0;
+      pl.score=Math.max(0,pl.score-30);
+      if(scorer)scorer.score=pl.score;
+      plRecordMistake(q.a,q.b);
+    }else if(scorer){
+      scorer.score=Math.max(0,scorer.score-30);
+      scorer.lockUntil=Date.now()+1500;
+    }
+    pl.shakeIn=0.32;
+    plMsg(pl.race
+      ? scorerName+" 答錯了！"+q.a+"×"+q.b+" 不是 "+e.value+"（-30 分）"
+      : "不對喔！"+q.a+"×"+q.b+" 不是 "+e.value+"（-30 分）");
+    plFloater(e.x,e.y-46,"-30","#ef476f");
+    sfx("boom");setTimeout(function(){sfx("wrong");},90);
+    plHud();
+    if(pl.race)plBroadcastUpdate(byId);
+  }
+}
+function plMiss(){
+  var q=pl.question;
+  plRecordMistake(q.a,q.b);
+  pl.combo=0;
+  if(!pl.race)pl.lives--;
+  pl.answered++;
+  pl.shakeIn=0.45;
+  plMsg(pl.race
+    ? "時間到，沒有人答對！"+q.a+"×"+q.b+"＝"+q.answer
+    : "漏掉了！"+q.a+"×"+q.b+"＝"+q.answer+"，生命 -1");
+  sfx("lose");
+  if(pl.race)plBroadcastResult();
+  plResolveBanner();
+}
+function plFire(){
+  if(pl.state!=="playing"||pl.bannerIn>0)return;
+  pl.bullets.push({x:pl.player.x,y:pl.player.y-46});
+  pl.fireIn=0.26;
+  sfx("shoot");
+}
+function plEnd(){
+  pl.state="gameover";pl.enemies=[];pl.bullets=[];plClearBots();
+  var acc=pl.answered?Math.round(pl.firstTry/pl.answered*100):0;
+  var wrongs=Object.keys(pl.mistakes).map(function(k){return pl.mistakes[k];})
+    .sort(function(x,y){return y.wrong-x.wrong;}).slice(0,3);
+  var wrongText=wrongs.length
+    ? wrongs.map(function(m){return m.a+"×"+m.b+"＝"+(m.a*m.b)+"（錯 "+m.wrong+" 次）";}).join("、")
+    : "沒有，全部一次答對，太厲害了！";
+  plHud();
+  if(pl.race){
+    var list=plRacePublic();
+    var champ=list[0];
+    plBroadcast({t:"pl-final",players:list,
+                 champion:champ?champ.name:null});
+    sfx("win");confettiBurst();
+    var rankHtml=list.map(function(p,i){
+      return (i+1)+". "+esc(p.name)+"　"+p.score+" 分";
+    }).join("<br>");
+    plShowOverlay("頒獎："+(champ?champ.name+" 奪冠！":"比賽結束"),
+      rankHtml+"<br>遙控器玩家答對率（一次答對）<b>"+acc+"%</b>（"+pl.firstTry+" / "+pl.answered+" 題）<br>"
+      +"最常錯的題目："+wrongText,
+      "再來一場",true,"單人練習",false);
+    return;
+  }
+  if(acc>=70){sfx("win");confettiBurst();}
+  else sfx("lose");
+  plShowOverlay(pl.lives<=0?"任務結束":"練習完成！",
+    "答對率（一次答對）<b>"+acc+"%</b>（"+pl.firstTry+" / "+pl.answered+" 題）<br>"
+    +"總分 "+pl.score+" 分 · 最高連擊 "+pl.bestCombo+"<br>"
+    +"最常錯的題目："+wrongText+"<br>再玩一次，把錯的題目打回來！",
+    "再玩一次",false);
+}
+function plUpdate(dt){
+  pl.elapsed+=dt;
+  if(pl.state!=="playing")return;
+  var pv=600;
+  if(pl.keys.left)pl.player.x-=pv*dt;
+  if(pl.keys.right)pl.player.x+=pv*dt;
+  if(pl.keys.up)pl.player.y-=380*dt;
+  if(pl.keys.down)pl.player.y+=380*dt;
+  if(pl.pointerX!=null)pl.player.x=pl.pointerX;
+  pl.player.x=clamp(pl.player.x,56,PL_W-56);
+  pl.player.y=clamp(pl.player.y,428,548);
+  pl.particles=pl.particles.filter(function(pt){
+    pt.life-=dt;pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;pt.vy+=300*dt;return pt.life>0;
+  });
+  pl.floaters=pl.floaters.filter(function(f){
+    f.life-=dt;f.y-=46*dt;return f.life>0;
+  });
+  if(pl.msgIn>0)pl.msgIn-=dt;
+  if(pl.shakeIn>0)pl.shakeIn-=dt;
+  if(pl.bannerIn>0){
+    pl.bannerIn-=dt;
+    if(pl.bannerIn<=0){
+      pl.bannerIn=0;
+      if(pl.pendingEnd)plEnd();else plNextQuestion();
+    }
+    return;
+  }
+  pl.fireIn-=dt;
+  if(pl.fireIn<=0)plFire();
+  /* bullets */
+  var hitSomething=false;
+  pl.bullets=pl.bullets.filter(function(b){
+    if(hitSomething)return true;
+    b.y-=780*dt;
+    if(b.y<-16)return false;
+    for(var i=0;i<pl.enemies.length;i++){
+      var e=pl.enemies[i];
+      if(Math.abs(b.x-e.x)<58&&Math.abs(b.y-e.y)<42){
+        hitSomething=true;
+        plHitEnemy(e);
+        return false;
+      }
+    }
+    return true;
+  });
+  if(pl.bannerIn>0)return;
+  /* enemies descend */
+  var missed=false;
+  pl.enemies=pl.enemies.filter(function(e){
+    e.y+=e.vy*dt;
+    e.x=e.baseX+Math.sin(pl.elapsed*1.5+e.phase)*15;
+    if(e.y>PL_H+34){
+      if(pl.question&&e.value===pl.question.answer)missed=true;
+      return false;
+    }
+    return true;
+  });
+  if(missed)plMiss();
+}
+function plDrawPlane(ctx,x,y,color,dir,scale,accent){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.scale(scale,dir*scale);
+  ctx.lineJoin="round";
+  /* wings */
+  ctx.fillStyle=accent||color;
+  ctx.beginPath();
+  ctx.moveTo(-8,-6);ctx.lineTo(-58,22);ctx.lineTo(-58,34);ctx.lineTo(-10,22);ctx.closePath();ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(8,-6);ctx.lineTo(58,22);ctx.lineTo(58,34);ctx.lineTo(10,22);ctx.closePath();ctx.fill();
+  /* tail fins */
+  ctx.beginPath();
+  ctx.moveTo(-6,30);ctx.lineTo(-30,46);ctx.lineTo(-30,52);ctx.lineTo(-6,44);ctx.closePath();ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(6,30);ctx.lineTo(30,46);ctx.lineTo(30,52);ctx.lineTo(6,44);ctx.closePath();ctx.fill();
+  /* fuselage */
+  ctx.fillStyle=color;
+  ctx.strokeStyle="rgba(10,15,38,.55)";ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.ellipse(0,2,19,44,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+  /* nose */
+  ctx.fillStyle=accent||color;
+  ctx.beginPath();ctx.moveTo(-10,-30);ctx.lineTo(0,-48);ctx.lineTo(10,-30);ctx.closePath();ctx.fill();
+  /* cockpit */
+  ctx.fillStyle="#bfe8ff";
+  ctx.beginPath();ctx.ellipse(0,-12,10,15,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.75)";
+  ctx.beginPath();ctx.ellipse(-3,-17,4,7,-0.4,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+}
+function plDraw(){
+  var cv=$("pl-canvas"),ctx=cv.getContext("2d");
+  ctx.save();
+  if(pl.shakeIn>0)ctx.translate((Math.random()-0.5)*14,(Math.random()-0.5)*10);
+  var grad=ctx.createLinearGradient(0,0,0,PL_H);
+  grad.addColorStop(0,"#141b45");grad.addColorStop(0.55,"#27357c");grad.addColorStop(1,"#3a2a6b");
+  ctx.fillStyle=grad;ctx.fillRect(-20,-20,PL_W+40,PL_H+40);
+  ctx.fillStyle="rgba(255,255,255,.65)";
+  for(var i=0;i<46;i++){
+    var sx=(i*173)%PL_W, sy=((i*97+pl.elapsed*26)%(PL_H+20))-10;
+    ctx.fillRect(sx,sy,2.4,2.4);
+  }
+  ctx.fillStyle="rgba(255,255,255,.16)";
+  for(var c=0;c<6;c++){
+    var cx=(c*211+60)%PL_W, cy=((c*149+pl.elapsed*44)%(PL_H+120))-60;
+    ctx.beginPath();
+    ctx.ellipse(cx,cy,64,20,0,0,Math.PI*2);
+    ctx.ellipse(cx-40,cy+8,40,15,0,0,Math.PI*2);
+    ctx.ellipse(cx+42,cy+8,44,16,0,0,Math.PI*2);
+    ctx.fill();
+  }
+  /* enemies */
+  pl.enemies.forEach(function(e){
+    plDrawPlane(ctx,e.x,e.y,e.color,-1,1,"#e8ecff");
+    ctx.fillStyle="#fff";
+    ctx.strokeStyle=e.color;ctx.lineWidth=4;
+    ctx.beginPath();ctx.arc(e.x,e.y,29,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.fillStyle="#141a33";
+    ctx.font="800 29px 'Baloo 2','Noto Sans TC',sans-serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText(e.value,e.x,e.y+1);
+    ctx.textBaseline="alphabetic";
+  });
+  /* bullets */
+  pl.bullets.forEach(function(b){
+    ctx.fillStyle="#ffd166";
+    ctx.beginPath();ctx.roundRect(b.x-3.5,b.y-15,7,20,3.5);ctx.fill();
+    ctx.fillStyle="#fff";
+    ctx.beginPath();ctx.arc(b.x,b.y-15,3.4,0,Math.PI*2);ctx.fill();
+  });
+  /* player flame + plane */
+  var flick=14+Math.random()*12;
+  ctx.fillStyle="#f4841f";
+  ctx.beginPath();
+  ctx.moveTo(pl.player.x-10,pl.player.y+46);
+  ctx.lineTo(pl.player.x,pl.player.y+46+flick+16);
+  ctx.lineTo(pl.player.x+10,pl.player.y+46);
+  ctx.closePath();ctx.fill();
+  ctx.fillStyle="#ffc61a";
+  ctx.beginPath();
+  ctx.moveTo(pl.player.x-6,pl.player.y+46);
+  ctx.lineTo(pl.player.x,pl.player.y+46+flick);
+  ctx.lineTo(pl.player.x+6,pl.player.y+46);
+  ctx.closePath();ctx.fill();
+  plDrawPlane(ctx,pl.player.x,pl.player.y,"#ffc61a",1,1.08,"#ef476f");
+  /* particles + floaters */
+  pl.particles.forEach(function(pt){
+    ctx.globalAlpha=Math.max(0,pt.life/0.6);
+    ctx.fillStyle=pt.color;
+    ctx.beginPath();ctx.arc(pt.x,pt.y,pt.r,0,Math.PI*2);ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  pl.floaters.forEach(function(f){
+    ctx.globalAlpha=Math.min(1,f.life);
+    ctx.fillStyle=f.color;
+    ctx.font="900 30px 'Baloo 2','Noto Sans TC',sans-serif";
+    ctx.textAlign="center";
+    ctx.fillText(f.text,f.x,f.y);
+  });
+  ctx.globalAlpha=1;
+  /* question banner */
+  if(pl.question&&pl.state!=="gameover"){
+    ctx.fillStyle="rgba(10,15,38,.86)";
+    ctx.strokeStyle="#ffc61a";ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.roundRect(PL_W/2-190,14,380,68,18);ctx.fill();ctx.stroke();
+    ctx.fillStyle="#fff";
+    ctx.font="900 42px 'Baloo 2','Noto Sans TC',sans-serif";
+    ctx.textAlign="center";
+    ctx.fillText(pl.question.a+" × "+pl.question.b+" ＝ ？",PL_W/2,64);
+  }
+  if(pl.race&&(pl.state==="playing"||pl.state==="paused")){
+    var rlist=plRacePublic().slice(0,5);
+    ctx.fillStyle="rgba(10,15,38,.82)";
+    ctx.strokeStyle="rgba(255,198,26,.8)";ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.roundRect(14,14,238,34+rlist.length*27,14);ctx.fill();ctx.stroke();
+    ctx.fillStyle="#ffc61a";ctx.font="900 19px 'Noto Sans TC',sans-serif";ctx.textAlign="left";
+    ctx.fillText("比賽排行榜",30,40);
+    rlist.forEach(function(p,i){
+      ctx.fillStyle=p.id==="tv"?"#ffd166":"#fff";
+      ctx.font="900 19px 'Noto Sans TC',sans-serif";
+      ctx.fillText((i+1)+". "+p.name,30,68+i*27);
+      ctx.textAlign="right";
+      ctx.fillText(p.score,236,68+i*27);
+      ctx.textAlign="left";
+    });
+  }
+  if(pl.msg&&pl.msgIn>0&&pl.state==="playing"){
+    ctx.font="900 27px 'Noto Sans TC',sans-serif";
+    ctx.textAlign="center";
+    var w=ctx.measureText(pl.msg).width+44;
+    ctx.fillStyle="rgba(255,198,26,.95)";
+    ctx.beginPath();ctx.roundRect(PL_W/2-w/2,92,w,42,21);ctx.fill();
+    ctx.fillStyle="#141a33";
+    ctx.fillText(pl.msg,PL_W/2,122);
+  }
+  ctx.restore();
+}
+function plLoopStart(){
+  if(pl.raf)return;
+  pl.lastT=performance.now();
+  var loop=function(t){
+    if(currentScreen!=="plane"){pl.raf=null;return;}
+    var dt=Math.min(0.033,(t-pl.lastT)/1000);pl.lastT=t;
+    plUpdate(dt);
+    plDraw();
+    pl.raf=requestAnimationFrame(loop);
+  };
+  pl.raf=requestAnimationFrame(loop);
+}
+function plPause(){
+  if(pl.state!=="playing")return;
+  pl.state="paused";
+  plShowOverlay("暫停中","休息一下。繼續打飛機，或回主選單換個遊戲玩。","繼續遊戲",true,"重新開始",false);
+}
+$("pl-ov-main").addEventListener("click",function(){
+  sfx("select");
+  if(pl.state==="paused"){pl.state="playing";plHideOverlay();}
+  else if(pl.state==="raceLobby")plNewGame(true);
+  else plNewGame(pl.race&&pl.state==="gameover");
+});
+$("pl-ov-restart").addEventListener("click",function(){
+  sfx("select");
+  if(pl.state==="idle")plOpenRaceLobby();
+  else if(pl.state==="raceLobby")plAddBot();
+  else if(pl.state==="gameover"&&pl.race)plNewGame(false);
+  else plNewGame(pl.race);
+});
+$("pl-ov-join").addEventListener("click",function(){
+  sfx("select");showScreen("pljoin");hideError("pl-join-error");
+  setTimeout(function(){($("pl-join-code").value?$("pl-join-name"):$("pl-join-code")).focus();},60);
+});
+$("pl-ov-home").addEventListener("click",leaveToHome);
+$("btn-plane-home").addEventListener("click",leaveToHome);
+$("btn-plane-pause").addEventListener("click",plPause);
+(function(){
+  var cv=$("pl-canvas");
+  function toGame(e){
+    var r=cv.getBoundingClientRect();
+    return {x:(e.clientX-r.left)/r.width*PL_W,y:(e.clientY-r.top)/r.height*PL_H};
+  }
+  cv.addEventListener("pointerdown",function(e){
+    pl.dragging=true;
+    var g=toGame(e);pl.pointerX=g.x;
+    pl.player.y=clamp(g.y,428,548);
+    try{cv.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  cv.addEventListener("pointermove",function(e){
+    if(!pl.dragging&&e.pointerType!=="mouse")return;
+    var g=toGame(e);pl.pointerX=g.x;
+    if(pl.dragging)pl.player.y=clamp(g.y,428,548);
+  });
+  function endDrag(){pl.dragging=false;}
+  cv.addEventListener("pointerup",endDrag);
+  cv.addEventListener("pointercancel",endDrag);
+  cv.addEventListener("pointerleave",function(){if(!pl.dragging)pl.pointerX=null;});
+})();
+
+/* ================= quiz (搶答王) ================= */
+var QZ_TIME=15,QZ_TOTAL=8;
+var QZ_SHAPES=["▲","●","■","◆"],QZ_LETTERS=["A","B","C","D"],QZ_OPTCLASS=["a","b","c","d"];
+var QZ_QUESTIONS=[
+  {cat:"台灣",q:"台灣最高的山是哪一座？",opts:["玉山","雪山","阿里山","合歡山"],ans:0},
+  {cat:"台灣",q:"台北 101 大樓地上共有幾層？",opts:["88 層","99 層","101 層","110 層"],ans:2},
+  {cat:"台灣",q:"珍珠奶茶裡的「珍珠」主要是什麼做的？",opts:["西米露","樹薯粉","糯米","寒天"],ans:1},
+  {cat:"台灣",q:"台灣最長的河流是哪一條？",opts:["淡水河","濁水溪","高屏溪","大甲溪"],ans:1},
+  {cat:"生活",q:"一打雞蛋是幾顆？",opts:["10 顆","12 顆","15 顆","20 顆"],ans:1},
+  {cat:"生活",q:"水的化學式是哪一個？",opts:["CO2","O2","H2O","NaCl"],ans:2},
+  {cat:"生活",q:"鋼琴的標準鍵盤共有幾個鍵？",opts:["76 個","88 個","96 個","108 個"],ans:1},
+  {cat:"生活",q:"一年之中，哪一個月份的天數最少？",opts:["四月","六月","二月","九月"],ans:2},
+  {cat:"自然",q:"地球繞著太陽轉一圈大約需要多久？",opts:["一個月","半年","一年","十年"],ans:2},
+  {cat:"自然",q:"大熊貓最主要的食物是什麼？",opts:["竹子","蘋果","魚","蜂蜜"],ans:0},
+  {cat:"自然",q:"彩虹通常被說成有幾種顏色？",opts:["五種","六種","七種","八種"],ans:2},
+  {cat:"自然",q:"蜜蜂採花蜜時，順便幫植物做了什麼事？",opts:["澆水","授粉","除蟲","施肥"],ans:1},
+  {cat:"自然",q:"月亮繞著哪個天體運轉？",opts:["太陽","地球","火星","木星"],ans:1},
+  {cat:"運動",q:"足球比賽中，一隊同時在場上有幾位球員？",opts:["9 位","10 位","11 位","12 位"],ans:2},
+  {cat:"運動",q:"奧運五環旗上有幾個圓環？",opts:["4 個","5 個","6 個","7 個"],ans:1},
+  {cat:"運動",q:"籃球比賽中，投進三分線外的球得幾分？",opts:["2 分","3 分","4 分","5 分"],ans:1},
+  {cat:"食物",q:"哪一種水果被稱為「水果之王」？",opts:["蘋果","香蕉","榴槤","西瓜"],ans:2},
+  {cat:"食物",q:"壽司的「壽司飯」通常會拌入什麼調味？",opts:["醬油","醋","味噌","胡椒"],ans:1},
+  {cat:"食物",q:"巧克力的主要原料可可豆原產於哪個洲？",opts:["亞洲","歐洲","非洲","南美洲"],ans:3},
+  {cat:"食物",q:"哪一種食物放進冰箱後反而容易變硬不好吃？",opts:["麵包","起司","優格","果醬"],ans:0},
+  {cat:"常識",q:"三角形三個內角加起來是幾度？",opts:["90 度","180 度","270 度","360 度"],ans:1},
+  {cat:"常識",q:"冰在攝氏幾度開始融化成水？",opts:["-10 度","0 度","10 度","100 度"],ans:1},
+  {cat:"常識",q:"一星期有幾天？",opts:["5 天","6 天","7 天","8 天"],ans:2},
+  {cat:"常識",q:"紅綠燈中，哪一個顏色代表「停止」？",opts:["綠色","黃色","紅色","藍色"],ans:2}
+];
+var qz={mode:null,peer:null,hostConn:null,roomCode:"",myId:null,myName:"",
+        myColor:COLORS[0],myScore:0,players:new Map(),phase:"idle",
+        deck:[],qIndex:0,currentQ:null,qid:0,answers:new Map(),firstAnswerId:null,
+        questionStart:0,timerInt:null,botTimers:[],joinTimer:null,hostTimer:null,
+        welcomed:false,lastGain:{},phoneTimerInt:null,phoneQid:null,
+        phoneAnswered:false,phoneOpts:[]};
+function qzSorted(){
+  return Array.from(qz.players.values())
+    .sort(function(a,b){return b.score-a.score||a.name.localeCompare(b.name);});
+}
+function qzPublic(){
+  return qzSorted().map(function(p){
+    return {id:p.id,name:p.name,color:p.color,score:p.score,online:p.online,bot:!!p.bot,tv:!!p.tv,
+            gained:(qz.lastGain[p.id]==null?null:qz.lastGain[p.id])};
+  });
+}
+function qzScoreRows(list,highlightId){
+  if(!list.length)return '<p class="hint">尚無玩家</p>';
+  return list.map(function(p,i){
+    var gain=(p.gained!=null&&qz.phase==="reveal")
+      ?' <span class="gain">+'+p.gained+"</span>":"";
+    return '<div class="srow'+(p.id===highlightId?" me":"")+'"><span class="rank">'+(i+1)+"</span>"
+      +avatarHTML(p)+"<span>"+esc(p.name)
+      +(p.bot?' <span style="color:var(--muted);font-size:12px">電腦</span>':"")
+      +(p.tv?' <span style="color:var(--muted);font-size:12px">遙控器</span>':"")
+      +(p.online===false?' <span style="color:var(--muted);font-size:12px">離線</span>':"")
+      +'</span><span class="pts num">'+p.score+gain+"</span></div>";
+  }).join("");
+}
+function qzReset(){
+  qz.players.clear();qz.answers.clear();qz.lastGain={};
+  qz.phase="idle";qz.deck=[];qz.qIndex=0;qz.currentQ=null;qz.firstAnswerId=null;
+  qzStopTimer();qzClearBots();qzStopPhoneTimer();
+}
+function qzDestroyPeer(){
+  try{if(qz.hostConn)qz.hostConn.close();}catch(e){}
+  try{if(qz.peer)qz.peer.destroy();}catch(e){}
+  qz.peer=null;qz.hostConn=null;qz.welcomed=false;
+  if(qz.joinTimer){clearTimeout(qz.joinTimer);qz.joinTimer=null;}
+  if(qz.hostTimer){clearTimeout(qz.hostTimer);qz.hostTimer=null;}
+}
+function qzPeerId(code){return "muse-tvquiz-"+code.toLowerCase();}
+function qzSetBadge(text,dotClass){
+  $("qz-stage-badge").textContent=text;
+  $("qz-stage-dot").className="dot"+(dotClass?(" "+dotClass):"");
+}
+function qzLibError(){
+  return "連線元件載入失敗（可能是網路擋住了外部元件）。請確認網路後重新整理頁面再試，"
+    +"或先用同機模擬試玩。"
+    +'<div class="acts"><button class="btn small blue" data-act="reload">重新整理</button>'
+    +'<button class="btn small green" data-act="qz-sim">同機模擬試玩</button></div>';
+}
+function qzRenderQR(){
+  var box=$("qz-qrbox"),base=$("qz-base-url").value.trim();
+  if(!base){
+    box.innerHTML='<div class="ph">手機先開啟同一個連結<br>點「搶答王」→「我是手機」輸入房間碼<br><span class="big">'+esc(qz.roomCode||"------")+"</span></div>";
+    $("qz-qr-caption").textContent="限制說明：這頁無法自動取得自己的公開連結，所以 QR code 要先在下方貼上公開分享連結才會產生；不貼也能用房間碼加入。";
+    return;
+  }
+  if(!/^https?:\/\//i.test(base)){
+    box.innerHTML='<div class="ph">連結格式不對<br>請貼上以 https:// 開頭的<br>公開分享連結</div>';
+    $("qz-qr-caption").textContent="連結要以 https:// 開頭，貼對後 QR code 會自動出現。";
+    return;
+  }
+  var url=base+(base.indexOf("#")>=0?(base.endsWith("#")?"":"&"):"#")
+    +"room="+qz.roomCode+"&game=quiz";
+  box.innerHTML="";
+  if(typeof QRCode==="undefined"){
+    box.innerHTML='<div class="ph">QR 產生器載入失敗<br>請改用房間碼加入<br><span class="big">'+esc(qz.roomCode)+"</span></div>";
+    return;
+  }
+  try{
+    new QRCode(box,{text:url,width:208,height:208,correctLevel:QRCode.CorrectLevel.M});
+    $("qz-qr-caption").textContent="手機掃這個 QR code，就會直接開啟搶答加入畫面，房間碼已自動填好。";
+  }catch(e){
+    box.innerHTML='<div class="ph">QR 產生失敗<br>請改用房間碼加入<br><span class="big">'+esc(qz.roomCode)+"</span></div>";
+  }
+}
+var qzQrDebounce=null;
+$("qz-base-url").addEventListener("input",function(){
+  clearTimeout(qzQrDebounce);qzQrDebounce=setTimeout(qzRenderQR,350);
+});
+function qzSend(conn,obj){try{if(conn&&conn.open)conn.send(obj);}catch(e){}}
+function qzBroadcast(obj){qz.players.forEach(function(p){if(p.conn)qzSend(p.conn,obj);});}
+function qzEnsureTvPlayer(){
+  if(!qz.players.has("tv")){
+    qz.players.set("tv",{id:"tv",name:"遙控器玩家",color:"#f4841f",score:0,
+                          online:true,bot:false,tv:true,conn:null});
+    qzBroadcast({t:"players",players:qzPublic()});
+  }
+}
+function qzStartHost(){
+  qz.mode="host";qzReset();qzDestroyPeer();
+  showScreen("qzstage");
+  $("qz-lobby-view").classList.remove("hidden");
+  $("qz-sim-setup").classList.add("hidden");
+  $("qz-game-view").classList.add("hidden");
+  $("qz-final-view").classList.add("hidden");
+  $("qz-sim-pad-box").classList.add("hidden");
+  $("qz-host-side").classList.remove("hidden");
+  hideError("qz-host-error");
+  qz.roomCode=genCode();
+  $("qz-room-code").textContent=qz.roomCode;
+  qzEnsureTvPlayer();
+  qzRenderQR();qzRenderLobby();
+  if(peerLibMissing()){
+    qzSetBadge("連線元件載入失敗","off");
+    showError("qz-host-error",qzLibError());
+    return;
+  }
+  qzSetBadge("建立房間中…","wait");
+  try{qz.peer=new Peer(qzPeerId(qz.roomCode),{debug:0});}
+  catch(e){
+    qzSetBadge("建立房間失敗","off");
+    showError("qz-host-error","建立房間失敗："+esc(e.message||e)
+      +'<div class="acts"><button class="btn small blue" data-act="qz-retry-host">換個房間碼重試</button>'
+      +'<button class="btn small green" data-act="qz-sim">同機模擬試玩</button></div>');
+    return;
+  }
+  qz.hostTimer=setTimeout(function(){
+    if(qz.mode==="host"&&qz.phase==="idle"){
+      qzSetBadge("連線逾時","off");
+      showError("qz-host-error","等了 15 秒還連不上連線服務。請確認電視網路正常後重試，或先用同機模擬試玩。"
+        +'<div class="acts"><button class="btn small blue" data-act="qz-retry-host">重新建立房間</button>'
+        +'<button class="btn small green" data-act="qz-sim">同機模擬試玩</button></div>');
+    }
+  },15000);
+  qz.peer.on("open",function(){
+    if(qz.hostTimer){clearTimeout(qz.hostTimer);qz.hostTimer=null;}
+    qz.phase="lobby";
+    qzSetBadge("房間已建立 · 房間碼 "+qz.roomCode,"");
+    hideError("qz-host-error");
+    focusEl("qz-btn-add-bot");
+  });
+  qz.peer.on("connection",function(conn){qzSetupGuest(conn);});
+  qz.peer.on("error",function(err){qzHostError(err);});
+  qz.peer.on("disconnected",function(){
+    if(qz.mode!=="host")return;
+    qzSetBadge("與連線服務斷線，嘗試重連…","wait");
+    try{qz.peer.reconnect();}catch(e){}
+  });
+}
+function qzHostError(err){
+  var type=err&&err.type?err.type:"unknown";
+  if(type==="unavailable-id"){qzStartHost();return;}
+  if(qz.mode!=="host")return;
+  qzSetBadge("連線出問題","off");
+  showError("qz-host-error","連線服務回報錯誤（"+esc(type)+"）。已加入的玩家可能受影響，請確認網路後重新建立房間，或先用同機模擬試玩。"
+    +'<div class="acts"><button class="btn small blue" data-act="qz-retry-host">重新建立房間</button>'
+    +'<button class="btn small green" data-act="qz-sim">同機模擬試玩</button></div>');
+}
+function qzSetupGuest(conn){
+  conn.on("data",function(data){qzHandleGuest(conn,data);});
+  conn.on("close",function(){qzGuestGone(conn);});
+  conn.on("error",function(){qzGuestGone(conn);});
+}
+function qzGuestGone(conn){
+  var p=qz.players.get(conn.peer);
+  if(!p||!p.online)return;
+  p.online=false;p.conn=null;
+  qzRenderLobby();qzRenderScoreboard();
+  qzBroadcast({t:"players",players:qzPublic()});
+  qzMaybeReveal();
+}
+function qzUniqueName(name){
+  var base=name,n=2;
+  var taken=function(x){
+    return Array.from(qz.players.values()).some(function(p){return p.online&&p.name===x;});
+  };
+  while(taken(name)){name=base+n;n++;}
+  return name;
+}
+function qzHandleGuest(conn,data){
+  if(!data||typeof data!=="object")return;
+  if(data.t==="join"){
+    var name=String(data.name||"").trim().slice(0,8)||"玩家";
+    var existing=null;
+    qz.players.forEach(function(p){if(!p.online&&!p.bot&&p.name===name)existing=p;});
+    var p;
+    if(existing){
+      qz.players.delete(existing.id);
+      existing.id=conn.peer;existing.online=true;existing.conn=conn;
+      p=existing;qz.players.set(p.id,p);
+    }else{
+      if(Array.from(qz.players.values()).filter(function(x){return x.online;}).length>=MAX_PLAYERS){
+        qzSend(conn,{t:"join-error",message:"房間已滿（最多 "+MAX_PLAYERS+" 人），請等下一場。"});
+        setTimeout(function(){try{conn.close();}catch(e){}},300);
+        return;
+      }
+      p={id:conn.peer,name:qzUniqueName(name),
+         color:COLORS[qz.players.size%COLORS.length],
+         score:0,online:true,bot:false,conn:conn};
+      qz.players.set(p.id,p);
+    }
+    qzSend(conn,{t:"welcome",playerId:p.id,name:p.name,color:p.color,
+                 score:p.score,phase:qz.phase,players:qzPublic()});
+    sfx("join");
+    qzRenderLobby();qzRenderScoreboard();
+    qzBroadcast({t:"players",players:qzPublic()});
+    if(qz.phase==="question"&&qz.currentQ)qzSend(conn,qzQuestionPayload());
+    else if(qz.phase==="reveal"&&qz.currentQ)qzSend(conn,qzRevealPayload(p.id));
+    else if(qz.phase==="final")qzSend(conn,qzFinalPayload());
+  }
+  else if(data.t==="answer"){
+    qzSubmit(conn.peer,data.choice,data.qid);
+  }
+}
+function qzRenderLobby(){
+  var list=Array.from(qz.players.values());
+  $("qz-player-count").textContent=list.filter(function(p){return p.online;}).length;
+  $("qz-lobby-empty").classList.toggle("hidden",list.length>0);
+  $("qz-lobby-players").innerHTML=list.map(function(p){
+    return '<div class="pcard'+(p.online?"":" off")+'">'+avatarHTML(p)+"<span>"+esc(p.name)+"</span>"
+      +'<span class="tag">'+(p.tv?"遙控器參賽":p.bot?"電腦玩家":(p.online?"手機已加入":"離線"))+"</span></div>";
+  }).join("");
+  var canStart=list.some(function(p){return p.online;});
+  $("qz-btn-start").disabled=!canStart;
+  $("qz-btn-start").textContent=canStart?"開始比賽（"+QZ_TOTAL+" 題）":"等待玩家加入…";
+}
+$("qz-btn-add-bot").addEventListener("click",function(){
+  if(qz.players.size>=MAX_PLAYERS)return;
+  var names=["小葵","阿布","阿哲","米米","老王","小芬","阿國","婷婷"];
+  var used=Array.from(qz.players.values()).map(function(p){return p.name;});
+  var name=names.filter(function(n){return used.indexOf(n)<0;})[0]||("電腦"+(qz.players.size+1));
+  var id="bot-"+Date.now()+"-"+Math.floor(Math.random()*9999);
+  qz.players.set(id,{id:id,name:name,color:COLORS[qz.players.size%COLORS.length],
+                     score:0,online:true,bot:true,conn:null});
+  qzRenderLobby();qzBroadcast({t:"players",players:qzPublic()});
+  sfx("join");
+});
+function qzOpenSimSetup(){
+  qz.mode="sim";qzReset();qzDestroyPeer();
+  showScreen("qzstage");
+  $("qz-lobby-view").classList.add("hidden");
+  $("qz-game-view").classList.add("hidden");
+  $("qz-final-view").classList.add("hidden");
+  $("qz-sim-setup").classList.remove("hidden");
+  qzSetBadge("同機模擬 · 不需連線","");
+  setTimeout(function(){$("qz-sim-name").focus();},60);
+}
+$("qz-btn-sim-start").addEventListener("click",function(){
+  var name=$("qz-sim-name").value.trim().slice(0,8)||"挑戰者";
+  qz.players.clear();
+  qz.myId="me";
+  qz.players.set("me",{id:"me",name:name,color:COLORS[0],score:0,online:true,bot:false,conn:null});
+  qz.players.set("bot-a",{id:"bot-a",name:"小葵",color:COLORS[1],score:0,online:true,bot:true,conn:null});
+  qz.players.set("bot-b",{id:"bot-b",name:"阿布",color:COLORS[2],score:0,online:true,bot:true,conn:null});
+  qzStartGame();
+});
+$("qz-sim-name").addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&!e.isComposing)$("qz-btn-sim-start").click();
+});
+$("qz-btn-start").addEventListener("click",function(){
+  if(qz.mode==="host")qzStartGame();
+});
+$("qz-btn-again").addEventListener("click",function(){
+  qz.players.forEach(function(p){p.score=0;});
+  if(qz.mode==="host")qzBroadcast({t:"players",players:qzPublic()});
+  qzStartGame();
+});
+$("qz-btn-leave").addEventListener("click",leaveToHome);
+$("qz-btn-final-home").addEventListener("click",leaveToHome);
+$("qz-btn-phone-home").addEventListener("click",leaveToHome);
+function qzStartGame(){
+  qz.deck=shuffle(QZ_QUESTIONS).slice(0,QZ_TOTAL).map(function(q){
+    var order=shuffle([0,1,2,3]);
+    return {cat:q.cat,q:q.q,
+            opts:order.map(function(i){return q.opts[i];}),
+            ans:order.indexOf(q.ans)};
+  });
+  qz.qIndex=0;
+  qz.players.forEach(function(p){p.score=0;});
+  $("qz-lobby-view").classList.add("hidden");
+  $("qz-sim-setup").classList.add("hidden");
+  $("qz-final-view").classList.add("hidden");
+  $("qz-game-view").classList.remove("hidden");
+  $("qz-sim-pad-box").classList.toggle("hidden",qz.mode!=="sim");
+  $("qz-host-side").classList.toggle("hidden",qz.mode==="sim");
+  qzSetBadge(qz.mode==="host"?"遊戲進行中 · 房間碼 "+qz.roomCode:"同機模擬 · 遊戲進行中","");
+  qzNextQuestion();
+}
+function qzQuestionPayload(){
+  return {t:"question",qid:qz.qid,index:qz.qIndex,total:QZ_TOTAL,
+          cat:qz.currentQ.cat,q:qz.currentQ.q,opts:qz.currentQ.opts,seconds:QZ_TIME};
+}
+function qzNextQuestion(){
+  if(qz.qIndex>=QZ_TOTAL){qzFinish();return;}
+  qz.currentQ=qz.deck[qz.qIndex];qz.qid++;
+  qz.answers.clear();qz.lastGain={};qz.firstAnswerId=null;
+  qz.phase="question";
+  qz.questionStart=Date.now();
+  qzRenderStage();qzRenderScoreboard();
+  if(qz.mode==="host")qzBroadcast(qzQuestionPayload());
+  qzScheduleBots();qzStartTimer();
+  if(qz.mode==="sim"){
+    var first=$("qz-sim-pad").querySelector("button");
+    if(first)setTimeout(function(){first.focus();},80);
+  }else if(qz.mode==="host"){
+    var firstOpt=$("qz-options").querySelector("button");
+    if(firstOpt)setTimeout(function(){firstOpt.focus();},80);
+  }
+}
+function qzOptionsHTML(opts,asButtons,chosen,correctIdx){
+  return opts.map(function(text,i){
+    var cls="opt "+QZ_OPTCLASS[i];
+    if(correctIdx!=null)cls+=(i===correctIdx?" correct":" dim");
+    if(chosen===i)cls+=" chosen";
+    var inner='<span class="shape">'+QZ_SHAPES[i]+"</span><span>"+QZ_LETTERS[i]+". "+esc(text)+"</span>";
+    if(asButtons)
+      return '<button type="button" class="'+cls+'" data-choice="'+i+'">'+inner+"</button>";
+    return '<div class="'+cls+'">'+inner+"</div>";
+  }).join("");
+}
+function qzRenderStageOptions(correctIdx){
+  var tvAns=qz.answers.get("tv");
+  var asButtons=qz.mode==="host";
+  $("qz-options").innerHTML=qzOptionsHTML(qz.currentQ.opts,asButtons,
+                                          tvAns?tvAns.choice:null,correctIdx);
+  if(asButtons){
+    Array.from($("qz-options").querySelectorAll("button")).forEach(function(b){
+      b.disabled=!!tvAns||qz.phase!=="question";
+      b.addEventListener("click",function(){
+        qzSubmit("tv",parseInt(b.getAttribute("data-choice"),10),qz.qid);
+      });
+    });
+  }
+}
+function qzRenderStage(){
+  $("qz-progress").textContent="第 "+(qz.qIndex+1)+" / "+QZ_TOTAL+" 題";
+  $("qz-cat").textContent=qz.currentQ.cat;
+  $("qz-text").textContent=qz.currentQ.q;
+  qzRenderStageOptions(null);
+  $("qz-buzz").className="pill";$("qz-buzz").textContent="";
+  $("qz-btn-reveal").classList.remove("hidden");
+  $("qz-btn-next").classList.add("hidden");
+  qzRenderAnswered();qzRenderSimPad(null);
+  qzTimerUI(QZ_TIME);
+}
+function qzRenderSimPad(correctIdx){
+  if(qz.mode!=="sim")return;
+  var mine=qz.answers.get("me");
+  $("qz-sim-pad").innerHTML=qzOptionsHTML(qz.currentQ?qz.currentQ.opts:["","","",""],true,
+                                          mine?mine.choice:null,correctIdx);
+  Array.from($("qz-sim-pad").querySelectorAll("button")).forEach(function(b){
+    b.disabled=!!mine||qz.phase!=="question";
+    b.addEventListener("click",function(){
+      qzSubmit("me",parseInt(b.getAttribute("data-choice"),10),qz.qid);
+    });
+  });
+  $("qz-sim-pad-hint").textContent=qz.phase==="reveal"
+    ?"公布答案了，看排行榜！"
+    :(mine?"已搶答！等其他玩家作答或公布答案。":"看到題目就快點，越快答對分數越高！");
+}
+function qzRenderAnswered(){
+  var row=$("qz-answered");
+  if(!qz.answers.size){
+    row.innerHTML='<span class="hint">還沒有人作答，快搶！</span>';
+  }else{
+    row.innerHTML=Array.from(qz.answers.keys()).map(function(id){
+      var p=qz.players.get(id);if(!p)return "";
+      return '<span class="achip">'+avatarHTML(p)+esc(p.name)
+        +(id===qz.firstAnswerId?" · 先搶到":"")+"</span>";
+    }).join("");
+  }
+  var online=Array.from(qz.players.values()).filter(function(p){return p.online;}).length;
+  $("qz-answer-progress").textContent="已作答 "+qz.answers.size+" / "+online+" 人"
+    +(qz.firstAnswerId&&qz.players.get(qz.firstAnswerId)
+      ?"，"+qz.players.get(qz.firstAnswerId).name+" 先搶到！":"");
+}
+function qzRenderScoreboard(){
+  $("qz-scoreboard").innerHTML=qzScoreRows(qzPublic(),
+    qz.mode==="sim"?"me":(qz.mode==="host"?"tv":null));
+}
+function qzSubmit(playerId,choice,forQid){
+  if(qz.phase!=="question"||forQid!==qz.qid)return;
+  var p=qz.players.get(playerId);
+  if(!p||!p.online||qz.answers.has(playerId))return;
+  if(typeof choice!=="number"||choice<0||choice>3)return;
+  var elapsed=(Date.now()-qz.questionStart)/1000;
+  qz.answers.set(playerId,{choice:choice,at:elapsed,gained:0});
+  if(qz.firstAnswerId===null){
+    qz.firstAnswerId=playerId;
+    var pill=$("qz-buzz");
+    pill.textContent="⚡ "+p.name+" 先搶到！";
+    pill.className="pill show";
+    sfx("found");
+    if(qz.mode==="host")qzBroadcast({t:"buzz",name:p.name,qid:qz.qid});
+  }else{
+    sfx("move");
+  }
+  qzRenderAnswered();
+  if(playerId==="me")qzRenderSimPad(null);
+  if(playerId==="tv"){qzRenderStageOptions(null);focusEl("qz-btn-reveal");}
+  qzMaybeReveal();
+}
+function qzMaybeReveal(){
+  if(qz.phase!=="question")return;
+  var online=Array.from(qz.players.values()).filter(function(p){return p.online;});
+  if(online.length&&online.every(function(p){return qz.answers.has(p.id);}))
+    setTimeout(function(){if(qz.phase==="question")qzReveal();},650);
+}
+function qzScheduleBots(){
+  qzClearBots();
+  qz.players.forEach(function(p){
+    if(!p.bot||!p.online)return;
+    var delay=1800+Math.random()*7500,myQid=qz.qid;
+    qz.botTimers.push(setTimeout(function(){
+      if(qz.phase!=="question"||myQid!==qz.qid)return;
+      var choice=qz.currentQ.ans;
+      if(Math.random()>=0.65){
+        var wrong=[0,1,2,3].filter(function(i){return i!==qz.currentQ.ans;});
+        choice=wrong[Math.floor(Math.random()*wrong.length)];
+      }
+      qzSubmit(p.id,choice,myQid);
+    },delay));
+  });
+}
+function qzClearBots(){qz.botTimers.forEach(clearTimeout);qz.botTimers=[];}
+function qzStartTimer(){
+  qzStopTimer();
+  var lastWhole=QZ_TIME;
+  qz.timerInt=setInterval(function(){
+    var remain=QZ_TIME-(Date.now()-qz.questionStart)/1000;
+    if(remain<=0){qzTimerUI(0);qzReveal();return;}
+    qzTimerUI(remain);
+    var whole=Math.ceil(remain);
+    if(whole!==lastWhole){lastWhole=whole;if(whole<=3)sfx("tick");}
+  },100);
+}
+function qzStopTimer(){if(qz.timerInt){clearInterval(qz.timerInt);qz.timerInt=null;}}
+function qzTimerUI(remain){
+  $("qz-timer").textContent=Math.ceil(remain);
+  $("qz-timer-fill").style.width=Math.max(0,remain/QZ_TIME*100)+"%";
+}
+$("qz-btn-reveal").addEventListener("click",function(){
+  if(qz.phase==="question")qzReveal();
+});
+$("qz-btn-next").addEventListener("click",function(){
+  if(qz.phase!=="reveal")return;
+  qz.qIndex++;qzNextQuestion();
+});
+function qzRevealPayload(forId){
+  var mine=qz.answers.get(forId);
+  return {t:"reveal",qid:qz.qid,correct:qz.currentQ.ans,
+          yourChoice:mine?mine.choice:null,gained:mine?mine.gained:0,
+          firstName:qz.firstAnswerId&&qz.players.get(qz.firstAnswerId)
+            ?qz.players.get(qz.firstAnswerId).name:null,
+          players:qzPublic()};
+}
+function qzReveal(){
+  if(qz.phase!=="question"||!qz.currentQ)return;
+  qz.phase="reveal";qzStopTimer();qzClearBots();
+  qzTimerUI(0);
+  qz.answers.forEach(function(a,id){
+    var p=qz.players.get(id);if(!p)return;
+    var gained=0;
+    if(a.choice===qz.currentQ.ans){
+      gained=100+Math.round(Math.max(0,QZ_TIME-a.at)/QZ_TIME*100);
+      if(id===qz.firstAnswerId)gained+=30;
+    }
+    a.gained=gained;qz.lastGain[id]=gained;p.score+=gained;
+  });
+  qz.players.forEach(function(p){if(qz.lastGain[p.id]==null)qz.lastGain[p.id]=0;});
+  qzRenderStageOptions(qz.currentQ.ans);
+  var pill=$("qz-buzz");
+  if(qz.firstAnswerId&&qz.players.get(qz.firstAnswerId)){
+    var fp=qz.players.get(qz.firstAnswerId),fa=qz.answers.get(qz.firstAnswerId);
+    pill.textContent=fa&&fa.choice===qz.currentQ.ans
+      ?"⚡ "+fp.name+" 先搶到又答對，+"+fa.gained+" 分！"
+      :"⚡ "+fp.name+" 先搶到，可惜答錯了";
+    pill.className="pill show";
+  }else{
+    pill.textContent="時間到，沒有人作答";
+    pill.className="pill show";
+  }
+  $("qz-btn-reveal").classList.add("hidden");
+  var next=$("qz-btn-next");
+  next.classList.remove("hidden");
+  next.textContent=qz.qIndex+1>=QZ_TOTAL?"看最終排名 →":"下一題 →";
+  qzRenderAnswered();qzRenderScoreboard();
+  qzRenderSimPad(qz.currentQ.ans);
+  if(qz.mode==="sim"){
+    var mine=qz.answers.get("me");
+    if(mine&&mine.choice===qz.currentQ.ans)sfx("found");
+    else if(mine)sfx("wrong");
+  }
+  if(qz.mode==="host")
+    qz.players.forEach(function(p){if(p.conn)qzSend(p.conn,qzRevealPayload(p.id));});
+  focusEl("qz-btn-next");
+}
+function qzFinalPayload(){return {t:"final",players:qzPublic()};}
+function qzFinish(){
+  qz.phase="final";qzStopTimer();qzClearBots();
+  $("qz-game-view").classList.add("hidden");
+  $("qz-final-view").classList.remove("hidden");
+  var list=qzPublic(),champ=list[0];
+  $("qz-champion-name").textContent=champ?"頒獎："+champ.name+" 奪冠！":"比賽結束";
+  $("qz-champion-sub").textContent=champ
+    ?"總分 "+champ.score+" 分 · 共 "+QZ_TOTAL+" 題 · "+list.length+" 位玩家":"";
+  $("qz-final-list").innerHTML=qzScoreRows(list,
+    qz.mode==="sim"?"me":(qz.mode==="host"?"tv":null));
+  if(qz.mode==="host")qzBroadcast(qzFinalPayload());
+  sfx("win");confettiBurst();
+  focusEl("qz-btn-again");
+}
+/* quiz phone (player) */
+function qzJoinRoom(){
+  var code=$("qz-join-code").value.trim().toUpperCase();
+  var name=$("qz-join-name").value.trim().slice(0,8);
+  hideError("qz-join-error");
+  if(code.length!==6){
+    showError("qz-join-error","房間碼是 6 碼，請看電視畫面再輸入一次。");
+    $("qz-join-code").focus();return;
+  }
+  if(!name){
+    showError("qz-join-error","先取個暱稱吧，大家才知道是誰搶到。也可以按「隨機」。");
+    $("qz-join-name").focus();return;
+  }
+  if(peerLibMissing()){showError("qz-join-error",qzLibError());return;}
+  qz.mode="phone";qz.roomCode=code;qz.myName=name;qz.welcomed=false;
+  qzDestroyPeer();
+  var btn=$("qz-btn-join");
+  btn.disabled=true;btn.textContent="連線中…";
+  try{qz.peer=new Peer({debug:0});}
+  catch(e){
+    btn.disabled=false;btn.textContent="加入房間";
+    showError("qz-join-error","連線元件啟動失敗："+esc(e.message||e)
+      +'<div class="acts"><button class="btn small blue" data-act="qz-retry-join">重試</button>'
+      +'<button class="btn small green" data-act="qz-sim">同機模擬試玩</button></div>');
+    return;
+  }
+  qz.joinTimer=setTimeout(function(){
+    if(!qz.welcomed)qzJoinFailed("等了 12 秒還連不上房間 "+code+"。請確認：電視端房間保持開啟、房間碼沒打錯、手機網路正常。");
+  },12000);
+  qz.peer.on("open",function(){
+    qz.hostConn=qz.peer.connect(qzPeerId(code),{reliable:true});
+    qzSetupHostConn();
+  });
+  qz.peer.on("error",function(err){
+    var type=err&&err.type?err.type:"unknown";
+    if(qz.welcomed){qzPhoneError("連線發生問題（"+type+"）。如果畫面沒更新，請按重新連線。");return;}
+    if(type==="peer-unavailable")
+      qzJoinFailed("找不到房間 "+code+"。請確認房間碼和電視上一模一樣，而且電視端房間還開著（不要關掉頁面）。");
+    else if(type==="network"||type==="server-error"||type==="socket-error"||type==="socket-closed")
+      qzJoinFailed("連不上連線服務（"+type+"）。請確認手機網路正常，稍後再試。");
+    else if(type==="browser-incompatible")
+      qzJoinFailed("這個瀏覽器不支援即時連線（WebRTC），請換 Chrome 或 Safari 再試。");
+    else
+      qzJoinFailed("加入失敗（"+type+"）。請確認房間碼與網路後重試。");
+  });
+  qz.peer.on("disconnected",function(){
+    if(qz.welcomed)qzPhoneError("與連線服務斷線了，嘗試自動重連中…");
+    try{qz.peer.reconnect();}catch(e){}
+  });
+}
+function qzJoinFailed(message){
+  if(qz.joinTimer){clearTimeout(qz.joinTimer);qz.joinTimer=null;}
+  var btn=$("qz-btn-join");
+  btn.disabled=false;btn.textContent="加入房間";
+  qzDestroyPeer();
+  showError("qz-join-error",esc(message)
+    +'<div class="acts"><button class="btn small blue" data-act="qz-retry-join">再試一次</button>'
+    +'<button class="btn small green" data-act="qz-sim">同機模擬試玩</button></div>');
+}
+function qzSetupHostConn(){
+  qz.hostConn.on("open",function(){qzSend(qz.hostConn,{t:"join",name:qz.myName});});
+  qz.hostConn.on("data",function(data){qzHandleHost(data);});
+  qz.hostConn.on("close",function(){
+    if(qz.welcomed)qzPhoneError("和電視的連線中斷了（電視可能關閉了房間）。");
+  });
+  qz.hostConn.on("error",function(){
+    if(qz.welcomed)qzPhoneError("和電視的連線發生錯誤。");
+  });
+}
+function qzPhoneError(message){
+  showError("qz-phone-error",esc(message)
+    +'<div class="acts"><button class="btn small blue" data-act="qz-reconnect">重新連線</button>'
+    +'<button class="btn small green" data-act="qz-sim">同機模擬試玩</button></div>');
+}
+function qzReconnect(){
+  hideError("qz-phone-error");
+  showScreen("qzjoin");
+  $("qz-join-code").value=qz.roomCode;$("qz-join-name").value=qz.myName;
+  qzJoinRoom();
+}
+$("qz-btn-join").addEventListener("click",qzJoinRoom);
+$("qz-join-code").addEventListener("input",function(){
+  this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
+});
+$("qz-join-code").addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&!e.isComposing)$("qz-join-name").focus();
+});
+$("qz-join-name").addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&!e.isComposing)qzJoinRoom();
+});
+$("qz-btn-random-name").addEventListener("click",function(){
+  $("qz-join-name").value=RANDOM_NAMES[Math.floor(Math.random()*RANDOM_NAMES.length)];
+  $("qz-join-name").focus();
+});
+function qzStopPhoneTimer(){
+  if(qz.phoneTimerInt){clearInterval(qz.phoneTimerInt);qz.phoneTimerInt=null;}
+}
+function qzShowPhoneView(which){
+  $("qz-phone-wait").classList.toggle("hidden",which!=="wait");
+  $("qz-phone-question").classList.toggle("hidden",which!=="question");
+  $("qz-phone-result").classList.toggle("hidden",which!=="result");
+  $("qz-phone-final").classList.toggle("hidden",which!=="final");
+}
+function qzRenderWaitPlayers(list){
+  if(!list.length){$("qz-phone-wait-players").innerHTML="";return;}
+  $("qz-phone-wait-players").innerHTML='<p class="hint" style="margin:0 0 8px;font-weight:900">房間裡的玩家（'+list.length+" 人）</p>"
+    +list.map(function(p){
+      return '<span class="achip" style="margin:0 6px 6px 0">'+avatarHTML(p)+esc(p.name)+"</span>";
+    }).join("");
+}
+function qzHandleHost(data){
+  if(!data||typeof data!=="object")return;
+  if(data.t==="join-error"){
+    qz.welcomed=false;
+    showScreen("qzjoin");
+    qzJoinFailed(data.message||"無法加入這個房間。");
+    return;
+  }
+  if(data.t==="welcome"){
+    qz.welcomed=true;
+    if(qz.joinTimer){clearTimeout(qz.joinTimer);qz.joinTimer=null;}
+    var btn=$("qz-btn-join");btn.disabled=false;btn.textContent="加入房間";
+    qz.myId=data.playerId;qz.myName=data.name;qz.myColor=data.color;qz.myScore=data.score||0;
+    $("qz-my-avatar").textContent=initial(qz.myName);
+    $("qz-my-avatar").style.background=qz.myColor;
+    $("qz-my-name").textContent=qz.myName;
+    $("qz-my-score").textContent=qz.myScore;
+    hideError("qz-phone-error");
+    showScreen("qzphone");
+    qzShowPhoneView("wait");
+    qzRenderWaitPlayers(data.players||[]);
+    sfx("found");
+    return;
+  }
+  if(data.t==="players"){
+    qzRenderWaitPlayers(data.players||[]);
+    var me=(data.players||[]).filter(function(p){return p.id===qz.myId;})[0];
+    if(me){qz.myScore=me.score;$("qz-my-score").textContent=qz.myScore;}
+    return;
+  }
+  if(data.t==="question"){
+    qz.phoneQid=data.qid;qz.phoneAnswered=false;qz.phoneOpts=data.opts||[];
+    qzShowPhoneView("question");
+    $("qz-pq-progress").textContent="第 "+(data.index+1)+" / "+data.total+" 題";
+    $("qz-pq-cat").textContent=data.cat;
+    $("qz-pq-text").textContent=data.q;
+    $("qz-pq-buzz").className="pill";$("qz-pq-buzz").textContent="";
+    $("qz-pq-hint").textContent="點選答案搶答，選了就不能改！";
+    $("qz-pq-options").innerHTML=qzOptionsHTML(qz.phoneOpts,true,null,null);
+    Array.from($("qz-pq-options").querySelectorAll("button")).forEach(function(b){
+      b.addEventListener("click",function(){
+        if(qz.phoneAnswered)return;
+        qz.phoneAnswered=true;
+        var choice=parseInt(b.getAttribute("data-choice"),10);
+        qzSend(qz.hostConn,{t:"answer",choice:choice,qid:qz.phoneQid});
+        $("qz-pq-options").innerHTML=qzOptionsHTML(qz.phoneOpts,true,choice,null);
+        Array.from($("qz-pq-options").querySelectorAll("button"))
+          .forEach(function(x){x.disabled=true;});
+        $("qz-pq-hint").textContent="已搶答！等電視公布答案…";
+        sfx("select");
+      });
+    });
+    var remain=data.seconds||QZ_TIME;
+    qzStopPhoneTimer();
+    var tick=function(){
+      $("qz-pq-timer").textContent=Math.max(0,Math.ceil(remain));
+      $("qz-pq-timer-fill").style.width=Math.max(0,remain/QZ_TIME*100)+"%";
+    };
+    tick();
+    qz.phoneTimerInt=setInterval(function(){
+      remain-=0.1;
+      if(remain<=0){remain=0;qzStopPhoneTimer();}
+      tick();
+    },100);
+    return;
+  }
+  if(data.t==="buzz"){
+    if(data.qid!==qz.phoneQid)return;
+    var pill=$("qz-pq-buzz");
+    pill.textContent="⚡ "+data.name+" 先搶到！";
+    pill.className="pill show";
+    return;
+  }
+  if(data.t==="reveal"){
+    qzStopPhoneTimer();
+    qzShowPhoneView("result");
+    var correct=data.yourChoice===data.correct;
+    var answered=data.yourChoice!=null;
+    $("qz-pr-face").textContent=correct?"★":(answered?"✕":"…");
+    $("qz-pr-title").textContent=correct?"答對了！":(answered?"答錯了":"你沒有作答");
+    var correctText=QZ_LETTERS[data.correct]+". "+(qz.phoneOpts[data.correct]||"");
+    $("qz-pr-text").innerHTML="正確答案是 <b>"+esc(correctText)+"</b>"
+      +(data.gained?("<br>這題 +"+data.gained+" 分"):"<br>這題 0 分")
+      +(data.firstName?("<br>"+esc(data.firstName)+" 是第一個搶到的"):"")
+      +"<br>看電視等下一題。";
+    var list=data.players||[];
+    var me2=list.filter(function(p){return p.id===qz.myId;})[0];
+    if(me2){qz.myScore=me2.score;$("qz-my-score").textContent=qz.myScore;}
+    qz.phase="reveal";
+    $("qz-pr-scores").innerHTML=qzScoreRows(list,qz.myId);
+    if(correct)sfx("found");else if(answered)sfx("wrong");
+    return;
+  }
+  if(data.t==="final"){
+    qzStopPhoneTimer();
+    qzShowPhoneView("final");
+    var list2=data.players||[];
+    var rank=list2.findIndex(function(p){return p.id===qz.myId;})+1;
+    var me3=list2.filter(function(p){return p.id===qz.myId;})[0];
+    if(me3){qz.myScore=me3.score;$("qz-my-score").textContent=qz.myScore;}
+    $("qz-pf-title").textContent=rank===1?"你是冠軍！":"比賽結束";
+    $("qz-pf-sub").textContent=(rank?("你排第 "+rank+" 名 · "):"")+"總分 "+qz.myScore+" 分";
+    $("qz-pf-list").innerHTML=qzScoreRows(list2,qz.myId);
+    if(rank===1){sfx("win");confettiBurst();}
+    return;
+  }
+}
+
+/* ================= plane race (比賽模式) ================= */
+function plEnsureRemote(){
+  if(!pl.players.has("tv"))
+    pl.players.set("tv",{id:"tv",name:"遙控器玩家",color:"#f4841f",score:pl.score||0,
+                         online:true,bot:false,tv:true,conn:null,lockUntil:0});
+}
+function plRacePublic(){
+  return Array.from(pl.players.values())
+    .sort(function(a,b){return b.score-a.score||a.name.localeCompare(b.name);})
+    .map(function(p){return {id:p.id,name:p.name,color:p.color,score:p.score,
+                             online:p.online,bot:!!p.bot,tv:!!p.tv};});
+}
+function plSend(conn,obj){try{if(conn&&conn.open)conn.send(obj);}catch(e){}}
+function plBroadcast(obj){
+  pl.players.forEach(function(p){if(p.conn)plSend(p.conn,obj);});
+}
+function plDestroyPeer(){
+  try{if(pl.hostConn)pl.hostConn.close();}catch(e){}
+  try{if(pl.peer)pl.peer.destroy();}catch(e){}
+  pl.peer=null;pl.hostConn=null;pl.welcomed=false;
+  if(pl.joinTimer){clearTimeout(pl.joinTimer);pl.joinTimer=null;}
+  if(pl.hostTimer){clearTimeout(pl.hostTimer);pl.hostTimer=null;}
+}
+function plPeerId(code){return "muse-plane-"+code.toLowerCase();}
+function plRaceRosterHTML(){
+  return plRacePublic().map(function(p){
+    return esc(p.name)+(p.tv?"（遙控器）":p.bot?"（電腦）":p.online?"（手機）":"（離線）")
+      +"　"+p.score+" 分";
+  }).join("<br>");
+}
+function plRaceLobbyOverlay(extra){
+  plShowOverlay("九九乘法比賽",
+    "房間碼 <b style=\"font-size:30px;letter-spacing:.18em\">"+esc(pl.roomCode)+"</b><br>"
+    +"手機開啟同一個連結 →「九九乘法打飛機」→「手機加入比賽」，輸入房間碼加入。"
+    +"比賽共 10 題，同一題誰先答對誰得分，打錯扣 30 分。<br><br>"
+    +"<b>參賽者名單</b><br>"+plRaceRosterHTML()
+    +(extra?"<br><br>"+extra:""),
+    "開始比賽",true,"＋ 電腦玩家",false);
+}
+function plOpenRaceLobby(){
+  pl.race=true;pl.state="raceLobby";
+  pl.players.clear();pl.score=0;plEnsureRemote();
+  plDemoWave();plHud();
+  plDestroyPeer();
+  pl.roomCode=genCode();
+  if(peerLibMissing()){
+    plRaceLobbyOverlay("連線元件載入失敗，手機暫時無法加入；可以先加電腦玩家比賽，或重新整理頁面再試。");
+    return;
+  }
+  plRaceLobbyOverlay("建立房間中…");
+  try{pl.peer=new Peer(plPeerId(pl.roomCode),{debug:0});}
+  catch(e){
+    plRaceLobbyOverlay("建立房間失敗："+esc(e.message||e)+"。可以先加電腦玩家比賽。");
+    return;
+  }
+  pl.hostTimer=setTimeout(function(){
+    if(pl.state==="raceLobby")
+      plRaceLobbyOverlay("等了 15 秒還連不上連線服務，手機可能無法加入；可以先加電腦玩家比賽，或回上一層重開比賽模式。");
+  },15000);
+  pl.peer.on("open",function(){
+    if(pl.hostTimer){clearTimeout(pl.hostTimer);pl.hostTimer=null;}
+    if(pl.state==="raceLobby")plRaceLobbyOverlay("房間已建立，等手機玩家加入…");
+  });
+  pl.peer.on("connection",function(conn){
+    conn.on("data",function(data){plHandleGuest(conn,data);});
+    conn.on("close",function(){plGuestGone(conn);});
+    conn.on("error",function(){plGuestGone(conn);});
+  });
+  pl.peer.on("error",function(err){
+    var type=err&&err.type?err.type:"unknown";
+    if(type==="unavailable-id"&&pl.state==="raceLobby"){plOpenRaceLobby();return;}
+    if(pl.state==="raceLobby")
+      plRaceLobbyOverlay("連線服務回報錯誤（"+esc(type)+"），手機可能無法加入；可以先加電腦玩家比賽。");
+  });
+  pl.peer.on("disconnected",function(){
+    try{pl.peer.reconnect();}catch(e){}
+  });
+}
+function plAddBot(){
+  if(pl.players.size>=MAX_PLAYERS)return;
+  var names=["小葵","阿布","阿哲","米米","老王","小芬"];
+  var used=Array.from(pl.players.values()).map(function(p){return p.name;});
+  var name=names.filter(function(n){return used.indexOf(n)<0;})[0]||("電腦"+pl.players.size);
+  var id="bot-"+Date.now()+"-"+Math.floor(Math.random()*9999);
+  pl.players.set(id,{id:id,name:name,color:COLORS[pl.players.size%COLORS.length],
+                     score:0,online:true,bot:true,conn:null,lockUntil:0});
+  sfx("join");
+  plBroadcast({t:"pl-players",players:plRacePublic()});
+  if(pl.state==="raceLobby")plRaceLobbyOverlay();
+}
+function plGuestGone(conn){
+  var p=pl.players.get(conn.peer);
+  if(!p||!p.online)return;
+  p.online=false;p.conn=null;
+  plBroadcast({t:"pl-players",players:plRacePublic()});
+  if(pl.state==="raceLobby")plRaceLobbyOverlay();
+}
+function plHandleGuest(conn,data){
+  if(!data||typeof data!=="object")return;
+  if(data.t==="join"){
+    var name=String(data.name||"").trim().slice(0,8)||"玩家";
+    var existing=null;
+    pl.players.forEach(function(p){if(!p.online&&!p.bot&&!p.tv&&p.name===name)existing=p;});
+    var p;
+    if(existing){
+      pl.players.delete(existing.id);
+      existing.id=conn.peer;existing.online=true;existing.conn=conn;
+      p=existing;pl.players.set(p.id,p);
+    }else{
+      if(Array.from(pl.players.values()).filter(function(x){return x.online;}).length>=MAX_PLAYERS){
+        plSend(conn,{t:"join-error",message:"比賽已滿（最多 "+MAX_PLAYERS+" 人），請等下一場。"});
+        setTimeout(function(){try{conn.close();}catch(e){}},300);
+        return;
+      }
+      var base=name,n=2;
+      while(Array.from(pl.players.values()).some(function(x){return x.online&&x.name===name;}))
+        name=base+(n++);
+      p={id:conn.peer,name:name,color:COLORS[pl.players.size%COLORS.length],
+         score:0,online:true,bot:false,conn:conn,lockUntil:0};
+      pl.players.set(p.id,p);
+    }
+    plSend(conn,{t:"welcome",playerId:p.id,name:p.name,color:p.color,
+                 score:p.score,players:plRacePublic()});
+    sfx("join");
+    plBroadcast({t:"pl-players",players:plRacePublic()});
+    if(pl.state==="raceLobby")plRaceLobbyOverlay();
+    else if(pl.state==="playing"&&pl.question&&pl.bannerIn<=0)
+      plSend(conn,plQuestionPayload());
+  }
+  else if(data.t==="pl-answer"){
+    plPhoneAnswer(conn.peer,data.value,data.qid);
+  }
+}
+function plQuestionPayload(){
+  return {t:"pl-question",qid:pl.qid,index:pl.answered,total:pl.total,
+          a:pl.question.a,b:pl.question.b,
+          values:pl.enemies.map(function(e){return e.value;}),
+          players:plRacePublic()};
+}
+function plBroadcastQuestion(){plBroadcast(plQuestionPayload());}
+function plBroadcastUpdate(lockedId){
+  plBroadcast({t:"pl-update",qid:pl.qid,
+               values:pl.enemies.map(function(e){return e.value;}),
+               msg:pl.msg,lockedId:lockedId||null,players:plRacePublic()});
+}
+function plBroadcastResult(){
+  plBroadcast({t:"pl-result",qid:pl.qid,msg:pl.msg,
+               answer:pl.question?pl.question.answer:null,
+               players:plRacePublic()});
+}
+function plPhoneAnswer(playerId,value,qid){
+  if(pl.state!=="playing"||pl.bannerIn>0||qid!==pl.qid)return;
+  var p=pl.players.get(playerId);
+  if(!p||!p.online||Date.now()<(p.lockUntil||0))return;
+  var enemy=pl.enemies.filter(function(e){return e.value===value;})[0];
+  if(!enemy)return;
+  plHitEnemy(enemy,playerId);
+}
+function plClearBots(){pl.botTimers.forEach(clearTimeout);pl.botTimers=[];}
+function plScheduleBots(){
+  plClearBots();
+  if(!pl.race)return;
+  pl.players.forEach(function(p){
+    if(p.bot&&p.online)plBotAct(p,0);
+  });
+}
+function plBotAct(p,attempt){
+  var myQid=pl.qid;
+  var delay=attempt===0?2600+Math.random()*4200:1800+Math.random()*2600;
+  pl.botTimers.push(setTimeout(function(){
+    if(myQid!==pl.qid||pl.bannerIn>0)return;
+    if(pl.state==="paused"){plBotAct(p,attempt);return;}
+    if(pl.state!=="playing"||!p.online)return;
+    if(!pl.enemies.length)return;
+    var correct=Math.random()<0.65;
+    var target=null;
+    if(correct){
+      target=pl.enemies.filter(function(e){return e.value===pl.question.answer;})[0];
+    }else{
+      var wrongs=pl.enemies.filter(function(e){return e.value!==pl.question.answer;});
+      target=wrongs[Math.floor(Math.random()*wrongs.length)];
+    }
+    if(!target)return;
+    plHitEnemy(target,p.id);
+    if(!correct&&attempt<1&&pl.state==="playing"&&pl.bannerIn<=0)
+      plBotAct(p,attempt+1);
+  },delay));
+}
+/* plane phone (race player) */
+function plJoinRoom(){
+  var code=$("pl-join-code").value.trim().toUpperCase();
+  var name=$("pl-join-name").value.trim().slice(0,8);
+  hideError("pl-join-error");
+  if(code.length!==6){
+    showError("pl-join-error","房間碼是 6 碼，請看電視比賽畫面再輸入一次。");
+    $("pl-join-code").focus();return;
+  }
+  if(!name){
+    showError("pl-join-error","先取個暱稱吧，大家才知道是誰先答對。也可以按「隨機」。");
+    $("pl-join-name").focus();return;
+  }
+  if(peerLibMissing()){
+    showError("pl-join-error","連線元件載入失敗（可能是網路擋住了外部元件）。請確認網路後重新整理頁面再試，"
+      +"或先玩單人練習。"
+      +'<div class="acts"><button class="btn small blue" data-act="reload">重新整理</button>'
+      +'<button class="btn small green" data-act="pl-practice">單人練習</button></div>');
+    return;
+  }
+  pl.roomCode=code;pl.myName=name;pl.welcomed=false;
+  plDestroyPeer();
+  var btn=$("pl-btn-join");
+  btn.disabled=true;btn.textContent="連線中…";
+  try{pl.peer=new Peer({debug:0});}
+  catch(e){
+    btn.disabled=false;btn.textContent="加入比賽";
+    showError("pl-join-error","連線元件啟動失敗："+esc(e.message||e)
+      +'<div class="acts"><button class="btn small blue" data-act="pl-retry-join">重試</button>'
+      +'<button class="btn small green" data-act="pl-practice">單人練習</button></div>');
+    return;
+  }
+  pl.joinTimer=setTimeout(function(){
+    if(!pl.welcomed)plJoinFailed("等了 12 秒還連不上比賽房間 "+code+"。請確認：電視端比賽房間保持開啟、房間碼沒打錯、手機網路正常。");
+  },12000);
+  pl.peer.on("open",function(){
+    pl.hostConn=pl.peer.connect(plPeerId(code),{reliable:true});
+    pl.hostConn.on("open",function(){plSend(pl.hostConn,{t:"join",name:pl.myName});});
+    pl.hostConn.on("data",function(data){plHandleHost(data);});
+    pl.hostConn.on("close",function(){
+      if(pl.welcomed)plPhoneError("和電視的連線中斷了（電視可能關閉了比賽房間）。");
+    });
+    pl.hostConn.on("error",function(){
+      if(pl.welcomed)plPhoneError("和電視的連線發生錯誤。");
+    });
+  });
+  pl.peer.on("error",function(err){
+    var type=err&&err.type?err.type:"unknown";
+    if(pl.welcomed){plPhoneError("連線發生問題（"+type+"）。如果畫面沒更新，請按重新連線。");return;}
+    if(type==="peer-unavailable")
+      plJoinFailed("找不到比賽房間 "+code+"。請確認房間碼和電視上一模一樣，而且電視端比賽房間還開著。");
+    else if(type==="browser-incompatible")
+      plJoinFailed("這個瀏覽器不支援即時連線（WebRTC），請換 Chrome 或 Safari 再試。");
+    else
+      plJoinFailed("加入失敗（"+type+"）。請確認房間碼與網路後重試。");
+  });
+  pl.peer.on("disconnected",function(){
+    if(pl.welcomed)plPhoneError("與連線服務斷線了，嘗試自動重連中…");
+    try{pl.peer.reconnect();}catch(e){}
+  });
+}
+function plJoinFailed(message){
+  if(pl.joinTimer){clearTimeout(pl.joinTimer);pl.joinTimer=null;}
+  var btn=$("pl-btn-join");
+  btn.disabled=false;btn.textContent="加入比賽";
+  plDestroyPeer();
+  showError("pl-join-error",esc(message)
+    +'<div class="acts"><button class="btn small blue" data-act="pl-retry-join">再試一次</button>'
+    +'<button class="btn small green" data-act="pl-practice">單人練習</button></div>');
+}
+function plPhoneError(message){
+  showError("pl-phone-error",esc(message)
+    +'<div class="acts"><button class="btn small blue" data-act="pl-reconnect">重新連線</button>'
+    +'<button class="btn small green" data-act="pl-practice">單人練習</button></div>');
+}
+function plReconnect(){
+  hideError("pl-phone-error");
+  showScreen("pljoin");
+  $("pl-join-code").value=pl.roomCode;$("pl-join-name").value=pl.myName;
+  plJoinRoom();
+}
+function plPhoneScores(list){
+  $("pl-pq-scores").innerHTML='<p class="hint" style="margin:0 0 8px;font-weight:900">比賽排行榜</p>'
+    +qzScoreRows(list.map(function(p){
+        return {id:p.id,name:p.name,color:p.color,score:p.score,online:p.online,
+                bot:p.bot,tv:p.tv,gained:null};
+      }),pl.myId);
+  var me=list.filter(function(p){return p.id===pl.myId;})[0];
+  if(me){pl.myScore=me.score;$("pl-my-score").textContent=pl.myScore;}
+}
+function plPhoneBuzz(text){
+  var pill=$("pl-pq-buzz");
+  pill.textContent=text||"";
+  pill.className="pill"+(text?" show":"");
+}
+function plHandleHost(data){
+  if(!data||typeof data!=="object")return;
+  if(data.t==="join-error"){
+    pl.welcomed=false;
+    showScreen("pljoin");
+    plJoinFailed(data.message||"無法加入這場比賽。");
+    return;
+  }
+  if(data.t==="welcome"){
+    pl.welcomed=true;
+    if(pl.joinTimer){clearTimeout(pl.joinTimer);pl.joinTimer=null;}
+    var btn=$("pl-btn-join");btn.disabled=false;btn.textContent="加入比賽";
+    pl.myId=data.playerId;pl.myName=data.name;pl.myColor=data.color;pl.myScore=data.score||0;
+    $("pl-my-avatar").textContent=initial(pl.myName);
+    $("pl-my-avatar").style.background=pl.myColor;
+    $("pl-my-name").textContent=pl.myName;
+    $("pl-my-score").textContent=pl.myScore;
+    hideError("pl-phone-error");
+    $("pl-btn-phone-home").classList.add("hidden");
+    showScreen("plphone");
+    $("pl-pq-progress").textContent="等待開始";
+    $("pl-pq-text").textContent="已加入比賽！";
+    $("pl-pq-options").innerHTML="";
+    $("pl-pq-hint").textContent="等電視主持人開始比賽，題目出現後點正確答案搶分！";
+    plPhoneBuzz("");
+    plPhoneScores(data.players||[]);
+    sfx("found");
+    return;
+  }
+  if(data.t==="pl-players"){
+    plPhoneScores(data.players||[]);
+    return;
+  }
+  if(data.t==="pl-question"){
+    pl.phoneQid=data.qid;pl.phoneValues=data.values||[];
+    $("pl-btn-phone-home").classList.add("hidden");
+    $("pl-pq-progress").textContent="第 "+(data.index+1)+" / "+data.total+" 題";
+    $("pl-pq-text").textContent=data.a+" × "+data.b+" ＝ ？";
+    plPhoneBuzz("");
+    $("pl-pq-hint").textContent="點正確答案搶分，打錯扣 30 分！";
+    plPhoneRenderValues(data.values||[],false);
+    plPhoneScores(data.players||[]);
+    return;
+  }
+  if(data.t==="pl-update"){
+    if(data.qid!==pl.phoneQid)return;
+    plPhoneBuzz(data.msg||"");
+    var locked=data.lockedId===pl.myId;
+    plPhoneRenderValues(data.values||[],locked);
+    if(locked){
+      $("pl-pq-hint").textContent="答錯扣 30 分，鎖定 1.5 秒…";
+      setTimeout(function(){
+        if(pl.phoneQid===data.qid)plPhoneRenderValues(data.values||[],false);
+      },1500);
+    }
+    plPhoneScores(data.players||[]);
+    return;
+  }
+  if(data.t==="pl-result"){
+    plPhoneBuzz(data.msg||"");
+    $("pl-pq-options").innerHTML="";
+    $("pl-pq-hint").textContent="看電視，下一題馬上來！";
+    plPhoneScores(data.players||[]);
+    return;
+  }
+  if(data.t==="pl-final"){
+    var list=data.players||[];
+    var rank=list.findIndex(function(p){return p.id===pl.myId;})+1;
+    $("pl-pq-progress").textContent="比賽結束";
+    $("pl-pq-text").textContent=rank===1?"你是冠軍！":"頒獎："+(data.champion||"")+" 奪冠";
+    plPhoneBuzz(rank?("你排第 "+rank+" 名"):"");
+    $("pl-pq-options").innerHTML="";
+    $("pl-pq-hint").textContent="等電視主持人決定再來一場，或離開比賽。";
+    $("pl-btn-phone-home").classList.remove("hidden");
+    plPhoneScores(list);
+    if(rank===1){sfx("win");confettiBurst();}
+    return;
+  }
+}
+function plPhoneRenderValues(values,locked){
+  $("pl-pq-options").innerHTML=values.map(function(v,i){
+    return '<button type="button" class="opt '+QZ_OPTCLASS[i%4]+'" data-value="'+v+'"'
+      +(locked?" disabled":"")+'>'
+      +'<span class="shape">'+QZ_SHAPES[i%4]+'</span><span>'+v+"</span></button>";
+  }).join("");
+  Array.from($("pl-pq-options").querySelectorAll("button")).forEach(function(b){
+    b.addEventListener("click",function(){
+      plSend(pl.hostConn,{t:"pl-answer",
+                          value:parseInt(b.getAttribute("data-value"),10),
+                          qid:pl.phoneQid});
+      sfx("select");
+    });
+  });
+}
+$("pl-btn-join").addEventListener("click",plJoinRoom);
+$("pl-join-code").addEventListener("input",function(){
+  this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
+});
+$("pl-join-code").addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&!e.isComposing)$("pl-join-name").focus();
+});
+$("pl-join-name").addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&!e.isComposing)plJoinRoom();
+});
+$("pl-btn-random-name").addEventListener("click",function(){
+  $("pl-join-name").value=RANDOM_NAMES[Math.floor(Math.random()*RANDOM_NAMES.length)];
+  $("pl-join-name").focus();
+});
+$("pl-btn-join-back").addEventListener("click",function(){openPlane();});
+$("pl-btn-phone-home").addEventListener("click",leaveToHome);
+
 /* ================= menu wiring ================= */
+$("btn-game-quiz").addEventListener("click",function(){
+  sfx("select");showScreen("quizmenu");focusEl("qz-btn-role-tv");
+});
+$("btn-quizmenu-back").addEventListener("click",function(){
+  showScreen("home");focusEl("btn-game-quiz");
+});
+$("qz-btn-role-tv").addEventListener("click",function(){sfx("select");qzStartHost();});
+$("qz-btn-role-phone").addEventListener("click",function(){
+  sfx("select");showScreen("qzjoin");hideError("qz-join-error");
+  setTimeout(function(){($("qz-join-code").value?$("qz-join-name"):$("qz-join-code")).focus();},60);
+});
+$("qz-btn-role-sim").addEventListener("click",function(){sfx("select");qzOpenSimSetup();});
+$("qz-btn-join-back").addEventListener("click",function(){
+  showScreen("quizmenu");focusEl("qz-btn-role-phone");
+});
+$("qz-btn-join-sim").addEventListener("click",function(){qzOpenSimSetup();});
 $("btn-game-spot").addEventListener("click",function(){
   sfx("select");showScreen("spotmenu");focusEl("btn-role-tv");
 });
 $("btn-game-breakout").addEventListener("click",function(){sfx("select");openBreakout();});
 $("btn-game-balloon").addEventListener("click",function(){sfx("select");openBalloon();});
+$("btn-game-plane").addEventListener("click",function(){sfx("select");openPlane();});
 $("btn-spotmenu-back").addEventListener("click",function(){showScreen("home");focusEl("btn-game-spot");});
 $("btn-role-tv").addEventListener("click",function(){sfx("select");startHost();});
 $("btn-role-phone").addEventListener("click",function(){
@@ -2459,6 +4488,8 @@ function goBack(){
   sfx("select");
   if(currentScreen==="spotmenu"){showScreen("home");focusEl("btn-game-spot");return;}
   if(currentScreen==="join"){showScreen("spotmenu");focusEl("btn-role-phone");return;}
+  if(currentScreen==="quizmenu"){showScreen("home");focusEl("btn-game-quiz");return;}
+  if(currentScreen==="qzjoin"){showScreen("quizmenu");focusEl("qz-btn-role-phone");return;}
   if(currentScreen==="breakout"){
     if(bk.state==="playing"||bk.state==="serve"){bkPause();return;}
     leaveToHome();return;
@@ -2467,7 +4498,14 @@ function goBack(){
     if(bl.state==="playing"){blPause();return;}
     leaveToHome();return;
   }
-  if(currentScreen==="stage"||currentScreen==="phone"){
+  if(currentScreen==="plane"){
+    if(pl.state==="playing"){plPause();return;}
+    leaveToHome();return;
+  }
+  if(currentScreen==="pljoin"){openPlane();return;}
+  if(currentScreen==="plphone"){leaveToHome();return;}
+  if(currentScreen==="stage"||currentScreen==="phone"||
+     currentScreen==="qzstage"||currentScreen==="qzphone"){
     leaveToHome();return;
   }
 }
@@ -2482,6 +4520,7 @@ document.addEventListener("keydown",function(e){
   }
   var inBreakout=currentScreen==="breakout"&&(bk.state==="playing"||bk.state==="serve");
   var inBalloon=currentScreen==="balloon"&&bl.state==="playing";
+  var inPlane=currentScreen==="plane"&&pl.state==="playing";
   var inSpot=currentScreen==="stage"&&spot.phase==="playing";
   if(inBreakout){
     if(KEYDIR[key]){bk.keys[KEYDIR[key]]=true;bk.pointerX=null;
@@ -2502,6 +4541,18 @@ document.addEventListener("keydown",function(e){
       e.preventDefault();return;}
     if(key==="Enter"||key===" "){if(!e.repeat)blShoot(bl.cross.x,bl.cross.y);e.preventDefault();return;}
     if(key==="p"||key==="P"){blPause();return;}
+  }
+  if(inPlane){
+    if(KEYDIR[key]){pl.keys[KEYDIR[key]]=true;pl.pointerX=null;
+      if(KEYDIR[key]==="left")pl.player.x-=38;
+      if(KEYDIR[key]==="right")pl.player.x+=38;
+      if(KEYDIR[key]==="up")pl.player.y-=26;
+      if(KEYDIR[key]==="down")pl.player.y+=26;
+      pl.player.x=clamp(pl.player.x,56,PL_W-56);
+      pl.player.y=clamp(pl.player.y,428,548);
+      e.preventDefault();return;}
+    if(key==="Enter"||key===" "){if(!e.repeat)plFire();e.preventDefault();return;}
+    if(key==="p"||key==="P"){plPause();return;}
   }
   if(inSpot){
     if(KEYDIR[key]){
@@ -2531,22 +4582,31 @@ document.addEventListener("keydown",function(e){
 });
 document.addEventListener("keyup",function(e){
   var d=KEYDIR[e.key];
-  if(d){bk.keys[d]=false;bl.keys[d]=false;}
+  if(d){bk.keys[d]=false;bl.keys[d]=false;pl.keys[d]=false;}
 });
-window.addEventListener("blur",function(){bk.keys={};bl.keys={};});
+window.addEventListener("blur",function(){bk.keys={};bl.keys={};pl.keys={};});
 
 /* ================= init ================= */
 (function init(){
   var params=new URLSearchParams(location.hash.slice(1));
   var qparams=new URLSearchParams(location.search);
   var room=(params.get("room")||qparams.get("room")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
-  if(room.length===6){
+  var game=(params.get("game")||qparams.get("game")||"").toLowerCase();
+  if(room.length===6&&game==="plane"){
+    $("pl-join-code").value=room;
+    showScreen("pljoin");
+    setTimeout(function(){$("pl-join-name").focus();},80);
+  }else if(room.length===6&&game==="quiz"){
+    $("qz-join-code").value=room;
+    showScreen("qzjoin");
+    setTimeout(function(){$("qz-join-name").focus();},80);
+  }else if(room.length===6){
     $("join-code").value=room;
     showScreen("join");
     setTimeout(function(){$("join-name").focus();},80);
   }else{
     showScreen("home");
-    focusEl("btn-game-spot");
+    focusEl("btn-game-quiz");
   }
 })();
 
@@ -2561,7 +4621,21 @@ window.__party={
     paddleX:bk.paddle.x,balls:bk.balls.length,
     bricksAlive:bk.bricks.filter(function(b){return b.alive;}).length};},
   balloon:function(){return {state:bl.state,score:bl.score,combo:bl.combo,
-    cross:{x:bl.cross.x,y:bl.cross.y},balloons:bl.balloons.length,timeLeft:bl.timeLeft};}
+    cross:{x:bl.cross.x,y:bl.cross.y},balloons:bl.balloons.length,timeLeft:bl.timeLeft};},
+  plane:function(){return {state:pl.state,score:pl.score,combo:pl.combo,lives:pl.lives,
+    answered:pl.answered,correct:pl.correct,firstTry:pl.firstTry,total:pl.total,
+    question:pl.question?{a:pl.question.a,b:pl.question.b,answer:pl.question.answer}:null,
+    playerX:pl.player.x,playerY:pl.player.y,bullets:pl.bullets.length,
+    enemies:pl.enemies.map(function(e){return {x:e.x,y:e.y,value:e.value};}),
+    race:pl.race,racePlayers:plRacePublic(),
+    review:pl.review.map(function(r){return {a:r.a,b:r.b,due:r.due};}),
+    mistakes:Object.keys(pl.mistakes).map(function(k){var m=pl.mistakes[k];
+      return {a:m.a,b:m.b,wrong:m.wrong};})};},
+  quiz:function(){return {mode:qz.mode,phase:qz.phase,qIndex:qz.qIndex,
+    question:qz.currentQ?{cat:qz.currentQ.cat,q:qz.currentQ.q,opts:qz.currentQ.opts.slice(),
+                          ans:qz.currentQ.ans}:null,
+    answers:Array.from(qz.answers.keys()),firstAnswerId:qz.firstAnswerId,
+    players:qzPublic()};}
 };
 })();
 </script>
